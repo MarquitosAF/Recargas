@@ -43,6 +43,8 @@ h1,h2,.big{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;letter-spa
 .lbl{font-size:14px;font-weight:700;color:#cfc8ff}
 .big{font-size:clamp(44px,13vw,64px);line-height:1;margin:6px 0 2px;color:var(--gold);white-space:nowrap}
 .sub{font-size:14px;color:#cfc8ff}
+.flash{animation:flash .9s ease}
+@keyframes flash{0%{transform:scale(1)}30%{transform:scale(1.06);color:#fff}100%{transform:scale(1)}}
 .qty{display:flex;align-items:center;gap:10px;margin-top:18px}
 .qty button{flex:none;width:48px;height:48px;border-radius:14px;border:0;background:#ffffff1f;color:#fff;font:800 24px Nunito,sans-serif;cursor:pointer}
 .qty button:focus-visible,.chips button:focus-visible,.cta:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -254,7 +256,7 @@ $("mas").addEventListener("click", () => setCant(cant + 100));
 $("slider").addEventListener("input", ev => setCant(ev.target.value));
 $("cant").addEventListener("change", ev => setCant(ev.target.value));
 
-$("form").addEventListener("submit", ev => {
+$("form").addEventListener("submit", async ev => {
   ev.preventDefault();
   const u = $("user").value.trim();
   const rbx = modo === "rbx";
@@ -262,6 +264,8 @@ $("form").addEventListener("submit", ev => {
     $("err").textContent = rbx ? "Escribí tu usuario de Roblox para hacer el pedido." : "Escribí tu ID de Free Fire para hacer el pedido.";
     $("user").focus(); return;
   }
+  $("err").textContent = "Confirmando el precio…";
+  await cargarCotizacion(); // precio fresco justo antes de pedir
   $("err").textContent = "";
   let msg;
   if (rbx) msg = "¡Hola! Quiero comprar " + num(cant) + " Robux por " + fmt(precioRbx(cant)) + ".\nMi usuario de Roblox: " + u;
@@ -275,7 +279,7 @@ function setCot(){
   const t = new Date().toLocaleTimeString("es-AR", {hour: "2-digit", minute: "2-digit"});
   $("cot").textContent = "USDT " + fmt(tasa) + (enVivo ? " · " + t : " · referencia");
   $("pie").textContent = enVivo
-    ? "Precios calculados con el USDT de Binance P2P, actualizado a las " + t + ". Pueden cambiar durante el día."
+    ? "Precios calculados con el USDT de Binance P2P, se actualiza solo cada minuto (último: " + t + ")."
     : "Precios calculados con una cotización de referencia del USDT. Confirmá el precio final por WhatsApp.";
 }
 
@@ -285,7 +289,12 @@ async function getJSON(url){
   finally { clearTimeout(to); }
 }
 
-async function cargarCotizacion(){
+function cargarCotizacion(){
+  if (!cargando) cargando = leerCotizacion().finally(() => { cargando = null; ultima = Date.now(); });
+  return cargando;
+}
+async function leerCotizacion(){
+  const antes = tasa;
   let v = 0;
   try { // Binance P2P (precio de compra de USDT) vía CriptoYa
     const d = await getJSON("https://criptoya.com/api/USDT/ARS/1");
@@ -300,10 +309,16 @@ async function cargarCotizacion(){
   }
   if (v > 100) { tasa = v; enVivo = true; }
   setCot(); render();
+  if (tasa !== antes) { const t = $("total"); t.classList.remove("flash"); void t.offsetWidth; t.classList.add("flash"); }
 }
 
+let ultima = 0, cargando = null;
+const refrescar = () => { if (Date.now() - ultima > 15000) cargarCotizacion(); };
 render(); setCot(); cargarCotizacion();
-setInterval(cargarCotizacion, 5 * 60 * 1000);
+setInterval(() => { if (!document.hidden) cargarCotizacion(); }, 60 * 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) refrescar(); });
+addEventListener("focus", refrescar);
+addEventListener("pageshow", refrescar);
 }
 </script>
 </body>
