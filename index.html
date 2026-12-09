@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de recargas</title>
+<meta name="claude:search" content="Calculadora de precios de Robux y recargas de Free Fire en pesos argentinos para una tienda de recargas. El cliente elige cuántos Robux o qué paquete de diamantes quiere, ve el precio al instante según la cotización del USDT y manda el pedido por WhatsApp con un botón. Tiene tarjeta oscura con un número grande, selector de cantidad, escala de precios por volumen y pasos de cómo funciona la entrega.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tienda gamer de barrio, directa y confiable
+   IDEA: la pantalla de compra de un juego, con el precio como premio
+   PICTURE: el número en pesos, enorme, sobre una ficha de Robux
+   COLOUR and TYPE: noche índigo, amarillo moneda, violeta; Lilita One + Nunito
+   LAYOUT: una columna de celular: precio, cantidad, escala, pedido, pasos */
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ff,#100e1c);--card:light-dark(#ffffff,#1b1830);--ink:light-dark(#17142b,#f3f1ff);--soft:light-dark(#5d5878,#a9a4c8);--line:light-dark(#e2def5,#2d2948);--gold:#ffd23f;--goldInk:#2a2100;--vio:#6a4cff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;letter-spacing:.2px}
+.wrap{max-width:520px;margin:0 auto;padding:18px 16px 40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.top h1{margin:0;font-size:30px;line-height:1.05}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:6px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--soft);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:#aaa}
+.dot.live{background:#2bd67b;box-shadow:0 0 0 3px #2bd67b33}
+</style>
+<header class="top">
+  <h1 id="nombre">Robux</h1>
+  <span class="pill"><span class="dot" id="dot"></span><span id="cot">Buscando cotización…</span></span>
+</header>
+
+<style>
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:22px 20px 20px;background:linear-gradient(160deg,#2a1f6b,#15112e 70%);color:#fff;box-shadow:0 14px 30px -14px #2a1f6b99}
+.coin{position:absolute;right:-34px;top:-30px;width:150px;opacity:.95}
+.lbl{font-size:14px;font-weight:700;color:#cfc8ff}
+.big{font-size:clamp(44px,13vw,64px);line-height:1;margin:6px 0 2px;color:var(--gold);white-space:nowrap}
+.sub{font-size:14px;color:#cfc8ff}
+.qty{display:flex;align-items:center;gap:10px;margin-top:18px}
+.qty button{flex:none;width:48px;height:48px;border-radius:14px;border:0;background:#ffffff1f;color:#fff;font:800 24px Nunito,sans-serif;cursor:pointer}
+.qty button:focus-visible,.chips button:focus-visible,.cta:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.qty input{flex:1;height:48px;border-radius:14px;border:0;background:#fff;color:#17142b;text-align:center;font:800 22px Nunito,sans-serif}
+input[type=range]{width:100%;margin:16px 0 4px;accent-color:var(--gold);height:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips button{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid #ffffff40;background:transparent;color:#fff;font:700 14px Nunito,sans-serif;cursor:pointer}
+.chips button.on{background:var(--gold);color:var(--goldInk);border-color:var(--gold)}
+</style>
+<style>
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin-bottom:14px}
+.tabs button{min-height:44px;border:0;border-radius:12px;background:transparent;color:var(--soft);font:800 16px Nunito,sans-serif;cursor:pointer}
+.tabs button.on{background:var(--vio);color:#fff}
+.tabs button:focus-visible,.prod:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+</style>
+<div class="tabs" role="tablist">
+  <button type="button" role="tab" id="tRbx" class="on" aria-selected="true">Robux</button>
+  <button type="button" role="tab" id="tFF" aria-selected="false">Free Fire</button>
+</div>
+<section class="hero" aria-live="polite">
+  <svg class="coin" viewBox="0 0 100 100" aria-hidden="true">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset="1" stop-color="#e0a800"/></linearGradient></defs>
+    <circle cx="50" cy="54" r="40" fill="#00000040"/>
+    <circle cx="50" cy="50" r="40" fill="url(#g)"/>
+    <circle cx="50" cy="50" r="31" fill="none" stroke="#fff6" stroke-width="3"/>
+    <g transform="rotate(15 50 50)"><rect x="33" y="33" width="34" height="34" rx="5" fill="none" stroke="#7a5600" stroke-width="7"/><rect x="45" y="45" width="10" height="10" fill="#7a5600"/></g>
+  </svg>
+  <div class="lbl">Total a pagar</div>
+  <div class="big" id="total">$ —</div>
+  <div class="sub" id="detalle">&nbsp;</div>
+  <div id="ctlRbx">
+  <div class="qty">
+    <button type="button" id="menos" aria-label="Restar 100 Robux">−</button>
+    <input id="cant" type="number" inputmode="numeric" min="100" step="100" value="1000" aria-label="Cantidad de Robux">
+    <button type="button" id="mas" aria-label="Sumar 100 Robux">+</button>
+  </div>
+  <input type="range" id="slider" min="100" max="20000" step="100" value="1000" aria-label="Elegir cantidad">
+  <div class="chips" id="chips"></div>
+  </div>
+</section>
+
+<style>
+h2{font-size:22px;margin:26px 0 10px;line-height:1.1}
+.tiers{display:grid;gap:8px}
+.tier{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-radius:16px;background:var(--card);border:2px solid var(--line)}
+.tier.on{border-color:var(--vio)}
+.tier b{display:block}.tier small{color:var(--soft);font-size:13px}
+.tier .p{font-weight:800;white-space:nowrap;text-align:right}
+</style>
+<div id="secRbx">
+<h2>Más comprás, más barato</h2>
+<div class="tiers" id="tiers"></div>
+</div>
+<style>
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.prod{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px;border-radius:16px;background:var(--card);border:2px solid var(--line);color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-height:84px}
+.prod.on{border-color:var(--vio);background:light-dark(#efeaff,#241f45)}
+.prod b{font-size:16px;line-height:1.2}.prod small{color:var(--soft);font-size:13px}
+.prod .p{margin-top:auto;padding-top:6px;font-weight:800;white-space:nowrap}
+</style>
+<div id="secFF" hidden></div>
+
+<style>
+.pedido{margin-top:26px;padding:18px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.pedido label{display:block;font-weight:700;margin-bottom:6px}
+.pedido input{width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font:600 16px Nunito,sans-serif}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;margin-top:12px;border:0;border-radius:14px;background:var(--gold);color:var(--goldInk);font:800 17px Nunito,sans-serif;text-decoration:none;cursor:pointer}
+.err{color:#e5484d;font-size:14px;margin:8px 0 0;min-height:1em}
+</style>
+<form class="pedido" id="form">
+  <label for="user" id="userLbl">Tu usuario de Roblox</label>
+  <input id="user" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ej: Jugador123">
+  <p class="err" id="err"></p>
+  <button class="cta" type="submit">Pedir por WhatsApp</button>
+</form>
+
+<style>
+.pasos{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.pasos li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start}
+.pasos .n{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--vio);color:#fff;font:800 16px Nunito,sans-serif}
+.pasos p{margin:6px 0 0;color:var(--soft)}.pasos strong{color:var(--ink)}
+.pie{margin-top:26px;font-size:13px;color:var(--soft)}
+</style>
+<h2>Cómo te llegan</h2>
+<ol class="pasos" id="pasosRbx">
+  <li><span class="n">1</span><p><strong>Te unís al grupo de Roblox</strong> que te pasamos por WhatsApp.</p></li>
+  <li><span class="n">2</span><p><strong>Esperás 14 días</strong> en el grupo. Es una regla de Roblox para poder recibir Robux.</p></li>
+  <li><span class="n">3</span><p><strong>Pagás y te llegan</strong> directo a tu cuenta.</p></li>
+</ol>
+<ol class="pasos" id="pasosFF" hidden>
+  <li><span class="n">1</span><p><strong>Elegís el paquete</strong> y nos pasás tu ID de Free Fire. Solo cuentas del servidor LATAM.</p></li>
+  <li><span class="n">2</span><p><strong>Revisá bien tu ID</strong> antes de pagar: la recarga no se puede deshacer.</p></li>
+  <li><span class="n">3</span><p><strong>Pagás y se carga</strong> directo en tu cuenta.</p></li>
+</ol>
+<p class="pie" id="pie"></p>
+
+</div>
+<script>
+{
+/* ====== CONFIGURACIÓN: cambiá esto ====== */
+const CONFIG = {
+  nombre: "MarquitosAF",
+  whatsapp: "5491125556157",   // con código de país, sin + ni espacios
+  cotizacionRespaldo: 1750,    // se usa solo si no se puede leer Binance
+  redondeo: 100,               // redondea el precio final hacia arriba a este múltiplo
+  // Robux: precio en USDT por cada 1000
+  escalas: [
+    {desde: 100,  hasta: 999,      usd: 10,  nombre: "100 a 900"},
+    {desde: 1000, hasta: 4999,     usd: 9,   nombre: "1.000 a 4.900"},
+    {desde: 5000, hasta: Infinity, usd: 8.5, nombre: "5.000 o más"}
+  ],
+  rapidos: [400, 800, 1000, 2000, 5000, 10000],
+  // Free Fire: "costo" es lo que te sale a vos en USDT
+  ffMargen: 0.35,          // 35 % de ganancia sobre el costo
+  ffGananciaMinima: 0.30,  // pero nunca menos de 0,30 USDT por venta
+  ff: [
+    {grupo: "Diamantes", nombre: "110 diamantes",  det: "100 + 10% de bono",  costo: 0.6351},
+    {grupo: "Diamantes", nombre: "341 diamantes",  det: "310 + 10% de bono",  costo: 1.8982},
+    {grupo: "Diamantes", nombre: "572 diamantes",  det: "520 + 10% de bono",  costo: 3.2071},
+    {grupo: "Diamantes", nombre: "1.166 diamantes", det: "1060 + 10% de bono", costo: 5.9666},
+    {grupo: "Diamantes", nombre: "2.398 diamantes", det: "2180 + 10% de bono", costo: 11.8442},
+    {grupo: "Pases y tarjetas", nombre: "Tarjeta semanal básica", det: "Free Fire", costo: 0.3899},
+    {grupo: "Pases y tarjetas", nombre: "Tarjeta semanal", det: "Free Fire", costo: 1.5145},
+    {grupo: "Pases y tarjetas", nombre: "Tarjeta mensual", det: "Free Fire", costo: 7.0677},
+    {grupo: "Pases y tarjetas", nombre: "Pase Booyah Premium", det: "Free Fire", costo: 2.3851},
+    {grupo: "Subida de nivel", nombre: "Nivel 6",  det: "Paquete de mejora", costo: 0.2520},
+    {grupo: "Subida de nivel", nombre: "Nivel 10", det: "Paquete de subida", costo: 0.4036},
+    {grupo: "Subida de nivel", nombre: "Nivel 15", det: "Paquete de subida", costo: 0.4036},
+    {grupo: "Subida de nivel", nombre: "Nivel 20", det: "Paquete de subida", costo: 0.4036},
+    {grupo: "Subida de nivel", nombre: "Nivel 25", det: "Paquete de subida", costo: 0.4036},
+    {grupo: "Subida de nivel", nombre: "Nivel 30", det: "Paquete de subida", costo: 0.6760}
+  ]
+};
+/* ======================================== */
+
+const $ = id => document.getElementById(id);
+const fmt = n => "$ " + Math.round(n).toLocaleString("es-AR");
+const num = n => n.toLocaleString("es-AR");
+const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const R = () => Math.max(1, CONFIG.redondeo);
+let tasa = CONFIG.cotizacionRespaldo, enVivo = false, cant = 1000, modo = "rbx", ffSel = 0;
+
+$("nombre").textContent = CONFIG.nombre;
+document.title = CONFIG.nombre + " · Recargas";
+
+const escala = q => CONFIG.escalas.find(e => q >= e.desde && q <= e.hasta) || CONFIG.escalas[0];
+const precioRbx = q => Math.ceil(q / 1000 * escala(q).usd * tasa / R()) * R();
+const ventaFF = c => Math.max(c * (1 + CONFIG.ffMargen), c + CONFIG.ffGananciaMinima);
+const precioFF = p => Math.ceil(ventaFF(p.costo) * tasa / R()) * R();
+
+function renderRbx(){
+  const e = escala(cant);
+  $("total").textContent = fmt(precioRbx(cant));
+  $("detalle").textContent = num(cant) + " Robux · " + fmt(e.usd * tasa) + " cada 1.000";
+  $("cant").value = cant;
+  $("slider").value = Math.min(cant, 20000);
+  for (const b of $("chips").children) b.classList.toggle("on", +b.dataset.q === cant);
+  $("tiers").innerHTML = CONFIG.escalas.map(x => {
+    const on = x === e;
+    return '<div class="tier' + (on ? ' on' : '') + '"><span><b>' + x.nombre + ' Robux</b><small>' +
+      (on ? 'Tu pedido está acá' : 'Precio por cada 1.000') + '</small></span><span class="p">' +
+      fmt(Math.ceil(x.usd * tasa / 100) * 100) + '<br><small>c/ 1.000</small></span></div>';
+  }).join("");
+}
+
+function renderFF(){
+  const p = CONFIG.ff[ffSel];
+  $("total").textContent = fmt(precioFF(p));
+  $("detalle").textContent = p.nombre + " · " + p.det;
+  const grupos = [...new Set(CONFIG.ff.map(x => x.grupo))];
+  $("secFF").innerHTML = grupos.map(g => '<h2>' + esc(g) + '</h2><div class="prods">' +
+    CONFIG.ff.map((x, i) => x.grupo !== g ? '' :
+      '<button type="button" class="prod' + (i === ffSel ? ' on' : '') + '" data-i="' + i + '"><b>' + esc(x.nombre) +
+      '</b><small>' + esc(x.det) + '</small><span class="p">' + fmt(precioFF(x)) + '</span></button>').join("") +
+    '</div>').join("");
+}
+
+function render(){
+  const rbx = modo === "rbx";
+  $("tRbx").classList.toggle("on", rbx); $("tFF").classList.toggle("on", !rbx);
+  $("tRbx").setAttribute("aria-selected", rbx); $("tFF").setAttribute("aria-selected", !rbx);
+  $("ctlRbx").hidden = !rbx; $("secRbx").hidden = !rbx; $("pasosRbx").hidden = !rbx;
+  $("secFF").hidden = rbx; $("pasosFF").hidden = rbx;
+  $("userLbl").textContent = rbx ? "Tu usuario de Roblox" : "Tu ID de Free Fire (servidor LATAM)";
+  $("user").placeholder = rbx ? "Ej: Jugador123" : "Ej: 123456789";
+  $("user").inputMode = rbx ? "text" : "numeric";
+  rbx ? renderRbx() : renderFF();
+}
+
+function setCant(v){
+  v = Math.round((+v || 0) / 100) * 100;
+  cant = Math.min(Math.max(v, 100), 1000000);
+  render();
+}
+function setModo(m){ if (m !== modo) { modo = m; $("user").value = ""; $("err").textContent = ""; render(); } }
+
+$("tRbx").addEventListener("click", () => setModo("rbx"));
+$("tFF").addEventListener("click", () => setModo("ff"));
+$("secFF").addEventListener("click", ev => {
+  const b = ev.target.closest(".prod"); if (!b) return;
+  ffSel = +b.dataset.i; render();
+  $("total").scrollIntoView({behavior: "smooth", block: "center"});
+});
+$("chips").innerHTML = CONFIG.rapidos.map(q => '<button type="button" data-q="' + q + '">' + num(q) + '</button>').join("");
+$("chips").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) setCant(b.dataset.q); });
+$("menos").addEventListener("click", () => setCant(cant - 100));
+$("mas").addEventListener("click", () => setCant(cant + 100));
+$("slider").addEventListener("input", ev => setCant(ev.target.value));
+$("cant").addEventListener("change", ev => setCant(ev.target.value));
+
+$("form").addEventListener("submit", ev => {
+  ev.preventDefault();
+  const u = $("user").value.trim();
+  const rbx = modo === "rbx";
+  if (!u) {
+    $("err").textContent = rbx ? "Escribí tu usuario de Roblox para hacer el pedido." : "Escribí tu ID de Free Fire para hacer el pedido.";
+    $("user").focus(); return;
+  }
+  $("err").textContent = "";
+  let msg;
+  if (rbx) msg = "¡Hola! Quiero comprar " + num(cant) + " Robux por " + fmt(precioRbx(cant)) + ".\nMi usuario de Roblox: " + u;
+  else { const p = CONFIG.ff[ffSel]; msg = "¡Hola! Quiero comprar " + p.nombre + " de Free Fire por " + fmt(precioFF(p)) + ".\nMi ID de Free Fire (LATAM): " + u; }
+  const n = String(CONFIG.whatsapp).replace(/\D/g, "");
+  location.href = "https://wa.me/" + n + "?text=" + encodeURIComponent(msg);
+});
+
+function setCot(){
+  $("dot").classList.toggle("live", enVivo);
+  const t = new Date().toLocaleTimeString("es-AR", {hour: "2-digit", minute: "2-digit"});
+  $("cot").textContent = "USDT " + fmt(tasa) + (enVivo ? " · " + t : " · referencia");
+  $("pie").textContent = enVivo
+    ? "Precios calculados con el USDT de Binance P2P, actualizado a las " + t + ". Pueden cambiar durante el día."
+    : "Precios calculados con una cotización de referencia del USDT. Confirmá el precio final por WhatsApp.";
+}
+
+async function getJSON(url){
+  const c = new AbortController(); const to = setTimeout(() => c.abort(), 6000);
+  try { const r = await fetch(url, {signal: c.signal}); if (!r.ok) throw 0; return await r.json(); }
+  finally { clearTimeout(to); }
+}
+
+async function cargarCotizacion(){
+  let v = 0;
+  try { // Binance P2P (precio de compra de USDT) vía CriptoYa
+    const d = await getJSON("https://criptoya.com/api/USDT/ARS/1");
+    const b = d && d.binancep2p;
+    v = b && (+b.totalAsk || +b.ask);
+  } catch (e) {}
+  if (!(v > 0)) {
+    try { // Binance spot USDT/ARS
+      const d = await getJSON("https://api.binance.com/api/v3/ticker/price?symbol=USDTARS");
+      v = +d.price;
+    } catch (e) {}
+  }
+  if (v > 100) { tasa = v; enVivo = true; }
+  setCot(); render();
+}
+
+render(); setCot(); cargarCotizacion();
+setInterval(cargarCotizacion, 5 * 60 * 1000);
+}
+</script>
+</body>
+</html>
