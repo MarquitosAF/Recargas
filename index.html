@@ -44,18 +44,21 @@ button{font-family:inherit}
 </header>
 
 <style>
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;margin:18px 0 14px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;margin:18px 0 14px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
 .tabs button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:0 4px;border:0;border-radius:16px;background:transparent;color:var(--soft);font-weight:800;font-size:14.5px;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
 .tabs button svg{width:20px;height:20px;flex:none}
 @media(max-width:370px){.tabs button{flex-direction:column;gap:2px;font-size:13px;min-height:58px}}
 .tabs button.on{background:linear-gradient(135deg,#8b4dff,#6d28d9);color:#fff;box-shadow:0 8px 20px -8px #7c3aedaa}
 [hidden]{display:none!important}
+.sub2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:-2px 0 14px}
+.sub2 button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:60px;padding:10px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:16px;text-align:left;cursor:pointer}
+.sub2 button small{color:var(--soft);font-size:13px;font-weight:600}
+.sub2 button.on{border:2px solid var(--vio2);background:linear-gradient(160deg,#241c38,#17141f)}
+.sub2 button.on small{color:#cbb6ff}
 </style>
 <div class="tabs" role="tablist" id="productos">
   <button type="button" role="tab" id="tRbx" class="on" aria-selected="true">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7z" fill="currentColor" opacity=".9"/><path d="M12 12 21 7M12 12 3 7M12 12v10" stroke="#0004" stroke-width="1.5" fill="none"/></svg>Robux</button>
-  <button type="button" role="tab" id="tGC" aria-selected="false">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3" fill="currentColor" opacity=".9"/><path d="M2 10h20" stroke="#0005" stroke-width="2"/><rect x="5" y="13" width="6" height="2.5" rx="1" fill="#0005"/></svg>Gift Cards</button>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5" fill="#f2b631"/><rect x="5" y="5" width="14" height="14" rx="3.5" fill="#d99a1c"/><path d="M8.5 15.5v-7l3.5 3.8 3.5-3.8v7" fill="none" stroke="#fff3c4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Robux</button>
   <button type="button" role="tab" id="tFF" aria-selected="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z" fill="currentColor" opacity=".9"/></svg>Free Fire</button>
 </div>
@@ -63,7 +66,7 @@ button{font-family:inherit}
 <style>
 .hero{position:relative;overflow:hidden;border-radius:26px;padding:24px 20px 20px;background:linear-gradient(160deg,#1d1828,#15121d);border:1px solid #3a2f55}
 .hero::before{content:"";position:absolute;right:-60px;top:-40px;width:260px;height:230px;background:radial-gradient(closest-side,#7c3aed88,transparent);pointer-events:none}
-.art{position:absolute;right:8px;top:12px;width:96px;height:96px;pointer-events:none}
+.art{position:absolute;right:6px;top:10px;width:100px;height:100px;pointer-events:none}
 .lbl{position:relative;font-size:18px;font-weight:700;color:#d6d0e6}
 .big{position:relative;font-size:clamp(42px,12.5vw,60px);line-height:1;font-weight:900;margin:8px 0 6px;white-space:nowrap;letter-spacing:-1px}
 .sub{position:relative;color:var(--soft);font-size:15px;font-weight:600;padding-right:110px}
@@ -75,6 +78,13 @@ button{font-family:inherit}
 .qty .menos{background:#2a2535}
 .qty .mas{background:linear-gradient(135deg,#8b4dff,#6d28d9)}
 .rango{position:relative;margin:10px 0 0;color:var(--soft);font-size:14px;font-weight:600;text-align:center}
+.por{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;margin-top:20px;border-radius:16px;background:#120f19;border:1px solid var(--line)}
+.por button{min-height:44px;border:0;border-radius:12px;background:transparent;color:var(--soft);font-weight:800;font-size:15px;cursor:pointer}
+.por button.on{background:#2f2647;color:#fff}
+.qlbl{position:relative;margin:14px 0 -12px;color:#d6d0e6;font-size:14px;font-weight:700}
+.rinde{position:relative;margin-top:14px;padding:12px 14px;border-radius:16px;background:#2a1f45;border:1px solid #4b3a78}
+.rinde b{display:block;font-size:20px;font-weight:900;color:#ffd34d}
+.rinde small{display:block;color:#cfc4ea;font-size:13px;font-weight:600;line-height:1.35}
 .qty input{height:58px;border-radius:18px;border:1px solid var(--line);background:#120f19;color:var(--ink);text-align:center;font:800 26px Nunito,sans-serif;-moz-appearance:textfield}
 .qty input::-webkit-outer-spin-button,.qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .chips{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
@@ -82,18 +92,29 @@ button{font-family:inherit}
 .chips button.on{background:linear-gradient(135deg,#8b4dff,#6d28d9);border-color:transparent;box-shadow:0 6px 18px -6px #7c3aedcc}
 @media(max-width:360px){.chips{grid-template-columns:repeat(3,minmax(0,1fr))}.qty{grid-template-columns:56px 1fr 56px}}
 </style>
+<div class="sub2" id="subRbx" role="tablist" aria-label="Forma de recibir los Robux">
+  <button type="button" role="tab" id="sGP" class="on" aria-selected="true">Pago por grupo<small>Group Payouts · más barato</small></button>
+  <button type="button" role="tab" id="sGC" aria-selected="false">Gift Card<small>Código oficial · al instante</small></button>
+</div>
 <section class="hero" aria-live="polite">
   <svg class="art" viewBox="0 0 120 120" aria-hidden="true">
     <defs>
-      <linearGradient id="gt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3efff"/><stop offset="1" stop-color="#b9a7ea"/></linearGradient>
-      <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a86d6"/><stop offset="1" stop-color="#5b46a0"/></linearGradient>
-      <linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8b9f2"/><stop offset="1" stop-color="#7d67c4"/></linearGradient>
+      <linearGradient id="q1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".45" stop-color="#f5c542"/><stop offset="1" stop-color="#b8820f"/></linearGradient>
+      <linearGradient id="q2" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffe27a"/><stop offset=".5" stop-color="#e2a823"/><stop offset="1" stop-color="#9c6a08"/></linearGradient>
+      <linearGradient id="q3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7cf"/><stop offset="1" stop-color="#d79a1a"/></linearGradient>
     </defs>
-    <ellipse cx="62" cy="108" rx="34" ry="6" fill="#000" opacity=".35"/>
-    <path d="M60 10 102 32 60 54 18 32z" fill="url(#gt)"/>
-    <path d="M18 32 60 54v46L18 78z" fill="url(#gl)"/>
-    <path d="M102 32 60 54v46l42-22z" fill="url(#gr)"/>
-    <path d="M60 22 80 32 60 42 40 32z" fill="#7c3aed" opacity=".55"/>
+    <ellipse cx="60" cy="110" rx="36" ry="5" fill="#000" opacity=".4"/>
+    <g transform="rotate(-8 60 56)">
+      <rect x="16" y="16" width="88" height="88" rx="22" fill="#7a520a"/>
+      <rect x="16" y="12" width="88" height="88" rx="22" fill="url(#q1)"/>
+      <rect x="26" y="22" width="68" height="68" rx="15" fill="url(#q2)"/>
+      <rect x="26" y="22" width="68" height="68" rx="15" fill="none" stroke="#fff6c4" stroke-opacity=".7" stroke-width="2"/>
+      <path d="M41 74V40l19 20 19-20v34" fill="none" stroke="#8a5d08" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M41 72V38l19 20 19-20v34" fill="none" stroke="url(#q3)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M25 26a18 18 0 0 1 14-9" stroke="#fff" stroke-opacity=".75" stroke-width="4" stroke-linecap="round" fill="none"/>
+    </g>
+    <path d="M102 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff6c9"/>
+    <path d="M14 82l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#fff6c9" opacity=".85"/>
   </svg>
   <div class="lbl">Total a pagar</div>
   <div class="big" id="total">$ —</div>
@@ -107,6 +128,12 @@ button{font-family:inherit}
     <div class="chips" id="chips"></div>
   </div>
   <div id="ctlGC" hidden>
+    <div class="por" role="tablist" aria-label="Cómo querés elegir">
+      <button type="button" role="tab" id="porUSD" class="on" aria-selected="true">Por dólares</button>
+      <button type="button" role="tab" id="porRBX" aria-selected="false">Por Robux</button>
+    </div>
+    <div id="bUSD">
+    <p class="qlbl">¿De cuántos dólares querés la tarjeta?</p>
     <div class="qty">
       <button type="button" class="menos" id="gmenos" aria-label="Restar 5 dólares">−</button>
       <input id="gcant" type="number" inputmode="numeric" min="10" max="500" step="1" value="10" aria-label="Monto de la Gift Card en dólares">
@@ -114,6 +141,17 @@ button{font-family:inherit}
     </div>
     <p class="rango" id="grango"></p>
     <div class="chips" id="gchips"></div>
+    </div>
+    <div id="bRBX" hidden>
+    <p class="qlbl">¿Cuántos Robux querés recibir?</p>
+    <div class="qty">
+      <button type="button" class="menos" id="rmenos" aria-label="Restar 100 Robux">−</button>
+      <input id="rcant" type="number" inputmode="numeric" min="100" step="100" value="1000" aria-label="Robux que querés recibir">
+      <button type="button" class="mas" id="rmas" aria-label="Sumar 100 Robux">+</button>
+    </div>
+    <div class="chips" id="rchips"></div>
+    </div>
+    <div class="rinde" aria-live="polite"><b id="grbx"></b><small id="gcombo"></small></div>
   </div>
 </section>
 
@@ -169,10 +207,19 @@ button{font-family:inherit}
 .cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;margin-top:12px;border:0;border-radius:18px;background:linear-gradient(135deg,#8b4dff,#6d28d9);color:#fff;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px -10px #7c3aedcc}
 .cta svg{width:22px;height:22px}
 .err{color:#ff8a8a;font-size:14px;margin:8px 0 0;min-height:1em}
+.hint{margin:-2px 0 10px;color:var(--soft);font-size:14px;font-weight:600}
+.arroba{position:relative}.arroba span{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--soft);font-weight:800;pointer-events:none}
+.arroba.con input{padding-left:36px}
+.uchk{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;font-weight:700;min-height:0}
+.uchk:empty{display:none}
+.uchk img{width:40px;height:40px;border-radius:50%;background:#2a2535;flex:none}
+.uchk .si{color:var(--ok)}.uchk .no{color:#ff8a8a}.uchk .nose{color:var(--soft)}
 </style>
 <form class="pedido" id="form">
   <label for="user" id="userLbl">Tu usuario de Roblox</label>
-  <input id="user" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ej: Jugador123">
+  <p class="hint" id="userHint">Es el que empieza con @ en tu perfil, no el nombre que se ve arriba.</p>
+  <div class="arroba con" id="arroba"><span>@</span><input id="user" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Jugador123"></div>
+  <div class="uchk" id="uchk" aria-live="polite"></div>
   <p class="err" id="err"></p>
   <button class="cta" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.2-.2-.5-.3z"/></svg>Pedir por WhatsApp</button>
 </form>
@@ -236,6 +283,7 @@ button{font-family:inherit}
 const CONFIG = {
   nombre: "Marquitos", acento: "AF",
   whatsapp: "5491125556157",   // con código de país, sin + ni espacios
+  verificador: "",             // link de tu Worker de Cloudflare, ej: "https://roblox-check.marquitosaf.workers.dev"
   cotizacionRespaldo: 1750,    // se usa solo si no se puede leer Binance
   redondeo: 100,               // redondea el precio final hacia arriba a este múltiplo
   // Robux: precio en USDT por cada 1000
@@ -254,6 +302,12 @@ const CONFIG = {
   gcPaso: 5,               // cuánto suman/restan los botones + y −
   gcCostoPorDolar: 1,      // cuánto USDT te cuesta cada 1 USD de tarjeta (1 = sin comisión)
   gcRapidos: [10, 20, 25, 50, 100, 200, 300, 500],
+  // Paquetes de Robux de la web de Roblox (precio en USD → Robux). Actualizalos si Roblox los cambia.
+  paquetesWeb: [
+    {usd: 2.99, robux: 270}, {usd: 4.99, robux: 500}, {usd: 9.99, robux: 1000},
+    {usd: 14.99, robux: 1500}, {usd: 19.99, robux: 2000}, {usd: 34.99, robux: 3625},
+    {usd: 49.99, robux: 5250}, {usd: 99.99, robux: 11000}, {usd: 199.99, robux: 24000}
+  ],
   // Free Fire: "costo" es lo que te sale a vos en USDT
   ffMargen: 0.35, ffGananciaMinima: 0.30,
   ff: [
@@ -354,12 +408,57 @@ function renderGC(){
   $("total").textContent = fmt(precioGC(gcMonto));
   $("detalle").textContent = "Gift Card de Roblox de " + gcMonto + " USD · código oficial";
   $("gcant").value = gcMonto;
+  const r = rinde(gcMonto);
+  $("porUSD").classList.toggle("on", gcPor === "usd"); $("porUSD").setAttribute("aria-selected", gcPor === "usd");
+  $("porRBX").classList.toggle("on", gcPor === "rbx"); $("porRBX").setAttribute("aria-selected", gcPor === "rbx");
+  $("bUSD").hidden = gcPor !== "usd"; $("bRBX").hidden = gcPor !== "rbx";
+  $("rcant").value = gcRobux;
+  for (const b of $("rchips").children) b.classList.toggle("on", +b.dataset.q === gcRobux);
+  if (gcPor === "rbx") {
+    const tope = rinde(CONFIG.gcMax).robux;
+    $("grbx").textContent = gcRobux > tope ? "Máximo ≈ " + num(tope) + " Robux por tarjeta" : "Necesitás una Gift Card de " + gcMonto + " USD";
+  } else $("grbx").textContent = "≈ " + num(r.robux) + " Robux";
+  $("gcombo").textContent = "En la web de Roblox, " + (r.partes.length > 1 || /×/.test(r.partes[0] || "") ? "con los paquetes " : "con el paquete de ") + (r.partes.join(" + ") || "—") +
+    (r.sobra >= 0.5 ? ". Te sobran " + r.sobra.toFixed(2).replace(".", ",") + " USD de saldo." : ".") + " Desde la app rinde menos.";
+  if (gcPor === "rbx") $("gcombo").textContent = "Rinde ≈ " + num(r.robux) + " Robux" + (r.robux > gcRobux ? " (un poco más de los " + num(gcRobux) + " que pediste)" : "") + ". " + $("gcombo").textContent;
   $("grango").textContent = "Monto en dólares (USD): de " + CONFIG.gcMin + " a " + CONFIG.gcMax;
   for (const b of $("gchips").children) b.classList.toggle("on", +b.dataset.q === gcMonto);
   $("secGC").innerHTML = titulo("Montos populares") + '<div class="prods">' + CONFIG.gcRapidos.map(m =>
     '<button type="button" class="prod' + (m === gcMonto ? ' on' : '') + '" data-q="' + m + '"><b>' + m +
-    ' USD</b><small>Gift Card Roblox</small><span class="p">' + fmt(precioGC(m)) + '</span></button>').join("") + '</div>';
+    ' USD</b><small>≈ ' + num(rinde(m).robux) + ' Robux</small><span class="p">' + fmt(precioGC(m)) + '</span></button>').join("") + '</div>';
 }
+/* Cuántos Robux rinde una Gift Card: mejor combinación de paquetes de la web */
+let DP = null;
+function armarDP(){
+  const C = CONFIG.gcMax * 100, P = CONFIG.paquetesWeb.map(x => ({c: Math.round(x.usd * 100), r: x.robux}));
+  const best = new Int32Array(C + 1), n = new Int16Array(C + 1), pick = new Int16Array(C + 1).fill(-2);
+  for (let c = 1; c <= C; c++) {
+    best[c] = best[c - 1]; n[c] = n[c - 1]; pick[c] = -2; // -2 = sobra 1 centavo
+    for (let i = 0; i < P.length; i++) {
+      if (P[i].c > c) continue;
+      const r = best[c - P[i].c] + P[i].r, k = n[c - P[i].c] + 1;
+      if (r > best[c] || (r === best[c] && k < n[c])) { best[c] = r; n[c] = k; pick[c] = i; }
+    }
+  }
+  DP = {best, pick, P};
+}
+const comboCache = {};
+function rinde(usd){
+  if (comboCache[usd]) return comboCache[usd];
+  if (!DP) armarDP();
+  const {best, pick, P} = DP, C = Math.round(usd * 100);
+  const cuenta = {}; let c = C, gasto = 0;
+  while (c > 0) { const i = pick[c]; if (i < 0) { c--; continue; } cuenta[i] = (cuenta[i] || 0) + 1; c -= P[i].c; gasto += P[i].c; }
+  const partes = Object.keys(cuenta).map(Number).sort((a, b) => P[b].r - P[a].r).map(i => (cuenta[i] > 1 ? cuenta[i] + "× " : "") + num(P[i].r));
+  return comboCache[usd] = {robux: best[C], partes, sobra: (C - gasto) / 100};
+}
+/* Tarjeta más chica (en USD enteros) que alcanza para cierta cantidad de Robux */
+function tarjetaPara(robux){
+  for (let u = CONFIG.gcMin; u <= CONFIG.gcMax; u++) if (rinde(u).robux >= robux) return u;
+  return CONFIG.gcMax;
+}
+let gcPor = "usd", gcRobux = 1000;
+
 function setGC(v){
   v = Math.round(+v || 0);
   gcMonto = Math.min(Math.max(v, CONFIG.gcMin), CONFIG.gcMax);
@@ -379,19 +478,23 @@ function renderFF(){
   }).join("");
 }
 
-const LBL = {rbx: ["Tu usuario de Roblox", "Ej: Jugador123", "text"],
+const LBL = {rbx: ["Tu usuario de Roblox (el @)", "Jugador123", "text"],
              gc:  ["Tu nombre (para el pedido)", "Ej: Sofi", "text"],
              ff:  ["Tu ID de Free Fire (servidor LATAM)", "Ej: 123456789", "numeric"]};
 function render(){
-  for (const [m, t] of [["rbx", "tRbx"], ["gc", "tGC"], ["ff", "tFF"]]) {
-    $(t).classList.toggle("on", modo === m); $(t).setAttribute("aria-selected", modo === m);
-  }
+  const robux = modo !== "ff";
+  $("tRbx").classList.toggle("on", robux); $("tRbx").setAttribute("aria-selected", robux);
+  $("tFF").classList.toggle("on", !robux); $("tFF").setAttribute("aria-selected", !robux);
+  $("subRbx").hidden = !robux;
+  for (const [m, t] of [["rbx", "sGP"], ["gc", "sGC"]]) { $(t).classList.toggle("on", modo === m); $(t).setAttribute("aria-selected", modo === m); }
   $("ctlRbx").hidden = $("secRbx").hidden = $("pasosRbx").hidden = modo !== "rbx";
   $("ctlGC").hidden = modo !== "gc";
   $("secGC").hidden = $("pasosGC").hidden = modo !== "gc";
   $("secFF").hidden = $("pasosFF").hidden = modo !== "ff";
   const [l, ph, im] = LBL[modo];
   $("userLbl").textContent = l; $("user").placeholder = ph; $("user").inputMode = im;
+  $("userHint").hidden = modo !== "rbx"; $("arroba").classList.toggle("con", modo === "rbx");
+  if (modo !== "rbx") $("uchk").innerHTML = "";
   modo === "rbx" ? renderRbx() : modo === "gc" ? renderGC() : renderFF();
   ajustarTotal();
 }
@@ -407,6 +510,67 @@ function renderCompras(){
   ).join("") : '<div class="vacio">Todavía no hiciste pedidos desde este celular.</div>';
 }
 
+/* Verificar usuario de Roblox */
+const limpiarUser = v => String(v).trim().replace(/^@+/, "").replace(/\s+/g, "");
+let chk = {user: "", estado: ""}, chkTimer = 0, chkSeq = 0;
+async function postJSON(url, body){
+  const c = new AbortController(); const to = setTimeout(() => c.abort(), 6000);
+  try { const r = await fetch(url, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body), signal: c.signal}); if (!r.ok) throw 0; return await r.json(); }
+  finally { clearTimeout(to); }
+}
+async function buscarUsuario(u){
+  if (CONFIG.verificador) {
+    const d = await getJSON(CONFIG.verificador.replace(/\/+$/, "") + "/?u=" + encodeURIComponent(u));
+    if (d && d.existe === true) return {id: d.id, name: d.name, displayName: d.displayName, foto: d.foto || ""};
+    if (d && d.existe === false) return null;
+    throw new Error("sin respuesta");
+  }
+  for (const host of ["users.roproxy.com", "users.roblox.com"]) {
+    try { const d = await postJSON("https://" + host + "/v1/usernames/users", {usernames: [u], excludeBannedUsers: true});
+      if (d && Array.isArray(d.data)) return d.data[0] || null; } catch (e) {}
+  }
+  throw new Error("sin conexión");
+}
+async function fotoUsuario(id){
+  try { const d = await getJSON("https://thumbnails.roproxy.com/v1/users/avatar-headshot?userIds=" + id + "&size=150x150&format=Png&isCircular=true");
+    const url = d && d.data && d.data[0] && d.data[0].imageUrl; return /^https:\/\/[a-z0-9.-]+\.rbxcdn\.com\//i.test(url || "") ? url : ""; } catch (e) { return ""; }
+}
+function mostrarChk(html){ $("uchk").innerHTML = html; }
+async function verificar(){
+  if (modo !== "rbx") return chk;
+  const u = limpiarUser($("user").value);
+  if (!u) { chk = {user: "", estado: ""}; mostrarChk(""); return chk; }
+  if (chk.user === u && chk.estado) return chk;
+  if (!/^[A-Za-z0-9_]{3,20}$/.test(u)) {
+    chk = {user: u, estado: "invalido"};
+    mostrarChk('<span class="no">El @ tiene entre 3 y 20 caracteres: solo letras, números y _ (sin espacios ni tildes).</span>');
+    return chk;
+  }
+  const seq = ++chkSeq;
+  mostrarChk('<span class="nose">Buscando @' + esc(u) + '…</span>');
+  try {
+    const r = await buscarUsuario(u);
+    if (seq !== chkSeq) return chk;
+    if (!r) { chk = {user: u, estado: "no"}; mostrarChk('<span class="no">No existe ningún usuario @' + esc(u) + '. Revisá que esté bien escrito.</span>'); return chk; }
+    chk = {user: u, estado: "si", nombre: r.displayName || r.name, real: r.name, id: r.id};
+    mostrarChk('<span class="si">✓ Encontrado: ' + esc(chk.nombre) + ' (@' + esc(r.name) + ')</span>');
+    const foto = /^https:\/\/[a-z0-9.-]+\.rbxcdn\.com\//i.test(r.foto || "") ? r.foto : await fotoUsuario(+r.id);
+    if (foto && seq === chkSeq) mostrarChk('<img alt="" src="' + esc(foto) + '"><span class="si">✓ ' + esc(chk.nombre) + ' (@' + esc(r.name) + ')</span>');
+  } catch (e) {
+    if (seq !== chkSeq) return chk;
+    chk = {user: u, estado: "nose"};
+    mostrarChk('<span class="nose">No pudimos verificar el usuario ahora. Revisá que esté bien escrito.</span>');
+  }
+  return chk;
+}
+$("user").addEventListener("input", () => {
+  if (modo !== "rbx") return;
+  const v = $("user").value; if (v.startsWith("@")) $("user").value = v.replace(/^@+/, "");
+  clearTimeout(chkTimer); chkSeq++; mostrarChk(""); chk = {user: "", estado: ""};
+  chkTimer = setTimeout(verificar, 700);
+});
+$("user").addEventListener("blur", () => { if (modo === "rbx") { clearTimeout(chkTimer); verificar(); } });
+
 function setCant(v){
   v = Math.round((+v || 0) / 100) * 100;
   cant = Math.min(Math.max(v, 100), 1000000);
@@ -419,7 +583,10 @@ function elegir(ev, set){
   $("total").scrollIntoView({behavior: "smooth", block: "center"});
 }
 
-$("tRbx").addEventListener("click", () => setModo("rbx"));
+let subRobux = "rbx";
+$("tRbx").addEventListener("click", () => setModo(subRobux));
+$("sGP").addEventListener("click", () => { subRobux = "rbx"; setModo("rbx"); });
+$("sGC").addEventListener("click", () => { subRobux = "gc"; setModo("gc"); });
 function tocarGrupo(ev){
   if (ev.target.closest(".unir")) return;
   const c = ev.target.closest(".grupo"); if (!c) return;
@@ -428,17 +595,29 @@ function tocarGrupo(ev){
 }
 $("grupos").addEventListener("click", tocarGrupo);
 $("grupos").addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); tocarGrupo(ev); } });
-$("tGC").addEventListener("click", () => setModo("gc"));
 $("tFF").addEventListener("click", () => setModo("ff"));
 $("secGC").addEventListener("click", ev => {
   const b = ev.target.closest(".prod"); if (!b) return;
-  setGC(b.dataset.q); $("total").scrollIntoView({behavior: "smooth", block: "center"});
+  gcPor = "usd"; setGC(b.dataset.q); $("total").scrollIntoView({behavior: "smooth", block: "center"});
 });
 $("gchips").innerHTML = CONFIG.gcRapidos.map(q => '<button type="button" data-q="' + q + '">' + q + '</button>').join("");
 $("gchips").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) setGC(b.dataset.q); });
 $("gmenos").addEventListener("click", () => setGC(gcMonto - CONFIG.gcPaso));
 $("gmas").addEventListener("click", () => setGC(gcMonto + CONFIG.gcPaso));
 $("gcant").addEventListener("change", ev => setGC(ev.target.value));
+function setRobuxGC(v){
+  v = Math.round((+v || 0) / 100) * 100;
+  gcRobux = Math.min(Math.max(v, 100), 100000);
+  gcMonto = tarjetaPara(gcRobux);
+  render();
+}
+$("porUSD").addEventListener("click", () => { gcPor = "usd"; render(); });
+$("porRBX").addEventListener("click", () => { gcPor = "rbx"; setRobuxGC(gcRobux); });
+$("rchips").innerHTML = [500, 1000, 1500, 2000, 5000, 10000].map(q => '<button type="button" data-q="' + q + '">' + num(q) + '</button>').join("");
+$("rchips").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) setRobuxGC(b.dataset.q); });
+$("rmenos").addEventListener("click", () => setRobuxGC(gcRobux - 100));
+$("rmas").addEventListener("click", () => setRobuxGC(gcRobux + 100));
+$("rcant").addEventListener("change", ev => setRobuxGC(ev.target.value));
 $("secFF").addEventListener("click", ev => elegir(ev, i => ffSel = i));
 $("chips").innerHTML = CONFIG.rapidos.map(q => '<button type="button" data-q="' + q + '">' + num(q) + '</button>').join("");
 $("chips").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) setCant(b.dataset.q); });
@@ -456,17 +635,23 @@ document.querySelector(".nav").addEventListener("click", ev => {
 
 $("form").addEventListener("submit", async ev => {
   ev.preventDefault();
-  const u = $("user").value.trim();
+  let u = $("user").value.trim();
+  if (modo === "rbx") u = limpiarUser(u);
   if (!u) {
     $("err").textContent = modo === "rbx" ? "Escribí tu usuario de Roblox para hacer el pedido." : modo === "gc" ? "Escribí tu nombre para hacer el pedido." : "Escribí tu ID de Free Fire para hacer el pedido.";
     $("user").focus(); return;
+  }
+  if (modo === "rbx") {
+    $("err").textContent = "Verificando usuario…";
+    const c = await verificar();
+    if (c.estado === "no" || c.estado === "invalido") { $("err").textContent = "Corregí tu usuario de Roblox antes de pedir."; $("user").focus(); return; }
   }
   $("err").textContent = "Confirmando el precio…";
   await cargarCotizacion(); // precio fresco justo antes de pedir
   $("err").textContent = "";
   let msg, que, precio;
-  if (modo === "rbx") { que = num(cant) + " Robux"; precio = fmt(precioRbx(cant)); msg = "¡Hola! Quiero comprar " + que + " por " + precio + ".\nMi usuario de Roblox: " + u + (grupos[grupoSel] ? "\nGrupo: " + grupos[grupoSel].nombre : ""); }
-  else if (modo === "gc") { que = "Gift Card Roblox " + gcMonto + " USD"; precio = fmt(precioGC(gcMonto)); msg = "¡Hola! Quiero una Gift Card de Roblox de " + gcMonto + " USD por " + precio + ".\nMi nombre: " + u; }
+  if (modo === "rbx") { que = num(cant) + " Robux"; precio = fmt(precioRbx(cant)); msg = "¡Hola! Quiero comprar " + que + " por " + precio + ".\nMi usuario de Roblox: @" + (chk.real || u) + (chk.estado === "si" ? " (verificado)" : "") + (grupos[grupoSel] ? "\nGrupo: " + grupos[grupoSel].nombre : ""); }
+  else if (modo === "gc") { que = "Gift Card Roblox " + gcMonto + " USD"; precio = fmt(precioGC(gcMonto)); msg = "¡Hola! Quiero una Gift Card de Roblox de " + gcMonto + " USD (≈ " + num(rinde(gcMonto).robux) + " Robux) por " + precio + ".\nMi nombre: " + u; }
   else { const p = CONFIG.ff[ffSel]; que = p.nombre + " (Free Fire)"; precio = fmt(precioFF(p)); msg = "¡Hola! Quiero comprar " + p.nombre + " de Free Fire por " + precio + ".\nMi ID de Free Fire (LATAM): " + u; }
   const d = new Date();
   guardarCompra({que, precio, para: u, fecha: d.toLocaleDateString("es-AR") + " " + d.toLocaleTimeString("es-AR", {hour: "2-digit", minute: "2-digit"})});
