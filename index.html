@@ -93,7 +93,7 @@ button{font-family:inherit}
 @media(max-width:360px){.chips{grid-template-columns:repeat(3,minmax(0,1fr))}.qty{grid-template-columns:56px 1fr 56px}}
 </style>
 <div class="sub2" id="subRbx" role="tablist" aria-label="Forma de recibir los Robux">
-  <button type="button" role="tab" id="sGP" class="on" aria-selected="true">Pago por grupo<small>Group Payouts · más barato</small></button>
+  <button type="button" role="tab" id="sGP" class="on" aria-selected="true">Pago por grupo<small>Group Payouts · al instante</small></button>
   <button type="button" role="tab" id="sGC" aria-selected="false">Gift Card<small>Código oficial · al instante</small></button>
 </div>
 <section class="hero" aria-live="polite">
@@ -175,27 +175,17 @@ button{font-family:inherit}
 .prod b{font-size:17px;font-weight:800;line-height:1.2}.prod small{color:var(--soft);font-size:13px;font-weight:600}
 .prod .p{margin-top:auto;padding-top:8px;font-weight:900;font-size:18px;white-space:nowrap}
 .prod.on .p{color:var(--vio2)}
+.ffi{cursor:pointer}
+.ffi .add,.ffi .cnt{margin-top:10px;width:100%}
+.ffi .add{min-height:42px;border-radius:12px;border:1px solid #3a3448;background:transparent;color:var(--ink);font-weight:800;font-size:15px;cursor:pointer}
+.ffi .cnt{display:grid;grid-template-columns:42px 1fr 42px;align-items:center;text-align:center;font-weight:900;font-size:17px}
+.ffi .cnt button{height:42px;border:0;border-radius:12px;background:#2a2535;color:#fff;font-size:22px;font-weight:700;cursor:pointer}
+.ffi .cnt button[data-a="+"]{background:var(--vio)}
+.vaciar{display:block;margin:20px 0 -14px auto;min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--soft);font-weight:700;font-size:14px;cursor:pointer}
 </style>
 <div id="secRbx">
   <div class="h2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.6"/></svg><h2>Más comprás, más barato</h2></div>
   <div class="tiers" id="tiers"></div>
-  <style>
-  .gsum{margin:-4px 0 12px;color:var(--soft);font-size:14px;font-weight:600}
-  .grupos{display:grid;gap:10px}
-  .grupo{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:14px 14px 14px 16px;border-radius:20px;background:var(--card);border:1px solid var(--line);cursor:pointer;text-align:left;color:var(--ink);font-size:16px;width:100%}
-  .grupo.on{border:2px solid var(--vio2);background:linear-gradient(160deg,#211a33,#17141f)}
-  .grupo.no{opacity:.55}
-  .radio{width:22px;height:22px;border-radius:50%;border:2px solid #4a4360;display:grid;place-items:center}
-  .grupo.on .radio{border-color:var(--vio2)}.grupo.on .radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--vio2)}
-  .grupo b{display:block;font-weight:800;line-height:1.2}
-  .grupo small{display:block;color:var(--soft);font-size:13px;font-weight:600}
-  .grupo .ok{color:var(--ok)}.grupo .falta{color:#ff9f6b}
-  .unir{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:14px;background:#2a2535;color:#fff;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
-  .grupo.on .unir{background:var(--vio)}
-  </style>
-  <div class="h2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/></svg><h2>Grupos disponibles</h2></div>
-  <p class="gsum" id="gsum">Cargando stock…</p>
-  <div class="grupos" id="grupos"></div>
 </div>
 <div id="secGC" hidden></div>
 <div id="secFF" hidden></div>
@@ -232,13 +222,13 @@ button{font-family:inherit}
 </style>
 <div class="h2" id="ayuda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01" stroke-linecap="round"/></svg><h2>Cómo te llegan</h2></div>
 <ol class="pasos" id="pasosRbx">
-  <li><span class="n">1</span><p><strong>Te unís a un grupo</strong> de la lista "Grupos disponibles" con el botón "Unirme".</p></li>
-  <li><span class="n">2</span><p><strong>Esperás 14 días</strong> en el grupo. Es una regla de Roblox para poder recibir Robux.</p></li>
-  <li><span class="n">3</span><p><strong>Pagás y te llegan</strong> directo a tu cuenta.</p></li>
+  <li><span class="n">1</span><p><strong>Elegís cuántos Robux querés</strong> y escribís tu usuario de Roblox (el @).</p></li>
+  <li><span class="n">2</span><p><strong>Pagás</strong> lo que te indicamos por WhatsApp.</p></li>
+  <li><span class="n">3</span><p><strong>Te llegan al instante</strong> a tu cuenta, sin unirte a ningún grupo ni esperar.</p></li>
 </ol>
 <ol class="pasos" id="pasosGC" hidden>
   <li><span class="n">1</span><p><strong>Elegís el valor</strong> de la tarjeta y pagás.</p></li>
-  <li><span class="n">2</span><p><strong>Te mandamos el código</strong> por WhatsApp. Es oficial de Roblox y no tenés que esperar 14 días.</p></li>
+  <li><span class="n">2</span><p><strong>Te mandamos el código</strong> por WhatsApp. Es un código oficial de Roblox.</p></li>
   <li><span class="n">3</span><p><strong>Lo canjeás desde el navegador</strong> en roblox.com/redeem (no se puede desde la app) y elegís tus Robux.</p></li>
 </ol>
 <ol class="pasos" id="pasosFF" hidden>
@@ -270,6 +260,12 @@ button{font-family:inherit}
 .nav button.on{color:var(--vio2)}
 .nav button.on::after{content:"";position:absolute;bottom:-4px;width:40px;height:3px;border-radius:3px;background:var(--vio2)}
 </style>
+<style>
+.carro{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));z-index:6;width:min(484px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 18px;border:0;border-radius:18px;background:linear-gradient(135deg,#8b4dff,#6d28d9);color:#fff;font-size:16px;font-weight:800;box-shadow:0 12px 30px -10px #000;cursor:pointer}
+.carro b{font-size:18px;font-weight:900;white-space:nowrap}
+body.con-carro{padding-bottom:170px}
+</style>
+<button type="button" class="carro" id="carro" hidden><span id="carroTxt"></span><b id="carroTot"></b></button>
 <nav class="nav" aria-label="Secciones">
   <button type="button" data-go="inicio" class="on"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
   <button type="button" data-go="productos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>Productos</button>
@@ -283,7 +279,8 @@ button{font-family:inherit}
 const CONFIG = {
   nombre: "Marquitos", acento: "AF",
   whatsapp: "5491125556157",   // con código de país, sin + ni espacios
-  verificador: "",             // link de tu Worker de Cloudflare, ej: "https://roblox-check.marquitosaf.workers.dev"
+  verificador: "https://roblox-check.gpamarcosgpa.workers.dev",
+  verificarFF: false,          // Garena bloquea la consulta con captcha; dejalo en false             // link de tu Worker de Cloudflare, ej: "https://roblox-check.marquitosaf.workers.dev"
   cotizacionRespaldo: 1750,    // se usa solo si no se puede leer Binance
   redondeo: 100,               // redondea el precio final hacia arriba a este múltiplo
   // Robux: precio en USDT por cada 1000
@@ -293,9 +290,6 @@ const CONFIG = {
     {desde: 5000, hasta: Infinity, usd: 8.5, nombre: "5.000 o más"}
   ],
   rapidos: [400, 800, 1000, 2000, 5000, 10000],
-  // Grupos: se leen de stock.json (editalo en GitHub). Esto es solo un respaldo.
-  stockArchivo: "stock.json",
-  gruposRespaldo: [],
   // Gift Cards de Roblox (Bitrefill): "costo" es lo que pagás en USDT
   gcMargen: 0.15, gcGananciaMinima: 1,
   gcMin: 10, gcMax: 500,   // montos permitidos en USD
@@ -336,9 +330,8 @@ const num = n => n.toLocaleString("es-AR");
 const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const R = () => Math.max(1, CONFIG.redondeo);
 const WA = String(CONFIG.whatsapp).replace(/\D/g, "");
-let tasa = CONFIG.cotizacionRespaldo, enVivo = false, cant = 1000, modo = "rbx", ffSel = 0, gcMonto = CONFIG.gcMin;
+let tasa = CONFIG.cotizacionRespaldo, enVivo = false, cant = 1000, modo = "rbx", ffCant = {}, gcMonto = CONFIG.gcMin;
 let ultima = 0, cargando = null;
-let grupos = CONFIG.gruposRespaldo, stockFecha = "", stockOk = false, grupoSel = -1;
 
 $("nombre").innerHTML = esc(CONFIG.nombre) + "<span>" + esc(CONFIG.acento) + "</span>";
 $("contacto").href = "https://wa.me/" + WA;
@@ -362,40 +355,8 @@ function renderRbx(){
     '<b>' + x.nombre + ' Robux</b><small>Precio por cada 1.000</small></span>' +
     '<span class="price"><span>' + fmt(Math.ceil(x.usd * tasa / R()) * R()) + '</span><small>c/ 1.000</small></span></div>'
   ).join("");
-  renderGrupos();
 }
 
-const alcanza = g => g.robux >= cant && cant >= g.minimo;
-function renderGrupos(){
-  const disp = grupos.filter(g => g.robux > 0);
-  const total = disp.reduce((a, g) => a + g.robux, 0);
-  if (!grupos.length) { $("gsum").textContent = stockOk ? "No hay grupos cargados por ahora. Consultanos por WhatsApp." : "Cargando stock…"; $("grupos").innerHTML = ""; return; }
-  if (grupoSel < 0 || !grupos[grupoSel] || !alcanza(grupos[grupoSel])) grupoSel = grupos.findIndex(alcanza);
-  const max = disp.reduce((a, g) => Math.max(a, g.robux), 0);
-  $("gsum").textContent = "Stock total: " + num(total) + " Robux" + (stockFecha ? " · actualizado " + stockFecha : "") +
-    (cant > max ? ". Ningún grupo tiene " + num(cant) + " Robux: escribinos y lo dividimos." : "");
-  $("grupos").innerHTML = grupos.map((g, i) => {
-    const sin = !(g.robux > 0), ok = alcanza(g);
-    const estado = sin ? '<span class="falta">Sin stock</span>' : ok ? '<span class="ok">Alcanza para tu pedido</span>' :
-      cant < g.minimo ? '<span class="falta">Mínimo ' + num(g.minimo) + ' Robux</span>' : '<span class="falta">No alcanza para ' + num(cant) + '</span>';
-    return '<div class="grupo' + (i === grupoSel ? ' on' : '') + (ok ? '' : ' no') + '" data-i="' + i + '" role="radio" tabindex="0" aria-checked="' + (i === grupoSel) + '">' +
-      '<span class="radio"></span><span><b>' + esc(g.nombre) + '</b><small>' + (sin ? '—' : num(g.robux) + ' Robux · mín. ' + num(g.minimo)) + '</small><small>' + estado + '</small></span>' +
-      '<a class="unir" href="https://www.roblox.com/communities/' + g.id + '" target="_blank" rel="noopener">Unirme</a></div>';
-  }).join("");
-}
-function limpiarGrupos(d){
-  const l = Array.isArray(d) ? d : (d && d.grupos) || [];
-  return l.map(g => ({nombre: String(g.nombre || "Grupo"), id: Math.floor(+g.id) || 0, robux: Math.max(0, Math.floor(+g.robux) || 0), minimo: Math.max(1, Math.floor(+g.minimo) || 100)})).filter(g => g.id > 0);
-}
-async function cargarStock(){
-  try {
-    const r = await fetch(CONFIG.stockArchivo + "?t=" + Date.now(), {cache: "no-store"});
-    if (!r.ok) throw 0;
-    const d = await r.json();
-    grupos = limpiarGrupos(d); stockFecha = String((d && d.actualizado) || ""); stockOk = true;
-  } catch (e) { stockOk = true; }
-  if (modo === "rbx") renderGrupos();
-}
 
 function grid(lista, sel, precio, nombre, det){
   return '<div class="prods">' + lista.map((x, i) =>
@@ -465,22 +426,29 @@ function setGC(v){
   render();
 }
 
+const ffItems = () => Object.keys(ffCant).map(Number).filter(i => ffCant[i] > 0).map(i => ({p: CONFIG.ff[i], q: ffCant[i]}));
+const totalFF = () => ffItems().reduce((a, x) => a + precioFF(x.p) * x.q, 0);
 function renderFF(){
-  const p = CONFIG.ff[ffSel];
-  $("total").textContent = fmt(precioFF(p));
-  $("detalle").textContent = p.nombre + " · " + p.det;
+  const it = ffItems(), n = it.reduce((a, x) => a + x.q, 0);
+  $("carroTxt").textContent = n + (n === 1 ? " producto · Pedir" : " productos · Pedir"); $("carroTot").textContent = fmt(totalFF());
+  $("total").textContent = fmt(totalFF());
+  $("detalle").textContent = n ? n + (n === 1 ? " producto: " : " productos: ") + it.map(x => (x.q > 1 ? x.q + "× " : "") + x.p.nombre).join(", ") : "Tocá uno o más productos para sumarlos";
   const grupos = [...new Set(CONFIG.ff.map(x => x.grupo))];
-  $("secFF").innerHTML = grupos.map(g => {
+  $("secFF").innerHTML = (n ? '<button type="button" class="vaciar" id="ffVaciar">Vaciar selección</button>' : '') + grupos.map(g => {
     const idx = CONFIG.ff.map((x, i) => i).filter(i => CONFIG.ff[i].grupo === g);
-    return titulo(g) + '<div class="prods">' + idx.map(i => { const x = CONFIG.ff[i];
-      return '<button type="button" class="prod' + (i === ffSel ? ' on' : '') + '" data-i="' + i + '"><b>' + esc(x.nombre) +
-        '</b><small>' + esc(x.det) + '</small><span class="p">' + fmt(precioFF(x)) + '</span></button>'; }).join("") + '</div>';
+    return titulo(g) + '<div class="prods">' + idx.map(i => { const x = CONFIG.ff[i], q = ffCant[i] || 0;
+      return '<div class="prod ffi' + (q ? ' on' : '') + '" data-i="' + i + '"><b>' + esc(x.nombre) +
+        '</b><small>' + esc(x.det) + '</small><span class="p">' + fmt(precioFF(x)) + '</span>' +
+        (q ? '<span class="cnt"><button type="button" data-a="-" aria-label="Quitar uno">−</button><span>' + q + '</span><button type="button" data-a="+" aria-label="Agregar otro">+</button></span>'
+           : '<button type="button" class="add" data-a="+">Agregar</button>') + '</div>'; }).join("") + '</div>';
   }).join("");
 }
 
 const LBL = {rbx: ["Tu usuario de Roblox (el @)", "Jugador123", "text"],
              gc:  ["Tu nombre (para el pedido)", "Ej: Sofi", "text"],
              ff:  ["Tu ID de Free Fire (servidor LATAM)", "Ej: 123456789", "numeric"]};
+const HINT = {rbx: "Es el que empieza con @ en tu perfil, no el nombre que se ve arriba.",
+              ff: "Lo ves tocando tu avatar arriba a la izquierda en el juego. Son solo números."};
 function render(){
   const robux = modo !== "ff";
   $("tRbx").classList.toggle("on", robux); $("tRbx").setAttribute("aria-selected", robux);
@@ -491,10 +459,12 @@ function render(){
   $("ctlGC").hidden = modo !== "gc";
   $("secGC").hidden = $("pasosGC").hidden = modo !== "gc";
   $("secFF").hidden = $("pasosFF").hidden = modo !== "ff";
+  $("carro").hidden = !(modo === "ff" && ffItems().length);
+  document.body.classList.toggle("con-carro", !$("carro").hidden);
   const [l, ph, im] = LBL[modo];
   $("userLbl").textContent = l; $("user").placeholder = ph; $("user").inputMode = im;
-  $("userHint").hidden = modo !== "rbx"; $("arroba").classList.toggle("con", modo === "rbx");
-  if (modo !== "rbx") $("uchk").innerHTML = "";
+  $("userHint").hidden = modo === "gc"; if (HINT[modo]) $("userHint").textContent = HINT[modo]; $("arroba").classList.toggle("con", modo === "rbx");
+  if (modo === "gc") $("uchk").innerHTML = "";
   modo === "rbx" ? renderRbx() : modo === "gc" ? renderGC() : renderFF();
   ajustarTotal();
 }
@@ -564,12 +534,53 @@ async function verificar(){
   return chk;
 }
 $("user").addEventListener("input", () => {
+  if (modo === "ff") {
+    const v = $("user").value, d = v.replace(/\D/g, ""); if (v !== d) $("user").value = d;
+    clearTimeout(ffTimer); ffSeq++; mostrarChk(""); ffChk = {id: "", estado: ""};
+    ffTimer = setTimeout(verificarFF, 700); return;
+  }
   if (modo !== "rbx") return;
   const v = $("user").value; if (v.startsWith("@")) $("user").value = v.replace(/^@+/, "");
   clearTimeout(chkTimer); chkSeq++; mostrarChk(""); chk = {user: "", estado: ""};
   chkTimer = setTimeout(verificar, 700);
 });
-$("user").addEventListener("blur", () => { if (modo === "rbx") { clearTimeout(chkTimer); verificar(); } });
+$("user").addEventListener("blur", () => {
+  if (modo === "rbx") { clearTimeout(chkTimer); verificar(); }
+  if (modo === "ff") { clearTimeout(ffTimer); verificarFF(); }
+});
+
+/* Verificar ID de Free Fire (necesita el verificador de Cloudflare) */
+let ffChk = {id: "", estado: ""}, ffTimer = 0, ffSeq = 0;
+async function verificarFF(){
+  if (modo !== "ff") return ffChk;
+  const id = $("user").value.replace(/\D/g, "");
+  if (!id) { ffChk = {id: "", estado: ""}; mostrarChk(""); return ffChk; }
+  if (ffChk.id === id && ffChk.estado) return ffChk;
+  if (!/^\d{6,13}$/.test(id)) {
+    ffChk = {id, estado: "invalido"};
+    mostrarChk('<span class="no">El ID de Free Fire tiene solo números (entre 6 y 13). Lo ves tocando tu avatar en el juego.</span>');
+    return ffChk;
+  }
+  if (!CONFIG.verificador || !CONFIG.verificarFF) { ffChk = {id, estado: "nose"}; mostrarChk('<span class="nose">Revisá bien tu ID: la recarga se hace a ese número y no se puede deshacer.</span>'); return ffChk; }
+  const seq = ++ffSeq;
+  mostrarChk('<span class="nose">Buscando el ID ' + esc(id) + '…</span>');
+  try {
+    const d = await getJSON(CONFIG.verificador.replace(/\/+$/, "") + "/?ff=" + id);
+    if (seq !== ffSeq) return ffChk;
+    if (d && d.existe === true) {
+      ffChk = {id, estado: "si", nick: String(d.nickname || ""), region: String(d.region || "")};
+      mostrarChk('<span class="si">✓ Cuenta encontrada: ' + esc(ffChk.nick) + (ffChk.region ? ' · región ' + esc(ffChk.region) : '') + '</span>');
+    } else if (d && d.existe === false) {
+      ffChk = {id, estado: "no"};
+      mostrarChk('<span class="no">No existe ninguna cuenta con el ID ' + esc(id) + '. Revisalo antes de pedir.</span>');
+    } else throw 0;
+  } catch (e) {
+    if (seq !== ffSeq) return ffChk;
+    ffChk = {id, estado: "nose"};
+    mostrarChk('<span class="nose">No pudimos verificar el ID ahora. Revisá que esté bien escrito.</span>');
+  }
+  return ffChk;
+}
 
 function setCant(v){
   v = Math.round((+v || 0) / 100) * 100;
@@ -587,14 +598,6 @@ let subRobux = "rbx";
 $("tRbx").addEventListener("click", () => setModo(subRobux));
 $("sGP").addEventListener("click", () => { subRobux = "rbx"; setModo("rbx"); });
 $("sGC").addEventListener("click", () => { subRobux = "gc"; setModo("gc"); });
-function tocarGrupo(ev){
-  if (ev.target.closest(".unir")) return;
-  const c = ev.target.closest(".grupo"); if (!c) return;
-  const i = +c.dataset.i; if (!alcanza(grupos[i])) return;
-  grupoSel = i; renderGrupos();
-}
-$("grupos").addEventListener("click", tocarGrupo);
-$("grupos").addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); tocarGrupo(ev); } });
 $("tFF").addEventListener("click", () => setModo("ff"));
 $("secGC").addEventListener("click", ev => {
   const b = ev.target.closest(".prod"); if (!b) return;
@@ -618,7 +621,16 @@ $("rchips").addEventListener("click", ev => { const b = ev.target.closest("butto
 $("rmenos").addEventListener("click", () => setRobuxGC(gcRobux - 100));
 $("rmas").addEventListener("click", () => setRobuxGC(gcRobux + 100));
 $("rcant").addEventListener("change", ev => setRobuxGC(ev.target.value));
-$("secFF").addEventListener("click", ev => elegir(ev, i => ffSel = i));
+$("carro").addEventListener("click", () => { $("form").scrollIntoView({behavior: "smooth", block: "center"}); setTimeout(() => $("user").focus({preventScroll: true}), 400); });
+$("secFF").addEventListener("click", ev => {
+  if (ev.target.closest("#ffVaciar")) { ffCant = {}; render(); return; }
+  const c = ev.target.closest(".ffi"); if (!c) return;
+  const i = +c.dataset.i, b = ev.target.closest("button[data-a]");
+  const d = b && b.dataset.a === "-" ? -1 : 1;
+  if (!b && ffCant[i]) return; // tocar la tarjeta ya elegida no suma de más
+  ffCant[i] = Math.min(Math.max((ffCant[i] || 0) + d, 0), 20);
+  render();
+});
 $("chips").innerHTML = CONFIG.rapidos.map(q => '<button type="button" data-q="' + q + '">' + num(q) + '</button>').join("");
 $("chips").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) setCant(b.dataset.q); });
 $("menos").addEventListener("click", () => setCant(cant - 100));
@@ -646,13 +658,24 @@ $("form").addEventListener("submit", async ev => {
     const c = await verificar();
     if (c.estado === "no" || c.estado === "invalido") { $("err").textContent = "Corregí tu usuario de Roblox antes de pedir."; $("user").focus(); return; }
   }
+  if (modo === "ff" && ffItems().length) {
+    $("err").textContent = "Verificando ID…";
+    const c = await verificarFF();
+    if (c.estado === "no" || c.estado === "invalido") { $("err").textContent = "Corregí tu ID de Free Fire antes de pedir."; $("user").focus(); return; }
+  }
   $("err").textContent = "Confirmando el precio…";
   await cargarCotizacion(); // precio fresco justo antes de pedir
   $("err").textContent = "";
   let msg, que, precio;
-  if (modo === "rbx") { que = num(cant) + " Robux"; precio = fmt(precioRbx(cant)); msg = "¡Hola! Quiero comprar " + que + " por " + precio + ".\nMi usuario de Roblox: @" + (chk.real || u) + (chk.estado === "si" ? " (verificado)" : "") + (grupos[grupoSel] ? "\nGrupo: " + grupos[grupoSel].nombre : ""); }
+  if (modo === "rbx") { que = num(cant) + " Robux"; precio = fmt(precioRbx(cant)); msg = "¡Hola! Quiero comprar " + que + " por " + precio + ".\nMi usuario de Roblox: @" + (chk.real || u) + (chk.estado === "si" ? " (verificado)" : ""); }
   else if (modo === "gc") { que = "Gift Card Roblox " + gcMonto + " USD"; precio = fmt(precioGC(gcMonto)); msg = "¡Hola! Quiero una Gift Card de Roblox de " + gcMonto + " USD (≈ " + num(rinde(gcMonto).robux) + " Robux) por " + precio + ".\nMi nombre: " + u; }
-  else { const p = CONFIG.ff[ffSel]; que = p.nombre + " (Free Fire)"; precio = fmt(precioFF(p)); msg = "¡Hola! Quiero comprar " + p.nombre + " de Free Fire por " + precio + ".\nMi ID de Free Fire (LATAM): " + u; }
+  else {
+    const it = ffItems();
+    if (!it.length) { $("err").textContent = "Elegí al menos un producto de Free Fire."; return; }
+    que = it.map(x => (x.q > 1 ? x.q + "× " : "") + x.p.nombre).join(", ") + " (Free Fire)"; precio = fmt(totalFF());
+    msg = "¡Hola! Quiero comprar de Free Fire:\n" + it.map(x => "• " + (x.q > 1 ? x.q + "× " : "") + x.p.nombre + " — " + fmt(precioFF(x.p) * x.q)).join("\n") +
+      "\nTotal: " + precio + "\nMi ID de Free Fire (LATAM): " + u.replace(/\D/g, "") + (ffChk.estado === "si" ? " (verificado: " + ffChk.nick + ")" : "");
+  }
   const d = new Date();
   guardarCompra({que, precio, para: u, fecha: d.toLocaleDateString("es-AR") + " " + d.toLocaleTimeString("es-AR", {hour: "2-digit", minute: "2-digit"})});
   renderCompras();
@@ -698,8 +721,7 @@ async function leerCotizacion(){
 }
 
 const refrescar = () => { if (Date.now() - ultima > 15000) cargarCotizacion(); };
-render(); setCot(); renderCompras(); cargarCotizacion(); cargarStock();
-setInterval(() => { if (!document.hidden) cargarStock(); }, 2 * 60 * 1000);
+render(); setCot(); renderCompras(); cargarCotizacion();
 setInterval(() => { if (!document.hidden) cargarCotizacion(); }, 60 * 1000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) refrescar(); });
 addEventListener("focus", refrescar);
