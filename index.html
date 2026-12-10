@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0a0b">
 <title>MarquitosAF · Recargas</title>
-<meta name="claude:search" content="Tienda de recargas digitales en pesos argentinos: calculadora de Robux, gift cards de Roblox y recargas de Free Fire con precio según la cotización del USDT. El cliente elige cantidad o paquete, ve el total grande y manda el pedido por WhatsApp. Diseño oscuro rojo navideño con pantallas de inicio, Robux, Free Fire, mis compras y ayuda, y barra de navegación inferior como una app.">
+<meta name="claude:search" content="Tienda de recargas digitales en pesos argentinos: calculadora de Robux, gift cards de Roblox, tokens de Grow a Garden y recargas de Free Fire con precio según la cotización del USDT. El cliente elige cantidad o paquete, ve el total grande y manda el pedido por WhatsApp. Diseño oscuro rojo navideño con pantallas de inicio, Robux, Free Fire, mis compras y ayuda, y barra de navegación inferior como una app.">
 <meta name="description" content="Robux, Gift Cards de Roblox y recargas de Free Fire con precios en pesos al instante. Pedí por WhatsApp.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MarquitosAF">
@@ -104,6 +104,11 @@ button,[role="button"],[role="tab"],.nav,.carro{-webkit-user-select:none;user-se
 .cat .ico{width:56px;height:56px;margin:0 0 auto;object-fit:contain}
 .cat b{font-size:19px;font-weight:900;line-height:1.15;margin-top:12px}
 .cat small{color:var(--soft);font-size:13px;font-weight:600;line-height:1.3;padding-right:34px}
+.cat.ancho{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center;gap:14px;padding:14px 16px;background:radial-gradient(70% 140% at 100% 0,#1f4a25 0,transparent 65%),linear-gradient(160deg,#241718,#141112)}
+.cat.ancho .ico{width:52px;height:52px;margin:0;flex:none}.cat.ancho .ico svg,.cat.ancho .ico img{width:100%;height:100%;object-fit:contain}
+.hero .gagart img{width:100px;height:100px}
+.cat.ancho .txt{display:flex;flex-direction:column}.cat.ancho b{margin-top:0}
+.cat.ancho .ir{position:static;margin-left:auto;flex:none}
 .cat .ir{position:absolute;right:12px;bottom:12px;width:28px;height:28px;border-radius:50%;background:var(--red);display:grid;place-items:center}
 .cat .ir svg{width:14px;height:14px}
 .feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px;border-radius:20px;border:1px solid #5a1a1f;background:linear-gradient(160deg,#2a1012,#161213);overflow:hidden}
@@ -133,6 +138,11 @@ button,[role="button"],[role="tab"],.nav,.carro{-webkit-user-select:none;user-se
   <button type="button" class="cat prod-cat" data-go="freefire">
     <svg class="ico" data-logo="freefire" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c1.2 4.5 6.8 6.6 6.8 13a6.8 6.8 0 0 1-13.6 0c0-3.4 2.2-5.6 3.4-6.8 0 2.3 1.1 3.4 2.3 3.4 0-4.5-1.2-6.8 1.1-9.6z" fill="url(#fl)"/><path d="M12 13.2l2.6 2.6L12 20.2l-2.6-4.4z" fill="#9fe3ff"/></svg>
     <b>Free Fire</b><small>Diamantes, pases y niveles (LATAM)</small>
+    <span class="ir"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+  </button>
+  <button type="button" class="cat prod-cat ancho" data-go="gag">
+    <span class="ico brote"><svg data-logo="gag" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8" stroke="#3fa34d" stroke-width="2.4" stroke-linecap="round"/><path d="M12 13C12 8 8.5 5 3.5 5c0 5 3.5 8 8.5 8z" fill="#4cc25a"/><path d="M12 11c0-4.4 3.2-7.2 8-7.2 0 4.6-3.3 7.2-8 7.2z" fill="#7ee07f"/><ellipse cx="12" cy="21" rx="6.5" ry="1.8" fill="#7a4a24"/></svg></span>
+    <span class="txt"><b>Grow a Garden</b><small>Tokens al mejor precio</small></span>
     <span class="ir"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
   </button>
   <button type="button" class="cat" data-go="compras">
@@ -240,6 +250,28 @@ button,[role="button"],[role="tab"],.nav,.carro{-webkit-user-select:none;user-se
 </div>
 </section>
 
+<!-- ============ GROW A GARDEN ============ -->
+<section class="view vprod" id="v-gag" data-view="gag">
+<style>
+.banner.verde{background:radial-gradient(80% 120% at 90% 10%,#1f6a2b 0,#12301a 55%,#101411 100%);border-color:#245a2e}
+.banner.verde .brote-grande{position:absolute;right:10px;bottom:-6px;width:130px;height:130px}
+</style>
+<div class="top"><button type="button" class="back" data-back aria-label="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <h2><svg data-logo="gag" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8" stroke="#3fa34d" stroke-width="2.4" stroke-linecap="round"/><path d="M12 13C12 8 8.5 5 3.5 5c0 5 3.5 8 8.5 8z" fill="#4cc25a"/><path d="M12 11c0-4.4 3.2-7.2 8-7.2 0 4.6-3.3 7.2-8 7.2z" fill="#7ee07f"/><ellipse cx="12" cy="21" rx="6.5" ry="1.8" fill="#7a4a24"/></svg>Grow a Garden</h2><span></span></div>
+<div class="vgrid">
+  <div class="intro">
+    <div class="banner verde">
+      <h3>Tokens de Grow a Garden</h3>
+      <p>Elegí cuántos tokens querés y te los pasamos a tu cuenta de Roblox.</p>
+      <span class="server">Precio en pesos, actualizado</span>
+      <span class="brote-grande gem-flota"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8" stroke="#3fa34d" stroke-width="2.4" stroke-linecap="round"/><path d="M12 13C12 8 8.5 5 3.5 5c0 5 3.5 8 8.5 8z" fill="#4cc25a"/><path d="M12 11c0-4.4 3.2-7.2 8-7.2 0 4.6-3.3 7.2-8 7.2z" fill="#7ee07f"/><ellipse cx="12" cy="21" rx="6.5" ry="1.8" fill="#7a4a24"/></svg></span>
+    </div>
+  </div>
+  <div class="slot-hero" data-slot="gag"></div>
+  <div class="slot-form" data-slot="gag"></div>
+</div>
+</section>
+
 <!-- ============ MIS COMPRAS ============ -->
 <section class="view" id="v-compras" data-view="compras">
 <style>
@@ -295,6 +327,7 @@ button,[role="button"],[role="tab"],.nav,.carro{-webkit-user-select:none;user-se
   <details open><summary>¿Cómo me llegan los Robux por grupo?</summary><p>Elegís cuántos Robux querés, escribís tu usuario de Roblox (el que empieza con @) y pagás lo que te indicamos por WhatsApp. Te llegan al instante a tu cuenta, sin unirte a ningún grupo ni esperar.</p></details>
   <details><summary>¿Cómo uso una Gift Card?</summary><p>Te mandamos un código oficial de Roblox por WhatsApp. Lo canjeás desde el navegador en roblox.com/redeem (no se puede desde la app) y con ese saldo comprás tus Robux en la web, donde rinde más.</p></details>
   <details><summary>¿Cómo cargo diamantes de Free Fire?</summary><p>Elegís uno o más productos, nos pasás tu ID de jugador (lo ves tocando tu avatar arriba a la izquierda en el juego) y pagás. Solo cuentas del servidor LATAM. Revisá bien tu ID: la recarga no se puede deshacer.</p></details>
+  <details><summary>¿Cómo recibo los Tokens de Grow a Garden?</summary><p>Elegís cuántos tokens querés, escribís tu usuario de Roblox (el que empieza con @) y pagás lo que te indicamos por WhatsApp. Después coordinamos la entrega en el juego con tu usuario.</p></details>
   <details><summary>¿Cómo se calculan los precios?</summary><p>Los precios están en pesos y se calculan con la cotización del USDT, que se actualiza sola cada minuto. El precio final te lo confirmamos por WhatsApp.</p></details>
   <details><summary>¿Dónde veo mis pedidos?</summary><p>En "Mis compras" quedan los pedidos que mandaste desde este celular, con su número. Si cambiás de celular o borrás los datos del navegador, no aparecen, pero el pedido sigue en nuestro WhatsApp.</p></details>
 </div>
@@ -313,6 +346,7 @@ button,[role="button"],[role="tab"],.nav,.carro{-webkit-user-select:none;user-se
 .art{position:absolute;right:16px;top:12px;width:100px;height:100px;overflow:visible;pointer-events:none}
 .hero .gemart{display:none;object-fit:contain;filter:drop-shadow(0 10px 12px #0008)}
 .hero.ff .coinart{display:none}.hero.ff .gemart{display:block}
+.hero .gagart{display:none}.hero.gag .coinart{display:none}.hero.gag .gagart{display:block}
 .lbl{position:relative;font-size:17px;font-weight:700;color:#e3dcdc}
 .big{position:relative;font-size:clamp(42px,12.5vw,58px);line-height:1;font-weight:900;margin:8px 0 6px;white-space:nowrap;letter-spacing:-1px;min-height:clamp(42px,12.5vw,58px);display:flex;align-items:flex-end;font-variant-numeric:tabular-nums}
 .big.largo{font-size:clamp(34px,10vw,48px)}
@@ -407,6 +441,7 @@ button,[role="button"],[role="tab"],.nav,.carro{-webkit-user-select:none;user-se
     </g>
   </svg>
   <img class="art gemart gem-flota" alt="" src="data:image/webp;base64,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">
+  <span class="art gagart gem-flota"><svg data-logo="gag" width="100" height="100" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8" stroke="#3fa34d" stroke-width="2.4" stroke-linecap="round"/><path d="M12 13C12 8 8.5 5 3.5 5c0 5 3.5 8 8.5 8z" fill="#4cc25a"/><path d="M12 11c0-4.4 3.2-7.2 8-7.2 0 4.6-3.3 7.2-8 7.2z" fill="#7ee07f"/><ellipse cx="12" cy="21" rx="6.5" ry="1.8" fill="#7a4a24"/></svg></span>
   <div class="lbl">Total a pagar</div>
   <div class="big" id="total">$ —</div>
   <div class="sub" id="detalle">&nbsp;</div>
@@ -417,6 +452,14 @@ button,[role="button"],[role="tab"],.nav,.carro{-webkit-user-select:none;user-se
       <button type="button" class="mas" id="mas" aria-label="Sumar 100 Robux">+</button>
     </div>
     <div class="chips" id="chips"></div>
+  </div>
+  <div id="ctlGAG" hidden>
+    <div class="qty">
+      <button type="button" class="menos" id="tmenos" aria-label="Restar 100 tokens">−</button>
+      <input id="tcant" type="number" inputmode="numeric" min="100" step="100" value="1000" aria-label="Cantidad de tokens">
+      <button type="button" class="mas" id="tmas" aria-label="Sumar 100 tokens">+</button>
+    </div>
+    <div class="chips" id="tchips"></div>
   </div>
   <div id="ctlGC" hidden>
     <div class="por" role="tablist" aria-label="Cómo querés elegir">
@@ -520,6 +563,9 @@ const CONFIG = {
     {desde: 5000, hasta: Infinity, usd: 8.5, nombre: "5.000 o más"}
   ],
   rapidos: [400, 800, 1000, 2000, 5000, 10000],
+  // Grow a Garden: precio de venta en pesos por cada 1.000 tokens, a la cotización indicada.
+  // Si el USDT sube o baja, el precio se ajusta en la misma proporción.
+  gag: {arsPor1k: 3000, aCotizacion: 1750, minimo: 100, paso: 100, rapidos: [100, 500, 1000, 5000, 10000, 50000]},
   // Gift Cards de Roblox (Bitrefill): "costo" es lo que pagás en USDT
   gcMargen: 0.15, gcGananciaMinima: 1,
   gcMin: 10, gcMax: 500,   // montos permitidos en USD
@@ -570,6 +616,7 @@ const ICO = {
   gift: '<svg viewBox="0 0 24 24" fill="none" stroke="#ff4d4d" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12"/><path d="M12 9c-1.5-4-6-4-6-1.5S10 9 12 9zm0 0c1.5-4 6-4 6-1.5S14 9 12 9z"/></svg>'
 };
 ICO.coinBig = ICO.coin.replace('class="ti"', '');
+ICO.brote = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8" stroke="#3fa34d" stroke-width="2.4" stroke-linecap="round"/><path d="M12 13C12 8 8.5 5 3.5 5c0 5 3.5 8 8.5 8z" fill="#4cc25a"/><path d="M12 11c0-4.4 3.2-7.2 8-7.2 0 4.6-3.3 7.2-8 7.2z" fill="#7ee07f"/><ellipse cx="12" cy="21" rx="6.5" ry="1.8" fill="#7a4a24"/></svg>';
 
 /* Íconos propios opcionales: si subís robux.png y/o freefire.png a la misma carpeta que esta página,
    reemplazan a los íconos dibujados (moneda y llama). Si no están, se usan los de siempre. */
@@ -583,6 +630,7 @@ function logoPropio(nombre, archivo){
     }
     if (nombre === "robux") { ICO.coin = tag("ti"); ICO.coinBig = tag(""); render(); renderCompras(); }
     if (nombre === "freefire") { ICO.fire = tag(""); renderCompras(); }
+    if (nombre === "gag") { ICO.brote = tag(""); renderCompras(); }
   };
   im.src = archivo;
 }
@@ -607,12 +655,15 @@ function setTotal(v){
 }
 const WA = String(CONFIG.whatsapp).replace(/\D/g, "");
 let vista = "inicio";
+let gagCant = 1000;
 let tasa = CONFIG.cotizacionRespaldo, enVivo = false, cant = 1000, modo = "rbx", ffCant = {}, gcMonto = CONFIG.gcMin;
 let ultima = 0, cargando = null;
 
 $("contacto").href = $("soporte").href = "https://wa.me/" + WA;
 
 const escala = q => CONFIG.escalas.find(e => q >= e.desde && q <= e.hasta) || CONFIG.escalas[0];
+const precioGAG = n => Math.ceil(n / 1000 * CONFIG.gag.arsPor1k * tasa / CONFIG.gag.aCotizacion / R()) * R();
+const usaRoblox = () => modo === "rbx" || modo === "gag";
 const precioRbx = q => Math.ceil(q / 1000 * escala(q).usd * tasa / R()) * R();
 const ventaFF = c => Math.max(c * (1 + CONFIG.ffMargen), c + CONFIG.ffGananciaMinima);
 const precioFF = p => Math.ceil(ventaFF(p.costo) * tasa / R()) * R();
@@ -726,22 +777,36 @@ function renderFF(){
 }
 
 const LBL = {rbx: ["Tu usuario de Roblox (el @)", "Jugador123", "text"],
+             gag: ["Tu usuario de Roblox (el @)", "Jugador123", "text"],
              gc:  ["Tu nombre (para el pedido)", "Ej: Sofi", "text"],
              ff:  ["Tu ID de Free Fire (servidor LATAM)", "Ej: 123456789", "numeric"]};
 const HINT = {rbx: "Es el que empieza con @ en tu perfil, no el nombre que se ve arriba.",
+              gag: "Es el que empieza con @ en tu perfil de Roblox, no el nombre que se ve arriba.",
               ff: "Lo ves tocando tu avatar arriba a la izquierda en el juego. Son solo números."};
 function render(){
   for (const [m, t] of [["rbx", "sGP"], ["gc", "sGC"]]) { $(t).classList.toggle("on", modo === m); $(t).setAttribute("aria-selected", modo === m); }
   $("ctlRbx").hidden = $("secRbx").hidden = modo !== "rbx";
   $("ctlGC").hidden = $("secGC").hidden = modo !== "gc";
   $("hero").classList.toggle("ff", modo === "ff");
+  $("hero").classList.toggle("gag", modo === "gag");
+  $("ctlGAG").hidden = modo !== "gag";
   $("carro").hidden = !(vista === "freefire" && ffItems().length);
   document.body.classList.toggle("con-carro", !$("carro").hidden);
   const [l, ph, im] = LBL[modo];
   $("userLbl").textContent = l; $("user").placeholder = ph; $("user").inputMode = im;
-  $("userHint").hidden = modo === "gc"; if (HINT[modo]) $("userHint").textContent = HINT[modo]; $("arroba").classList.toggle("con", modo === "rbx");
+  $("userHint").hidden = modo === "gc"; if (HINT[modo]) $("userHint").textContent = HINT[modo]; $("arroba").classList.toggle("con", usaRoblox());
   if (modo === "gc") $("uchk").innerHTML = "";
-  modo === "rbx" ? renderRbx() : modo === "gc" ? renderGC() : renderFF();
+  modo === "rbx" ? renderRbx() : modo === "gc" ? renderGC() : modo === "gag" ? renderGAG() : renderFF();
+}
+function renderGAG(){
+  setTotal(precioGAG(gagCant));
+  $("detalle").textContent = num(gagCant) + " tokens · " + fmt(precioGAG(1000)) + " cada 1.000";
+  $("tcant").value = gagCant;
+  for (const b of $("tchips").children) b.classList.toggle("on", +b.dataset.q === gagCant);
+}
+function setGAG(v){
+  const g = CONFIG.gag; v = Math.round((+v || 0) / 100) * 100;
+  gagCant = Math.min(Math.max(v, g.minimo), 10000000); render();
 }
 
 /* Mis compras: se guardan solo en este celular */
@@ -751,7 +816,7 @@ function guardarCompra(c){ try { const l = leerCompras(); l.unshift(c); localSto
 function renderCompras(){
   const q = ($("buscar").value || "").trim().toLowerCase();
   const todas = leerCompras(), l = q ? todas.filter(c => [c.id, c.que, c.para, c.precio, c.fecha].join(" ").toLowerCase().includes(q)) : todas;
-  const ic = c => c.tipo === "ff" ? ICO.fire : c.tipo === "gc" ? ICO.gift : ICO.coinBig;
+  const ic = c => c.tipo === "ff" ? ICO.fire : c.tipo === "gc" ? ICO.gift : c.tipo === "gag" ? ICO.brote : ICO.coinBig;
   $("compras").innerHTML = l.length ? l.map((c, i) =>
     '<div class="compra" style="animation-delay:' + Math.min(i, 6) * 40 + 'ms"><span class="ci">' + ic(c) + '</span><span>' +
     '<span class="l1"><b>' + esc(c.id ? "#" + c.id : "Pedido") + '</b><span class="estado">Enviado por WhatsApp</span></span>' +
@@ -788,7 +853,7 @@ async function fotoUsuario(id){
 }
 function mostrarChk(html){ $("uchk").innerHTML = html; }
 async function verificar(){
-  if (modo !== "rbx") return chk;
+  if (!usaRoblox()) return chk;
   const u = limpiarUser($("user").value);
   if (!u) { chk = {user: "", estado: ""}; mostrarChk(""); return chk; }
   if (chk.user === u && chk.estado) return chk;
@@ -820,13 +885,13 @@ $("user").addEventListener("input", () => {
     clearTimeout(ffTimer); ffSeq++; mostrarChk(""); ffChk = {id: "", estado: ""};
     ffTimer = setTimeout(verificarFF, 700); return;
   }
-  if (modo !== "rbx") return;
+  if (!usaRoblox()) return;
   const v = $("user").value; if (v.startsWith("@")) $("user").value = v.replace(/^@+/, "");
   clearTimeout(chkTimer); chkSeq++; mostrarChk(""); chk = {user: "", estado: ""};
   chkTimer = setTimeout(verificar, 700);
 });
 $("user").addEventListener("blur", () => {
-  if (modo === "rbx") { clearTimeout(chkTimer); verificar(); }
+  if (usaRoblox()) { clearTimeout(chkTimer); verificar(); }
   if (modo === "ff") { clearTimeout(ffTimer); verificarFF(); }
 });
 
@@ -897,6 +962,9 @@ function mantener(btn, paso){
 }
 
 let subRobux = "rbx";
+$("tchips").innerHTML = CONFIG.gag.rapidos.map(q => '<button type="button" data-q="' + q + '">' + (q >= 1000 ? num(q / 1000) + "k" : num(q)) + '</button>').join("");
+$("tchips").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) setGAG(b.dataset.q); });
+$("tcant").addEventListener("change", ev => setGAG(ev.target.value));
 $("sGP").addEventListener("click", () => { subRobux = "rbx"; setModo("rbx"); });
 $("sGC").addEventListener("click", () => { subRobux = "gc"; setModo("gc"); });
 $("secGC").addEventListener("click", ev => {
@@ -933,12 +1001,15 @@ $("secFF").addEventListener("click", ev => {
 });
 $("chips").innerHTML = CONFIG.rapidos.map(q => '<button type="button" data-q="' + q + '">' + num(q) + '</button>').join("");
 $("chips").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) setCant(b.dataset.q); });
+mantener($("tmenos"), k => setGAG(gagCant - CONFIG.gag.paso * k));
+mantener($("tmas"), k => setGAG(gagCant + CONFIG.gag.paso * k));
 mantener($("menos"), k => setCant(cant - 100 * k));
 mantener($("mas"), k => setCant(cant + 100 * k));
 $("cant").addEventListener("change", ev => setCant(ev.target.value));
 
 /* Pantallas: #inicio, #robux, #freefire, #compras, #ayuda */
-const VISTAS = ["inicio", "robux", "freefire", "compras", "ayuda"];
+const VISTAS = ["inicio", "robux", "freefire", "gag", "compras", "ayuda"];
+const PROD = ["robux", "freefire", "gag"];
 let ultimaProd = "robux", hist = 0;
 function ir(v, push){
   if (!VISTAS.includes(v)) v = "inicio";
@@ -946,15 +1017,15 @@ function ir(v, push){
   vista = v;
   for (const s of document.querySelectorAll(".view")) s.classList.toggle("on", s.dataset.view === v);
   for (const b of document.querySelectorAll(".nav button")) {
-    const on = b.dataset.go === v || (b.dataset.go === "productos" && (v === "robux" || v === "freefire"));
+    const on = b.dataset.go === v || (b.dataset.go === "productos" && PROD.includes(v));
     b.classList.toggle("on", on); if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
   }
-  if (v === "robux" || v === "freefire") {
+  if (PROD.includes(v)) {
     ultimaProd = v;
     // el total y el formulario se mudan a la pantalla de producto activa
     document.querySelector('.slot-hero[data-slot="' + v + '"]').appendChild($("hero"));
     document.querySelector('.slot-form[data-slot="' + v + '"]').appendChild($("form"));
-    const m = v === "freefire" ? "ff" : subRobux;
+    const m = v === "freefire" ? "ff" : v === "gag" ? "gag" : subRobux;
     if (m !== modo) setModo(m); else render();
   } else render();
   if (v === "compras") renderCompras();
@@ -970,12 +1041,12 @@ document.addEventListener("click", ev => {
 $("form").addEventListener("submit", async ev => {
   ev.preventDefault();
   let u = $("user").value.trim();
-  if (modo === "rbx") u = limpiarUser(u);
+  if (usaRoblox()) u = limpiarUser(u);
   if (!u) {
-    $("err").textContent = modo === "rbx" ? "Escribí tu usuario de Roblox para hacer el pedido." : modo === "gc" ? "Escribí tu nombre para hacer el pedido." : "Escribí tu ID de Free Fire para hacer el pedido.";
+    $("err").textContent = usaRoblox() ? "Escribí tu usuario de Roblox para hacer el pedido." : modo === "gc" ? "Escribí tu nombre para hacer el pedido." : "Escribí tu ID de Free Fire para hacer el pedido.";
     $("user").focus(); return;
   }
-  if (modo === "rbx") {
+  if (usaRoblox()) {
     $("err").textContent = "Verificando usuario…";
     const c = await verificar();
     if (c.estado === "no" || c.estado === "invalido") { $("err").textContent = "Corregí tu usuario de Roblox antes de pedir."; $("user").focus(); return; }
@@ -990,6 +1061,7 @@ $("form").addEventListener("submit", async ev => {
   $("err").textContent = "";
   let msg, que, precio;
   if (modo === "rbx") { que = num(cant) + " Robux"; precio = fmt(precioRbx(cant)); msg = "¡Hola! Quiero comprar " + que + " por " + precio + ".\nMi usuario de Roblox: @" + (chk.real || u) + (chk.estado === "si" ? " (verificado)" : ""); }
+  else if (modo === "gag") { que = num(gagCant) + " Tokens de Grow a Garden"; precio = fmt(precioGAG(gagCant)); msg = "¡Hola! Quiero comprar " + que + " por " + precio + ".\nMi usuario de Roblox: @" + (chk.real || u) + (chk.estado === "si" ? " (verificado)" : ""); }
   else if (modo === "gc") { que = "Gift Card Roblox " + gcMonto + " USD"; precio = fmt(precioGC(gcMonto)); msg = "¡Hola! Quiero una Gift Card de Roblox de " + gcMonto + " USD (≈ " + num(rinde(gcMonto).robux) + " Robux) por " + precio + ".\nMi nombre: " + u; }
   else {
     const it = ffItems();
@@ -1044,7 +1116,7 @@ async function leerCotizacion(){
 }
 
 const refrescar = () => { if (Date.now() - ultima > 15000) cargarCotizacion(); };
-logoPropio("robux", "robux.png"); logoPropio("freefire", "freefire.png");
+logoPropio("robux", "robux.png"); logoPropio("freefire", "freefire.png"); logoPropio("gag", "gag.png");
 setCot(); ir(location.hash.slice(1) || "inicio", false); renderCompras(); cargarCotizacion();
 setInterval(() => { if (!document.hidden) cargarCotizacion(); }, 60 * 1000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) refrescar(); });
