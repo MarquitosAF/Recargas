@@ -620,8 +620,11 @@ ICO.brote = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8" str
 
 /* Íconos propios opcionales: si subís robux.png y/o freefire.png a la misma carpeta que esta página,
    reemplazan a los íconos dibujados (moneda y llama). Si no están, se usan los de siempre. */
-function logoPropio(nombre, archivo){
+function logoPropio(nombre, archivos){
+  archivos = [].concat(archivos);
+  const archivo = archivos[0];
   const im = new Image();
+  im.onerror = () => { if (archivos.length > 1) logoPropio(nombre, archivos.slice(1)); };
   im.onload = () => {
     const tag = cls => '<img class="' + cls + '" alt="" src="' + archivo + '" style="object-fit:contain">';
     for (const el of document.querySelectorAll('[data-logo="' + nombre + '"]')) {
@@ -1116,7 +1119,7 @@ async function leerCotizacion(){
 }
 
 const refrescar = () => { if (Date.now() - ultima > 15000) cargarCotizacion(); };
-logoPropio("robux", "robux.png"); logoPropio("freefire", "freefire.png"); logoPropio("gag", "gag.png");
+logoPropio("robux", ["robux.png", "Robux.png", "ROBUX.png"]); logoPropio("freefire", ["freefire.png", "Freefire.png", "FreeFire.png", "free_fire.png"]); logoPropio("gag", ["gag.png", "GaG.png", "Gag.png", "GAG.png"]);
 setCot(); ir(location.hash.slice(1) || "inicio", false); renderCompras(); cargarCotizacion();
 setInterval(() => { if (!document.hidden) cargarCotizacion(); }, 60 * 1000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) refrescar(); });
