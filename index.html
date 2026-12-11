@@ -109,6 +109,7 @@ button,[role="button"],[role="tab"],.nav,.carro{-webkit-user-select:none;user-se
 .hero .gagart img{width:100px;height:100px}
 .cat.ancho .txt{display:flex;flex-direction:column}.cat.ancho b{margin-top:0}
 .cat.ancho .ir{position:static;margin-left:auto;flex:none}
+.cat.ancho.apl{background:radial-gradient(70% 140% at 100% 0,#3b2a6e 0,transparent 65%),linear-gradient(160deg,#241718,#141112)}
 .cat .ir{position:absolute;right:12px;bottom:12px;width:28px;height:28px;border-radius:50%;background:var(--red);display:grid;place-items:center}
 .cat .ir svg{width:14px;height:14px}
 .feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px;border-radius:20px;border:1px solid #5a1a1f;background:linear-gradient(160deg,#2a1012,#161213);overflow:hidden}
@@ -143,6 +144,11 @@ button,[role="button"],[role="tab"],.nav,.carro{-webkit-user-select:none;user-se
   <button type="button" class="cat prod-cat ancho" data-go="gag">
     <span class="ico brote"><svg data-logo="gag" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8" stroke="#3fa34d" stroke-width="2.4" stroke-linecap="round"/><path d="M12 13C12 8 8.5 5 3.5 5c0 5 3.5 8 8.5 8z" fill="#4cc25a"/><path d="M12 11c0-4.4 3.2-7.2 8-7.2 0 4.6-3.3 7.2-8 7.2z" fill="#7ee07f"/><ellipse cx="12" cy="21" rx="6.5" ry="1.8" fill="#7a4a24"/></svg></span>
     <span class="txt"><b>Grow a Garden</b><small>Tokens al mejor precio</small></span>
+    <span class="ir"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+  </button>
+  <button type="button" class="cat prod-cat ancho apl" data-go="apl">
+    <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16l-5.4 3 1.2-6-4.5-4.2 6.1-.7z" fill="#a78bfa"/><path d="M12 6.2l1.5 3.3 3.6.4-2.7 2.5.7 3.5L12 14.2l-3.1 1.7.7-3.5-2.7-2.5 3.6-.4z" fill="#ede9fe"/></svg></span>
+    <span class="txt"><b>Anime Pixel Legends</b><small>Pases, paquetes y aspectos de regalo</small></span>
     <span class="ir"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
   </button>
   <button type="button" class="cat" data-go="compras">
@@ -269,6 +275,37 @@ button,[role="button"],[role="tab"],.nav,.carro{-webkit-user-select:none;user-se
   </div>
   <div class="slot-hero" data-slot="gag"></div>
   <div class="slot-form" data-slot="gag"></div>
+</div>
+</section>
+
+<!-- ============ ANIME PIXEL LEGENDS ============ -->
+<section class="view vprod" id="v-apl" data-view="apl">
+<style>
+.banner.violeta{background:radial-gradient(80% 120% at 90% 10%,#4c2a9a 0,#1e1438 55%,#121014 100%);border-color:#3b2a6e}
+.banner.violeta .estrella{position:absolute;right:12px;top:50%;margin-top:-58px;width:116px;height:116px;filter:drop-shadow(0 12px 14px #0009)}
+.fila .gi.apl{width:34px;height:34px}
+.fila:has(.aplfoto){grid-template-columns:52px 1fr auto}
+.fila .aplfoto{width:52px;height:52px;object-fit:contain;border-radius:10px}
+.fila .rb{color:#f2c94c;font-weight:800}
+.fila .chk{min-width:40px;height:40px;border-radius:12px;border:0;background:var(--grad);color:#fff;font-size:20px;font-weight:900;cursor:pointer;transition:transform 140ms var(--ease-out)}
+.fila .chk:active{transform:scale(.92)}
+.fila.on .chk{background:#2a2526}
+</style>
+<div class="top"><button type="button" class="back" data-back aria-label="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16l-5.4 3 1.2-6-4.5-4.2 6.1-.7z" fill="#a78bfa"/><path d="M12 6.2l1.5 3.3 3.6.4-2.7 2.5.7 3.5L12 14.2l-3.1 1.7.7-3.5-2.7-2.5 3.6-.4z" fill="#ede9fe"/></svg>Anime Pixel Legends</h2><span></span></div>
+<div class="vgrid">
+  <div class="intro">
+    <div class="banner violeta">
+      <h3>Regalos para tu cuenta</h3>
+      <p>Pases de juego, paquetes y aspectos. Te los regalamos dentro del juego.</p>
+      <span class="server">Precio en pesos, según los Robux</span>
+      <span class="estrella gem-flota"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16l-5.4 3 1.2-6-4.5-4.2 6.1-.7z" fill="#a78bfa"/><path d="M12 6.2l1.5 3.3 3.6.4-2.7 2.5.7 3.5L12 14.2l-3.1 1.7.7-3.5-2.7-2.5 3.6-.4z" fill="#ede9fe"/></svg></span>
+    </div>
+    <div class="aviso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5h.01"/></svg><span>Elegí solo lo que todavía no tenés: los pases y los paquetes de compra única no se pueden recibir dos veces. La entrega la coordinamos por WhatsApp.</span></div>
+  </div>
+  <div class="slot-hero" data-slot="apl"></div>
+  <div class="lista"><div id="secAPL"></div></div>
+  <div class="slot-form" data-slot="apl"></div>
 </div>
 </section>
 
@@ -578,6 +615,29 @@ const CONFIG = {
     {usd: 14.99, robux: 1500}, {usd: 19.99, robux: 2000}, {usd: 34.99, robux: 3625},
     {usd: 49.99, robux: 5250}, {usd: 99.99, robux: 11000}, {usd: 199.99, robux: 24000}
   ],
+  // Anime Pixel Legends: solo ítems con opción REGALO. "robux" es el precio en el juego.
+  // "img": si subís a GitHub una imagen "apl-" + ese nombre .png (ej: apl-vip.png), se muestra esa imagen.
+  // El precio en pesos sale de tus escalas de Robux (las de arriba).
+  apl: [
+    {grupo: "Pases de juego", nombre: "VIP", det: "+25% de gemas, 1.000 gemas diarias y etiqueta VIP", robux: 199, img: "vip"},
+    {grupo: "Pases de juego", nombre: "3x Velocidad", det: "Luchá a 3x de velocidad", robux: 149, img: "velocidad"},
+    {grupo: "Pases de juego", nombre: "Bolso más grande", det: "+250 espacios de equipamiento", robux: 149, img: "bolso"},
+    {grupo: "Pases de juego", nombre: "Más espacio para mascotas", det: "+100 espacios para mascotas", robux: 149, img: "mascotas"},
+    {grupo: "Pases de juego", nombre: "Saltar animación de invocación", det: "Sin animaciones al invocar", robux: 99, img: "skip"},
+    {grupo: "Pases de juego", nombre: "2x Caídas", det: "Doble probabilidad de equipo", robux: 399, img: "caidas"},
+    {grupo: "Pases de juego", nombre: "Lanzamiento de escudos instantáneo", det: "Lanza cientos de escudos a la vez", robux: 99, img: "escudos"},
+    {grupo: "Paquetes", nombre: "Paquete de inicio", det: "Compra única · 1.000 gemas pagadas, 10.000 gemas y más", robux: 99, img: "inicio"},
+    {grupo: "Paquetes", nombre: "Paquete de héroes", det: "Compra única · 5.600 gemas pagadas, 40.000 gemas y más", robux: 499, img: "heroes"},
+    {grupo: "Paquetes", nombre: "Paquete de leyendas", det: "Compra única · 18.000 gemas pagadas, 120.000 gemas y más", robux: 1499, img: "leyendas"},
+    {grupo: "Paquetes", nombre: "Paquete de tormentas", det: "Piel de capa blanca, 120.000 gemas y más", robux: 1599, img: "tormentas"},
+    {grupo: "Paquetes", nombre: "Paquete de pieles de escarcha abisal", det: "5 aspectos, 150.000 gemas y más", robux: 1999, img: "escarcha"},
+    {grupo: "Aspectos", nombre: "Piel de capa blanca", det: "Aspecto para el slime de tormenta", robux: 599, img: "capa"},
+    {grupo: "Aspectos", nombre: "Desesperación helada", det: "Recolor · Helada Abismal", robux: 399, img: "desesperacion"},
+    {grupo: "Aspectos", nombre: "Diablo Helado", det: "Recolor · Helada Abismal", robux: 399, img: "diablo"},
+    {grupo: "Aspectos", nombre: "Unión Helada", det: "Recolor · Helada Abismal", robux: 399, img: "union"},
+    {grupo: "Aspectos", nombre: "Señor Supremo del Hielo", det: "Recolor · Helada Abismal", robux: 399, img: "senor"},
+    {grupo: "Aspectos", nombre: "Leona de hielo", det: "Recolor · Helada Abismal", robux: 399, img: "leona"}
+  ],
   // Free Fire: "costo" es lo que te sale a vos en USDT
   ffMargen: 0.35, ffGananciaMinima: 0.30,
   ff: [
@@ -659,6 +719,7 @@ function setTotal(v){
 const WA = String(CONFIG.whatsapp).replace(/\D/g, "");
 let vista = "inicio";
 let gagCant = 1000;
+let aplSel = {};
 let tasa = CONFIG.cotizacionRespaldo, enVivo = false, cant = 1000, modo = "rbx", ffCant = {}, gcMonto = CONFIG.gcMin;
 let ultima = 0, cargando = null;
 
@@ -666,8 +727,9 @@ $("contacto").href = $("soporte").href = "https://wa.me/" + WA;
 
 const escala = q => CONFIG.escalas.find(e => q >= e.desde && q <= e.hasta) || CONFIG.escalas[0];
 const precioGAG = n => Math.ceil(n / 1000 * CONFIG.gag.arsPor1k * tasa / CONFIG.gag.aCotizacion / R()) * R();
-const usaRoblox = () => modo === "rbx" || modo === "gag";
+const usaRoblox = () => modo === "rbx" || modo === "gag" || modo === "apl";
 const precioRbx = q => Math.ceil(q / 1000 * escala(q).usd * tasa / R()) * R();
+const precioAPL = p => precioRbx(p.robux);
 const ventaFF = c => Math.max(c * (1 + CONFIG.ffMargen), c + CONFIG.ffGananciaMinima);
 const precioFF = p => Math.ceil(ventaFF(p.costo) * tasa / R()) * R();
 const ventaGC = c => Math.max(c * (1 + CONFIG.gcMargen), c + CONFIG.gcGananciaMinima);
@@ -779,12 +841,46 @@ function renderFF(){
   }).join("") + (n ? '<button type="button" class="vaciar" id="ffVaciar">Vaciar selección</button>' : '');
 }
 
+const aplItems = () => Object.keys(aplSel).map(Number).filter(i => aplSel[i]).map(i => CONFIG.apl[i]);
+const totalAPL = () => aplItems().reduce((a, p) => a + precioAPL(p), 0);
+const ICO_APL = {
+  "Pases de juego": '<svg class="gi apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 0 0 4v2h18v-2a2 2 0 0 0 0-4 2 2 0 0 0 0-4V6H3z" fill="#7c5cff"/><path d="M9 7v11" stroke="#c4b5fd" stroke-width="1.6" stroke-dasharray="1.6 1.6"/><path d="M14.5 9.5l.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z" fill="#fff"/></svg>',
+  "Paquetes": '<svg class="gi apl" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="10" width="18" height="10" rx="2" fill="#c47a2c"/><path d="M3 10a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z" fill="#e39b45"/><rect x="10" y="9" width="4" height="5" rx="1" fill="#f2c94c"/><path d="M8 6l2-3 2 3 2-3 2 3" fill="none" stroke="#7ee0ff" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+  "Aspectos": '<svg class="gi apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3c-.5 1.7-2 3-4 3S8.5 4.7 8 3z" fill="#38bdf8"/><path d="M12 11l1 2 2 .3-1.5 1.4.4 2.1L12 15.8l-1.9 1 .4-2.1L9 13.3l2-.3z" fill="#fff"/></svg>'
+};
+const aplFotos = {};
+for (const x of CONFIG.apl) {
+  const prueba = (ext) => { const im = new Image(); im.onload = () => { aplFotos[x.img] = im.src; if (modo === "apl") render(); };
+    im.onerror = () => { if (ext === "png") prueba("PNG"); };
+    im.src = "apl-" + x.img + "." + ext; };
+  prueba("png");
+}
+const iconoAPL = x => aplFotos[x.img] ? '<img class="gi aplfoto" alt="" src="' + esc(aplFotos[x.img]) + '">' : ICO_APL[x.grupo];
+function renderAPL(){
+  const it = aplItems(), n = it.length;
+  $("carroN").textContent = n; $("carroTxt").textContent = n === 1 ? "producto · Pedir" : "productos · Pedir"; $("carroTot").textContent = fmt(totalAPL());
+  if (n > ultimoN && !reducido.matches) { const b = $("carroN"); b.classList.remove("salta"); void b.offsetWidth; b.classList.add("salta"); }
+  ultimoN = n;
+  setTotal(totalAPL());
+  $("detalle").textContent = n ? n + (n === 1 ? " producto: " : " productos: ") + it.map(p => p.nombre).join(", ") : "Tocá + en uno o más productos para sumarlos";
+  const grupos = [...new Set(CONFIG.apl.map(x => x.grupo))];
+  $("secAPL").innerHTML = grupos.map(g => {
+    const idx = CONFIG.apl.map((x, i) => i).filter(i => CONFIG.apl[i].grupo === g);
+    return titulo(g) + '<div class="filas">' + idx.map(i => { const x = CONFIG.apl[i], on = !!aplSel[i];
+      return '<div class="fila apli' + (on ? ' on' : '') + '" data-i="' + i + '">' + iconoAPL(x) + '<span><b>' + esc(x.nombre) +
+        '</b><small><span class="rb">R$ ' + num(x.robux) + '</span> · ' + esc(x.det) + '</small></span><span class="der"><span class="pr">' + fmt(precioAPL(x)) + '</span>' +
+        '<button type="button" class="chk" aria-pressed="' + on + '" aria-label="' + (on ? 'Quitar ' : 'Agregar ') + esc(x.nombre) + '">' + (on ? '✓' : '+') + '</button></span></div>'; }).join("") + '</div>';
+  }).join("") + (n ? '<button type="button" class="vaciar" id="aplVaciar">Vaciar selección</button>' : '');
+}
+
 const LBL = {rbx: ["Tu usuario de Roblox (el @)", "Jugador123", "text"],
              gag: ["Tu usuario de Roblox (el @)", "Jugador123", "text"],
+             apl: ["Tu usuario de Roblox (el @)", "Jugador123", "text"],
              gc:  ["Tu nombre (para el pedido)", "Ej: Sofi", "text"],
              ff:  ["Tu ID de Free Fire (servidor LATAM)", "Ej: 123456789", "numeric"]};
 const HINT = {rbx: "Es el que empieza con @ en tu perfil, no el nombre que se ve arriba.",
               gag: "Es el que empieza con @ en tu perfil de Roblox, no el nombre que se ve arriba.",
+              apl: "Es el que empieza con @ en tu perfil de Roblox. A esa cuenta te llega el regalo.",
               ff: "Lo ves tocando tu avatar arriba a la izquierda en el juego. Son solo números."};
 function render(){
   for (const [m, t] of [["rbx", "sGP"], ["gc", "sGC"]]) { $(t).classList.toggle("on", modo === m); $(t).setAttribute("aria-selected", modo === m); }
@@ -793,13 +889,13 @@ function render(){
   $("hero").classList.toggle("ff", modo === "ff");
   $("hero").classList.toggle("gag", modo === "gag");
   $("ctlGAG").hidden = modo !== "gag";
-  $("carro").hidden = !(vista === "freefire" && ffItems().length);
+  $("carro").hidden = !((vista === "freefire" && ffItems().length) || (vista === "apl" && aplItems().length));
   document.body.classList.toggle("con-carro", !$("carro").hidden);
   const [l, ph, im] = LBL[modo];
   $("userLbl").textContent = l; $("user").placeholder = ph; $("user").inputMode = im;
   $("userHint").hidden = modo === "gc"; if (HINT[modo]) $("userHint").textContent = HINT[modo]; $("arroba").classList.toggle("con", usaRoblox());
   if (modo === "gc") $("uchk").innerHTML = "";
-  modo === "rbx" ? renderRbx() : modo === "gc" ? renderGC() : modo === "gag" ? renderGAG() : renderFF();
+  modo === "rbx" ? renderRbx() : modo === "gc" ? renderGC() : modo === "gag" ? renderGAG() : modo === "apl" ? renderAPL() : renderFF();
 }
 function renderGAG(){
   setTotal(precioGAG(gagCant));
@@ -1002,6 +1098,11 @@ $("secFF").addEventListener("click", ev => {
   ffCant[i] = Math.min(Math.max((ffCant[i] || 0) + d, 0), 20);
   render();
 });
+$("secAPL").addEventListener("click", ev => {
+  if (ev.target.closest("#aplVaciar")) { aplSel = {}; render(); return; }
+  const c = ev.target.closest(".apli"), b = ev.target.closest("button.chk"); if (!c || !b) return;
+  const i = +c.dataset.i; aplSel[i] = !aplSel[i]; render();
+});
 $("chips").innerHTML = CONFIG.rapidos.map(q => '<button type="button" data-q="' + q + '">' + num(q) + '</button>').join("");
 $("chips").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) setCant(b.dataset.q); });
 mantener($("tmenos"), k => setGAG(gagCant - CONFIG.gag.paso * k));
@@ -1010,9 +1111,9 @@ mantener($("menos"), k => setCant(cant - 100 * k));
 mantener($("mas"), k => setCant(cant + 100 * k));
 $("cant").addEventListener("change", ev => setCant(ev.target.value));
 
-/* Pantallas: #inicio, #robux, #freefire, #compras, #ayuda */
-const VISTAS = ["inicio", "robux", "freefire", "gag", "compras", "ayuda"];
-const PROD = ["robux", "freefire", "gag"];
+/* Pantallas: #inicio, #robux, #freefire, #gag, #apl, #compras, #ayuda */
+const VISTAS = ["inicio", "robux", "freefire", "gag", "apl", "compras", "ayuda"];
+const PROD = ["robux", "freefire", "gag", "apl"];
 let ultimaProd = "robux", hist = 0;
 function ir(v, push){
   if (!VISTAS.includes(v)) v = "inicio";
@@ -1028,7 +1129,7 @@ function ir(v, push){
     // el total y el formulario se mudan a la pantalla de producto activa
     document.querySelector('.slot-hero[data-slot="' + v + '"]').appendChild($("hero"));
     document.querySelector('.slot-form[data-slot="' + v + '"]').appendChild($("form"));
-    const m = v === "freefire" ? "ff" : v === "gag" ? "gag" : subRobux;
+    const m = v === "freefire" ? "ff" : v === "gag" ? "gag" : v === "apl" ? "apl" : subRobux;
     if (m !== modo) setModo(m); else render();
   } else render();
   if (v === "compras") renderCompras();
@@ -1065,6 +1166,13 @@ $("form").addEventListener("submit", async ev => {
   let msg, que, precio;
   if (modo === "rbx") { que = num(cant) + " Robux"; precio = fmt(precioRbx(cant)); msg = "¡Hola! Quiero comprar " + que + " por " + precio + ".\nMi usuario de Roblox: @" + (chk.real || u) + (chk.estado === "si" ? " (verificado)" : ""); }
   else if (modo === "gag") { que = num(gagCant) + " Tokens de Grow a Garden"; precio = fmt(precioGAG(gagCant)); msg = "¡Hola! Quiero comprar " + que + " por " + precio + ".\nMi usuario de Roblox: @" + (chk.real || u) + (chk.estado === "si" ? " (verificado)" : ""); }
+  else if (modo === "apl") {
+    const it = aplItems();
+    if (!it.length) { $("err").textContent = "Elegí al menos un producto de Anime Pixel Legends."; return; }
+    que = it.map(p => p.nombre).join(", ") + " (Anime Pixel Legends)"; precio = fmt(totalAPL());
+    msg = "¡Hola! Quiero que me regalen en Anime Pixel Legends:\n" + it.map(p => "• " + p.nombre + " (R$ " + num(p.robux) + ") — " + fmt(precioAPL(p))).join("\n") +
+      "\nTotal: " + precio + "\nMi usuario de Roblox: @" + (chk.real || u) + (chk.estado === "si" ? " (verificado)" : "");
+  }
   else if (modo === "gc") { que = "Gift Card Roblox " + gcMonto + " USD"; precio = fmt(precioGC(gcMonto)); msg = "¡Hola! Quiero una Gift Card de Roblox de " + gcMonto + " USD (≈ " + num(rinde(gcMonto).robux) + " Robux) por " + precio + ".\nMi nombre: " + u; }
   else {
     const it = ffItems();
