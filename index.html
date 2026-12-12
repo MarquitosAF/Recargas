@@ -641,13 +641,16 @@ const CONFIG = {
     {grupo: "Aspectos", nombre: "Leona de hielo", det: "Recolor · Helada Abismal", robux: 399, img: "leona"}
   ],
   // Free Fire: "costo" es lo que te sale a vos en USDT
+  // Si ponés "ars: 1500", ese es el precio en pesos con el USDT a "ffArsCotizacion"; sube o baja con el USDT.
+  ffArsCotizacion: 1750,
   ffMargen: 0.35, ffGananciaMinima: 0.30,
   ff: [
-    {grupo: "Diamantes", nombre: "110 diamantes",  det: "100 + 10% de bono",  costo: 0.6351},
-    {grupo: "Diamantes", nombre: "341 diamantes",  det: "310 + 10% de bono",  costo: 1.8982},
-    {grupo: "Diamantes", nombre: "572 diamantes",  det: "520 + 10% de bono",  costo: 3.2071},
-    {grupo: "Diamantes", nombre: "1.166 diamantes", det: "1060 + 10% de bono", costo: 5.9666},
-    {grupo: "Diamantes", nombre: "2.398 diamantes", det: "2180 + 10% de bono", costo: 11.8442},
+    {grupo: "Diamantes", nombre: "110 diamantes",  det: "100 + 10% de bono",  costo: 0.6351, ars: 1500},
+    {grupo: "Diamantes", nombre: "341 diamantes",  det: "310 + 10% de bono",  costo: 1.8982, ars: 4500},
+    {grupo: "Diamantes", nombre: "572 diamantes",  det: "520 + 10% de bono",  costo: 3.2071, ars: 7000},
+    {grupo: "Diamantes", nombre: "1.166 diamantes", det: "1060 + 10% de bono", costo: 5.9666, ars: 12500},
+    {grupo: "Diamantes", nombre: "2.398 diamantes", det: "2180 + 10% de bono", costo: 11.8442, ars: 25000},
+    {grupo: "Diamantes", nombre: "6.160 diamantes", det: "5600 + 10% de bono", costo: 33.6149, ars: 68000},
     {grupo: "Pases y tarjetas", nombre: "Tarjeta semanal básica", det: "Free Fire", costo: 0.3899},
     {grupo: "Pases y tarjetas", nombre: "Tarjeta semanal", det: "Free Fire", costo: 1.5145},
     {grupo: "Pases y tarjetas", nombre: "Tarjeta mensual", det: "Free Fire", costo: 7.0677},
@@ -733,7 +736,8 @@ const usaRoblox = () => modo === "rbx" || modo === "gag" || modo === "apl";
 const precioRbx = q => Math.ceil(q / 1000 * escala(q).usd * tasa / R()) * R();
 const precioAPL = p => precioRbx(p.robux);
 const ventaFF = c => Math.max(c * (1 + CONFIG.ffMargen), c + CONFIG.ffGananciaMinima);
-const precioFF = p => Math.ceil(ventaFF(p.costo) * tasa / R()) * R();
+// Si el producto tiene "ars", ese precio se ajusta según el USDT (base: CONFIG.ffArsCotizacion)
+const precioFF = p => p.ars ? Math.ceil(p.ars * tasa / CONFIG.ffArsCotizacion / R()) * R() : Math.ceil(ventaFF(p.costo) * tasa / R()) * R();
 const ventaGC = c => Math.max(c * (1 + CONFIG.gcMargen), c + CONFIG.gcGananciaMinima);
 const precioGC = m => Math.ceil(ventaGC(m * CONFIG.gcCostoPorDolar) * tasa / R()) * R();
 
