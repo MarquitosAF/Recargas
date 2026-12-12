@@ -111,6 +111,7 @@ button,[role="button"],[role="tab"],.nav,.carro{-webkit-user-select:none;user-se
 .cat.ancho .ir{position:static;margin-left:auto;flex:none}
 .cat.ancho.rhu{background:radial-gradient(70% 140% at 100% 0,#1f5f2a 0,transparent 65%),linear-gradient(160deg,#241718,#141112)}
 .cat.ancho.bf{background:radial-gradient(70% 140% at 100% 0,#1e3a8a 0,transparent 65%),linear-gradient(160deg,#241718,#141112)}
+.cat.ancho.brk{background:radial-gradient(70% 140% at 100% 0,#831843 0,transparent 65%),linear-gradient(160deg,#241718,#141112)}
 .cat.ancho.apl{background:radial-gradient(70% 140% at 100% 0,#3b2a6e 0,transparent 65%),linear-gradient(160deg,#241718,#141112)}
 .cat .ir{position:absolute;right:12px;bottom:12px;width:28px;height:28px;border-radius:50%;background:var(--red);display:grid;place-items:center}
 .cat .ir svg{width:14px;height:14px}
@@ -151,6 +152,11 @@ button,[role="button"],[role="tab"],.nav,.carro{-webkit-user-select:none;user-se
   <button type="button" class="cat prod-cat ancho apl" data-go="apl">
     <span class="ico"><svg data-logo="apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16l-5.4 3 1.2-6-4.5-4.2 6.1-.7z" fill="#a78bfa"/><path d="M12 6.2l1.5 3.3 3.6.4-2.7 2.5.7 3.5L12 14.2l-3.1 1.7.7-3.5-2.7-2.5 3.6-.4z" fill="#ede9fe"/></svg></span>
     <span class="txt"><b>Anime Pixel Legends</b><small>Pases, paquetes y aspectos de regalo</small></span>
+    <span class="ir"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+  </button>
+  <button type="button" class="cat prod-cat ancho brk" data-go="brk">
+    <span class="ico"><svg data-logo="brk" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="#f472b6"/><path d="M10 15h4v6h-4z" fill="#fde68a"/></svg></span>
+    <span class="txt"><b>Brookhaven</b><small>Pases de casas, vehículos y más de regalo</small></span>
     <span class="ir"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
   </button>
   <button type="button" class="cat prod-cat ancho bf" data-go="bf">
@@ -320,6 +326,32 @@ button,[role="button"],[role="tab"],.nav,.carro{-webkit-user-select:none;user-se
   <div class="slot-hero" data-slot="apl"></div>
   <div class="lista"><div id="secAPL"></div></div>
   <div class="slot-form" data-slot="apl"></div>
+</div>
+</section>
+
+<!-- ============ BROOKHAVEN ============ -->
+<section class="view vprod" id="v-brk" data-view="brk">
+<style>
+.banner.rosa{background:radial-gradient(80% 120% at 90% 10%,#be185d 0,#4a1330 55%,#170f13 100%);border-color:#6b1d44}
+.banner.rosa .estrella{position:absolute;right:12px;top:50%;margin-top:-58px;width:116px;height:116px;filter:drop-shadow(0 12px 14px #0009)}
+.banner.rosa .estrella img,.banner.rosa .estrella svg{width:100%;height:100%;border-radius:22px}
+.banner.rosa p{max-width:58%}
+</style>
+<div class="top"><button type="button" class="back" data-back aria-label="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <h2><svg data-logo="brk" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="#f472b6"/><path d="M10 15h4v6h-4z" fill="#fde68a"/></svg>Brookhaven</h2><span></span></div>
+<div class="vgrid">
+  <div class="intro">
+    <div class="banner rosa">
+      <h3>Regalos para tu cuenta</h3>
+      <p>Pases de casas, vehículos, mascotas y más. Te los regalamos dentro del juego.</p>
+      <span class="server">Precio en pesos, según los Robux</span>
+      <span class="estrella gem-flota"><svg data-logo="brk" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="#f472b6"/><path d="M10 15h4v6h-4z" fill="#fde68a"/></svg></span>
+    </div>
+    <div class="aviso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5h.01"/></svg><span>Elegí solo los pases que todavía no tenés: no se pueden recibir dos veces. La entrega la coordinamos por WhatsApp.</span></div>
+  </div>
+  <div class="slot-hero" data-slot="brk"></div>
+  <div class="lista"><div id="secBRK"></div></div>
+  <div class="slot-form" data-slot="brk"></div>
 </div>
 </section>
 
@@ -781,6 +813,29 @@ const CONFIG = {
     {grupo: "Productos", nombre: "Refund Stats", det: "Reiniciá tus estadísticas", robux: 75, img: "refund"},
     {grupo: "Productos", nombre: "Change Race", det: "Human, Shark, Angel o Rabbit (al azar)", robux: 90, img: "race"}
   ],
+  // Brookhaven: pases con opción de regalo. Imágenes: "brk-" + img + ".png"
+  brk: [
+    {grupo: "Destacados", nombre: "VIP", det: "100+ artículos VIP, más objetos y vehículos", robux: 419, img: "vip"},
+    {grupo: "Destacados", nombre: "Propiedades Desbloqueadas", det: "10+ casas enormes", robux: 339, img: "propiedades"},
+    {grupo: "Destacados", nombre: "Paquete de Vehículos", det: "20+ coches, camiones y motos", robux: 339, img: "vehiculos"},
+    {grupo: "Destacados", nombre: "Mascotas para la Casa", det: "7 mascotas únicas", robux: 339, img: "mascotas"},
+    {grupo: "Casas y lugares", nombre: "Punto de referencia de la prisión", det: "Prisión, lanzador de gas y más", robux: 395, img: "prision"},
+    {grupo: "Casas y lugares", nombre: "Paquete de mando militar", det: "Base militar, lanzacohetes y blindado", robux: 225, img: "militar"},
+    {grupo: "Casas y lugares", nombre: "Paquete de casa de flores", det: "Casa de primavera y Carrot-mobile", robux: 225, img: "flores"},
+    {grupo: "Casas y lugares", nombre: "Paquete de monstruos", det: "Casa del Monstruo y Frankenmóvil", robux: 225, img: "monstruos"},
+    {grupo: "Casas y lugares", nombre: "Casa de eventos de verano", det: "Casa con sala de juegos y coche exclusivo", robux: 225, img: "verano"},
+    {grupo: "Casas y lugares", nombre: "Tierra Desbloqueada", det: "Ubicaciones de casas exclusivas", robux: 215, img: "tierra"},
+    {grupo: "Casas y lugares", nombre: "Paquete de Temas", det: "10+ temas para tu servidor", robux: 169, img: "temas"},
+    {grupo: "Casas y lugares", nombre: "Penthouse", det: "Apartamentos en la azotea", robux: 105, img: "penthouse"},
+    {grupo: "Vehículos", nombre: "Paquete de Barco", det: "10+ vehículos acuáticos", robux: 169, img: "barco"},
+    {grupo: "Vehículos", nombre: "Personalización del vehículo", det: "30 decoraciones para tu vehículo", robux: 169, img: "personalizacion"},
+    {grupo: "Vehículos", nombre: "Velocidad del vehículo desbloqueada", det: "Hasta 200 / 50 de velocidad y TURBO", robux: 115, img: "velocidad"},
+    {grupo: "Vehículos", nombre: "Mejora de Turbo para Vehículos", det: "Superimpulso de velocidad", robux: 115, img: "turbo"},
+    {grupo: "Vehículos", nombre: "Mejora de Caballo", det: "Caballos exclusivos", robux: 50, img: "caballo"},
+    {grupo: "Vehículos", nombre: "Mejora de vehículos", det: "Hasta 100 / 40 de velocidad", robux: 20, img: "mejora"},
+    {grupo: "Diversión", nombre: "Pase de desastre", det: "10+ desastres: incendios, zombis, ovnis…", robux: 215, img: "desastre"},
+    {grupo: "Diversión", nombre: "Iniciar Incendios", det: "Incendio en la casa al instante", robux: 25, img: "incendios"}
+  ],
   // Free Fire: "costo" es lo que te sale a vos en USDT
   // Si ponés "ars: 1500", ese es el precio en pesos con el USDT a "ffArsCotizacion"; sube o baja con el USDT.
   ffArsCotizacion: 1750,
@@ -866,6 +921,7 @@ const WA = String(CONFIG.whatsapp).replace(/\D/g, "");
 let vista = "inicio";
 let gagCant = 1000;
 let aplSel = {};
+let brkSel = {};
 let bfSel = {};
 let rhuSel = {};
 let tasa = CONFIG.cotizacionRespaldo, enVivo = false, cant = 1000, modo = "rbx", ffCant = {}, gcMonto = CONFIG.gcMin;
@@ -875,12 +931,13 @@ $("contacto").href = $("soporte").href = "https://wa.me/" + WA;
 
 const escala = q => CONFIG.escalas.find(e => q >= e.desde && q <= e.hasta) || CONFIG.escalas[0];
 const precioGAG = n => Math.ceil(n / 1000 * CONFIG.gag.arsPor1k * tasa / CONFIG.gag.aCotizacion / R()) * R();
-const usaRoblox = () => modo === "rbx" || modo === "gag" || modo === "apl" || modo === "rhu" || modo === "bf";
+const usaRoblox = () => modo === "rbx" || modo === "gag" || modo === "apl" || modo === "rhu" || modo === "bf" || modo === "brk";
 const precioRbx = q => Math.ceil(q / 1000 * escala(q).usd * tasa / R()) * R();
 // Precio de un ítem de regalo: nunca más barato que uno de menos Robux (evita el salto de escala en 1.000)
 const precioItem = r => Math.max(precioRbx(r), r >= 1000 ? precioRbx(999) : 0);
 const precioAPL = p => precioItem(p.robux);
 const precioBF = p => precioItem(p.robux);
+const precioBRK = p => precioItem(p.robux);
 const precioRHU = p => precioItem(p.robux);
 const ventaFF = c => Math.max(c * (1 + CONFIG.ffMargen), c + CONFIG.ffGananciaMinima);
 // Si el producto tiene "ars", ese precio se ajusta según el USDT (base: CONFIG.ffArsCotizacion)
@@ -1026,6 +1083,39 @@ function renderAPL(){
   }).join("") + (n ? '<button type="button" class="vaciar" id="aplVaciar">Vaciar selección</button>' : '');
 }
 
+const brkItems = () => Object.keys(brkSel).map(Number).filter(i => brkSel[i]).map(i => CONFIG.brk[i]);
+const totalBRK = () => brkItems().reduce((a, p) => a + precioBRK(p), 0);
+const ICO_BRK = {
+  "Destacados": '<svg class="gi apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l2-10 4 4 3-6 3 6 4-4 2 10z" fill="#f2c94c"/></svg>',
+  "Casas y lugares": '<svg class="gi apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="#f472b6"/></svg>',
+  "Vehículos": '<svg class="gi apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15l2-5c.4-1 1-1.5 2-1.5h10c1 0 1.6.5 2 1.5l2 5v3H3z" fill="#38bdf8"/><circle cx="7" cy="18" r="2" fill="#0f172a"/><circle cx="17" cy="18" r="2" fill="#0f172a"/></svg>',
+  "Diversión": '<svg class="gi apl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3-1-3 0-6 0-8z" fill="#f97316"/></svg>'
+};
+const brkFotos = {};
+for (const x of CONFIG.brk) {
+  const prueba = (ext) => { const im = new Image(); im.onload = () => { brkFotos[x.img] = im.src; if (modo === "brk") render(); };
+    im.onerror = () => { if (ext === "png") prueba("PNG"); };
+    im.src = "brk-" + x.img + "." + ext; };
+  prueba("png");
+}
+const iconoBRK = x => brkFotos[x.img] ? '<img class="gi aplfoto" alt="" src="' + esc(brkFotos[x.img]) + '">' : ICO_BRK[x.grupo];
+function renderBRK(){
+  const it = brkItems(), n = it.length;
+  $("carroN").textContent = n; $("carroTxt").textContent = n === 1 ? "producto · Pedir" : "productos · Pedir"; $("carroTot").textContent = fmt(totalBRK());
+  if (n > ultimoN && !reducido.matches) { const b = $("carroN"); b.classList.remove("salta"); void b.offsetWidth; b.classList.add("salta"); }
+  ultimoN = n;
+  setTotal(totalBRK());
+  $("detalle").textContent = n ? n + (n === 1 ? " producto: " : " productos: ") + it.map(p => p.nombre).join(", ") : "Tocá + en uno o más productos para sumarlos";
+  const grupos = [...new Set(CONFIG.brk.map(x => x.grupo))];
+  $("secBRK").innerHTML = grupos.map(g => {
+    const idx = CONFIG.brk.map((x, i) => i).filter(i => CONFIG.brk[i].grupo === g);
+    return titulo(g) + '<div class="filas">' + idx.map(i => { const x = CONFIG.brk[i], on = !!brkSel[i];
+      return '<div class="fila brki' + (on ? ' on' : '') + '" data-i="' + i + '">' + iconoBRK(x) + '<span><b>' + esc(x.nombre) +
+        '</b><small><span class="rb">R$ ' + num(x.robux) + '</span> · ' + esc(x.det) + '</small></span><span class="der"><span class="pr">' + fmt(precioBRK(x)) + '</span>' +
+        '<button type="button" class="chk" aria-pressed="' + on + '" aria-label="' + (on ? 'Quitar ' : 'Agregar ') + esc(x.nombre) + '">' + (on ? '✓' : '+') + '</button></span></div>'; }).join("") + '</div>';
+  }).join("") + (n ? '<button type="button" class="vaciar" id="brkVaciar">Vaciar selección</button>' : '');
+}
+
 const bfItems = () => Object.keys(bfSel).map(Number).filter(i => bfSel[i]).map(i => CONFIG.bf[i]);
 const totalBF = () => bfItems().reduce((a, p) => a + precioBF(p), 0);
 const ICO_BF = {
@@ -1097,6 +1187,7 @@ const LBL = {rbx: ["Tu usuario de Roblox (el @)", "Jugador123", "text"],
              apl: ["Tu usuario de Roblox (el @)", "Jugador123", "text"],
              rhu: ["Tu usuario de Roblox (el @)", "Jugador123", "text"],
              bf: ["Tu usuario de Roblox (el @)", "Jugador123", "text"],
+             brk: ["Tu usuario de Roblox (el @)", "Jugador123", "text"],
              gc:  ["Tu nombre (para el pedido)", "Ej: Sofi", "text"],
              ff:  ["Tu ID de Free Fire (servidor LATAM)", "Ej: 123456789", "numeric"]};
 const HINT = {rbx: "Es el que empieza con @ en tu perfil, no el nombre que se ve arriba.",
@@ -1104,6 +1195,7 @@ const HINT = {rbx: "Es el que empieza con @ en tu perfil, no el nombre que se ve
               apl: "Es el que empieza con @ en tu perfil de Roblox. A esa cuenta te llega el regalo.",
               rhu: "Es el que empieza con @ en tu perfil de Roblox. A esa cuenta te llega el regalo.",
               bf: "Es el que empieza con @ en tu perfil de Roblox. A esa cuenta te llega el regalo.",
+              brk: "Es el que empieza con @ en tu perfil de Roblox. A esa cuenta te llega el regalo.",
               ff: "Lo ves tocando tu avatar arriba a la izquierda en el juego. Son solo números."};
 function render(){
   for (const [m, t] of [["rbx", "sGP"], ["gc", "sGC"]]) { $(t).classList.toggle("on", modo === m); $(t).setAttribute("aria-selected", modo === m); }
@@ -1112,13 +1204,13 @@ function render(){
   $("hero").classList.toggle("ff", modo === "ff");
   $("hero").classList.toggle("gag", modo === "gag");
   $("ctlGAG").hidden = modo !== "gag";
-  $("carro").hidden = !((vista === "freefire" && ffItems().length) || (vista === "apl" && aplItems().length) || (vista === "rhu" && rhuItems().length) || (vista === "bf" && bfItems().length));
+  $("carro").hidden = !((vista === "freefire" && ffItems().length) || (vista === "apl" && aplItems().length) || (vista === "rhu" && rhuItems().length) || (vista === "bf" && bfItems().length) || (vista === "brk" && brkItems().length));
   document.body.classList.toggle("con-carro", !$("carro").hidden);
   const [l, ph, im] = LBL[modo];
   $("userLbl").textContent = l; $("user").placeholder = ph; $("user").inputMode = im;
   $("userHint").hidden = modo === "gc"; if (HINT[modo]) $("userHint").textContent = HINT[modo]; $("arroba").classList.toggle("con", usaRoblox());
   if (modo === "gc") $("uchk").innerHTML = "";
-  modo === "rbx" ? renderRbx() : modo === "gc" ? renderGC() : modo === "gag" ? renderGAG() : modo === "apl" ? renderAPL() : modo === "rhu" ? renderRHU() : modo === "bf" ? renderBF() : renderFF();
+  modo === "rbx" ? renderRbx() : modo === "gc" ? renderGC() : modo === "gag" ? renderGAG() : modo === "apl" ? renderAPL() : modo === "rhu" ? renderRHU() : modo === "bf" ? renderBF() : modo === "brk" ? renderBRK() : renderFF();
 }
 function renderGAG(){
   setTotal(precioGAG(gagCant));
@@ -1326,6 +1418,11 @@ $("secAPL").addEventListener("click", ev => {
   const c = ev.target.closest(".apli"), b = ev.target.closest("button.chk"); if (!c || !b) return;
   const i = +c.dataset.i; aplSel[i] = !aplSel[i]; render();
 });
+$("secBRK").addEventListener("click", ev => {
+  if (ev.target.closest("#brkVaciar")) { brkSel = {}; render(); return; }
+  const c = ev.target.closest(".brki"), b = ev.target.closest("button.chk"); if (!c || !b) return;
+  const i = +c.dataset.i; brkSel[i] = !brkSel[i]; render();
+});
 $("secBF").addEventListener("click", ev => {
   if (ev.target.closest("#bfVaciar")) { bfSel = {}; render(); return; }
   const c = ev.target.closest(".bfi"), b = ev.target.closest("button.chk"); if (!c || !b) return;
@@ -1344,9 +1441,9 @@ mantener($("menos"), k => setCant(cant - 100 * k));
 mantener($("mas"), k => setCant(cant + 100 * k));
 $("cant").addEventListener("change", ev => setCant(ev.target.value));
 
-/* Pantallas: #inicio, #robux, #freefire, #gag, #apl, #rhu, #bf, #compras, #ayuda */
-const VISTAS = ["inicio", "robux", "freefire", "gag", "apl", "rhu", "bf", "compras", "ayuda"];
-const PROD = ["robux", "freefire", "gag", "apl", "rhu", "bf"];
+/* Pantallas: #inicio, #robux, #freefire, #gag, #apl, #rhu, #bf, #brk, #compras, #ayuda */
+const VISTAS = ["inicio", "robux", "freefire", "gag", "apl", "rhu", "bf", "brk", "compras", "ayuda"];
+const PROD = ["robux", "freefire", "gag", "apl", "rhu", "bf", "brk"];
 let ultimaProd = "robux", hist = 0;
 function ir(v, push){
   if (!VISTAS.includes(v)) v = "inicio";
@@ -1362,7 +1459,7 @@ function ir(v, push){
     // el total y el formulario se mudan a la pantalla de producto activa
     document.querySelector('.slot-hero[data-slot="' + v + '"]').appendChild($("hero"));
     document.querySelector('.slot-form[data-slot="' + v + '"]').appendChild($("form"));
-    const m = v === "freefire" ? "ff" : v === "gag" ? "gag" : v === "apl" ? "apl" : v === "rhu" ? "rhu" : v === "bf" ? "bf" : subRobux;
+    const m = v === "freefire" ? "ff" : v === "gag" ? "gag" : v === "apl" ? "apl" : v === "rhu" ? "rhu" : v === "bf" ? "bf" : v === "brk" ? "brk" : subRobux;
     if (m !== modo) setModo(m); else render();
   } else render();
   if (v === "compras") renderCompras();
@@ -1404,6 +1501,13 @@ $("form").addEventListener("submit", async ev => {
     if (!it.length) { $("err").textContent = "Elegí al menos un producto de Anime Pixel Legends."; return; }
     que = it.map(p => p.nombre).join(", ") + " (Anime Pixel Legends)"; precio = fmt(totalAPL());
     msg = "¡Hola! Quiero que me regalen en Anime Pixel Legends:\n" + it.map(p => "• " + p.nombre + " (R$ " + num(p.robux) + ") — " + fmt(precioAPL(p))).join("\n") +
+      "\nTotal: " + precio + "\nMi usuario de Roblox: @" + (chk.real || u) + (chk.estado === "si" ? " (verificado)" : "");
+  }
+  else if (modo === "brk") {
+    const it = brkItems();
+    if (!it.length) { $("err").textContent = "Elegí al menos un producto de Brookhaven."; return; }
+    que = it.map(p => p.nombre).join(", ") + " (Brookhaven)"; precio = fmt(totalBRK());
+    msg = "¡Hola! Quiero que me regalen en Brookhaven:\n" + it.map(p => "• " + p.nombre + " (R$ " + num(p.robux) + ") — " + fmt(precioBRK(p))).join("\n") +
       "\nTotal: " + precio + "\nMi usuario de Roblox: @" + (chk.real || u) + (chk.estado === "si" ? " (verificado)" : "");
   }
   else if (modo === "bf") {
@@ -1474,7 +1578,7 @@ async function leerCotizacion(){
 }
 
 const refrescar = () => { if (Date.now() - ultima > 15000) cargarCotizacion(); };
-logoPropio("robux", ["robux.png", "Robux.png", "ROBUX.png"]); logoPropio("freefire", ["freefire.png", "Freefire.png", "FreeFire.png", "free_fire.png"]); logoPropio("gag", ["gag.png", "GaG.png", "Gag.png", "GAG.png"]); logoPropio("apl", ["apl-logo.png"]); logoPropio("rhu", ["rhu-logo.png"]); logoPropio("bf", ["bf-logo.png"]);
+logoPropio("robux", ["robux.png", "Robux.png", "ROBUX.png"]); logoPropio("freefire", ["freefire.png", "Freefire.png", "FreeFire.png", "free_fire.png"]); logoPropio("gag", ["gag.png", "GaG.png", "Gag.png", "GAG.png"]); logoPropio("apl", ["apl-logo.png"]); logoPropio("rhu", ["rhu-logo.png"]); logoPropio("bf", ["bf-logo.png"]); logoPropio("brk", ["brk-logo.png"]);
 setCot(); ir(location.hash.slice(1) || "inicio", false); renderCompras(); cargarCotizacion();
 setInterval(() => { if (!document.hidden) cargarCotizacion(); }, 60 * 1000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) refrescar(); });
