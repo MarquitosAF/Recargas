@@ -332,6 +332,22 @@ button,[role="button"],[role="tab"],.nav,.carro{-webkit-user-select:none;user-se
 <style>
 .banner.verde{background:radial-gradient(80% 120% at 90% 10%,#1f6a2b 0,#12301a 55%,#101411 100%);border-color:#245a2e}
 .banner.verde .brote-grande{position:absolute;right:10px;bottom:-6px;width:130px;height:130px}
+.graf{padding:18px 18px 14px !important;background:#141011f2 !important}
+.graf-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.graf-top small{display:block;color:var(--soft);font-size:13px}
+.graf-top b{display:block;font-size:28px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1}
+.graf-cambio{display:inline-block;margin-top:4px;font-size:13px;font-weight:800;padding:2px 8px;border-radius:999px;font-variant-numeric:tabular-nums}
+.graf-cambio:empty{display:none}
+.graf-cambio.sube{color:#ff6b6b;background:#ff3d3d22}.graf-cambio.baja{color:#4ade80;background:#22c55e22}.graf-cambio.igual{color:var(--soft);background:#ffffff10}
+.graf-rangos{display:flex;gap:4px;background:#0d0b0c;border:1px solid var(--line);border-radius:12px;padding:3px}
+.graf-rangos button{border:0;background:transparent;color:var(--soft);font:700 13px/1 inherit;padding:8px 10px;border-radius:9px;cursor:pointer;touch-action:manipulation}
+.graf-rangos button.on{background:#2a2324;color:#fff}
+.graf-caja{position:relative;margin-top:12px;height:200px}
+.graf-caja svg{width:100%;height:100%;display:block;touch-action:pan-y}
+.graf-tip{position:absolute;top:0;transform:translateX(-50%);background:#0d0b0c;border:1px solid var(--line);border-radius:10px;padding:6px 9px;font-size:12px;white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums}
+.graf-tip b{display:block;font-size:14px}
+.graf-pie{display:flex;justify-content:space-between;color:var(--soft);font-size:12px;margin-top:6px;font-variant-numeric:tabular-nums}
+.graf-nota{margin:8px 0 0;color:var(--soft);font-size:12px}
 </style>
 <div class="top"><button type="button" class="back" data-back aria-label="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
   <h2><svg data-logo="gag" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8" stroke="#3fa34d" stroke-width="2.4" stroke-linecap="round"/><path d="M12 13C12 8 8.5 5 3.5 5c0 5 3.5 8 8.5 8z" fill="#4cc25a"/><path d="M12 11c0-4.4 3.2-7.2 8-7.2 0 4.6-3.3 7.2-8 7.2z" fill="#7ee07f"/><ellipse cx="12" cy="21" rx="6.5" ry="1.8" fill="#7a4a24"/></svg>Grow a Garden</h2><span></span></div>
@@ -346,6 +362,17 @@ button,[role="button"],[role="tab"],.nav,.carro{-webkit-user-select:none;user-se
   </div>
   <div class="slot-hero" data-slot="gag"></div>
   <div class="slot-form" data-slot="gag"></div>
+  <div class="lista graf" id="gagGraf">
+    <div class="graf-top">
+      <div><small>Precio de 1.000 tokens</small><b id="grafPrecio">—</b><small id="grafCompra" class="graf-compra"></small><span id="grafCambio" class="graf-cambio"></span></div>
+      <div class="graf-rangos" role="group" aria-label="Período">
+        <button type="button" data-r="1">24 h</button><button type="button" data-r="7" class="on">7 días</button><button type="button" data-r="30">30 días</button>
+      </div>
+    </div>
+    <div class="graf-caja"><svg id="grafSvg" viewBox="0 0 600 220" preserveAspectRatio="none" aria-label="Gráfico del precio de los tokens"></svg><div id="grafTip" class="graf-tip" hidden></div></div>
+    <div class="graf-pie"><span id="grafMin"></span><span id="grafMax"></span></div>
+    <p class="graf-nota" id="grafNota"></p>
+  </div>
 </div>
 </section>
 
@@ -578,6 +605,9 @@ button,[role="button"],[role="tab"],.nav,.carro{-webkit-user-select:none;user-se
 .por{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;margin-top:18px;border-radius:16px;background:#100e0e;border:1px solid var(--line)}
 .por button{min-height:44px;border:0;border-radius:12px;background:transparent;color:var(--soft);font-weight:800;font-size:15px;cursor:pointer}
 .por button.on{background:#3d171a;color:#fff}
+.venta-aviso{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:#1d2a1f;border:1px solid #2f5a37;color:#cfe9d3;font-size:14px;font-weight:700;line-height:1.45}
+.venta-aviso.off{background:#2a1d1d;border-color:#5a2f2f;color:#f0caca}
+.graf-compra{display:block;margin-top:2px;color:var(--soft);font-size:14px;font-weight:700}
 .qlbl{position:relative;margin:14px 0 -10px;color:#e3dcdc;font-size:14px;font-weight:700}
 .rango{position:relative;margin:10px 0 0;color:var(--soft);font-size:14px;font-weight:600;text-align:center}
 .rinde{position:relative;margin-top:14px;padding:12px 14px;border-radius:16px;background:#2a1113;border:1px solid #6b1f25}
@@ -656,7 +686,7 @@ button,[role="button"],[role="tab"],.nav,.carro{-webkit-user-select:none;user-se
   </svg>
   <img class="art gemart gem-flota" alt="" src="data:image/webp;base64,UklGRvANAABXRUJQVlA4WAoAAAAQAAAAfwAAYQAAQUxQSMECAAABd+SgbSRJWlf17r38Ec8MhojIyxLBiLW2oPOav33IcA9xTiz5Gbk/laGQt2Md7ndL7QmGbduGiSH9//Q2eydE9H8C7kipHgtdtuiCdqBasPDhG4UPKhMG+Q2UJNtWbStj7n2+u+LubiUo0Qo66dAEK7m7u7tc3fP7P3eftS4UI2ICGFvm6JWH7lsUJur68u+Dtbr/yGLnL28s3qc20/n+ux+8gjD//PL1F9f0PQyP3Aq0KZVz2CDB6pn9XVm//fLQqhTCdCu6rdae+OyfXUVE6jW//Y67wTurRazm7/fp19iFaD388DHuwkRt/qHTVVRnuwPz0VdyVO4C/0XsxptKsG7CZzk0i7f+lcermPhnS0a3/n0bObxajcdiMSNB4xVju9YMMN9/hEf5zTgF4FfwRZnv38HkOdSLwiLRxr9/yRdkACfi8s/bXPgwmGRr9YWYvxc4GQP4PPDG3yUbwObcxrWSr+GfcxjACQHvfoOpzIzJ2+uv3kMkbShlT8Okbeaz+8nc9a9XHlBLDMp7y5Ja43Pf1EpexVfv2Xtjalz13gdXOjHawx88exVOS2246o8/KCR+6wEVpLxU7EbuAgTKSSDOndeFKh+xbUqUTKSLg7UzGVMcvz4RjYHrpVg5iJG9JnuhFKTxtkPFp01tg0ovdPWioNTRNqiAhNSPCNhtTdcKp5QrDqCeAIVi/3BgRyNvtct2L5mgUBjsp04Blk0xAI1pntjhCIyQJiFfcQUKYNLrlQhQUxIhZK8ANLEIp6UQzvZkslcc0kRwGFuh+lM0vYvc1VpIgtKLy34UENDcR+GGK1pMw/6iLoBGyOaqmfsQign4cqc7EIEX7tpvbSx0NUTyQhtSeJvPQRsQ/5trFCkTNMZ/boHOJ5TQ2T4PaWHAzQWUkqgFDTp4DyZjM/sdaG9/hJUS4t2nnnv0hfewmTAAVlA4IAgLAAAwLwCdASqAAGIAPjEWiEMiISEVLOXIIAMEtgBqRIAdOhk3nH5LezHWv6V/RPy9+6n+N6Z2RvMh44/1/9g/Nb4Pf5z2H+YB/Bf5j/vf69/jeyl/RPQL/Gv9z+4vvlehv9hvYA/aD///+PtAPQA8t79yPgr/Z7/0/674C/5f/j//r1gH//vwLLd8DOb8S81aHiyaFXwzH9pPPL+e/6r2B/1u+6r4z/Yh+tfsRfsJ//2OtZgGYGLnBOHstTgB/np+iRbXM4u98RT4Y46S8Gsr4jpRALlQYTKaWT6rWk8OLV6IMNcocWjoJCfINVty7H1zXrrokZ1GMzSQMuZobJaJhPnbLBKZR6svSJa7q8OkZLffcQ7c7Wr7NNZpBNaqJzsMA+9chTsuAB3r9Ik0Q8+LqDuNWKy1jJbXFwNlrAchoTdGltNjjmYHcSLpvqsLlBNar5RknsU50pgwDTAtGIdHpMTi5pKn1ZUXbB8PJ1Zen7jcwQb7RdXch0Z9WVsOObmunaI3AAD+//61nUWMYqcbGDb5x3WhuHNi9ZNnHhMKqrw7aL3uczXxtO7tsh2HqvmzJ/6H/qt+gtVES4+zbF/EfJf7qL2uUqiOe5t7WD07bMM015GX83pvs4EXMkECOvfopK6krJVZk/6MvWHcYu91k3IN9ZPbJ2aeB8NoN9dPdG8dkaL/zv4gWGS1bQ5BTC6Lu8WGIA1TPertJpBVKdMITLEhr+tX0fS3eRbvXO+i4r8qc+PVfPeHiCKWQBSPmz2NMzBKMPyBjl571k0DSogbegoDFVpWjuiB1pfu5L69m5N9Mup0BBXyCtkl56ZcRzCPwfh86TaKN7Y1VSlgOwQq968ztYfdbS+dHitzWZ/oTmdrEnm6XOQrf5ukY7W9vrDW+dt+BN9JYaGI/UE4/1HNLK2XK+tyYBST4/7UAMJlUihzPz7NNyTPZ68nQ0Hx09g4IUn/BxNlWZ/MvXghw+MtUcK+/XPB//q+eCylePFw+chOOSFTTwIM5wefBu1IFF1fmz7MLgT0tYib1BM5Zl6o2pnRUbdUGiPQEcAmEodjy2FItmc9fzAXU0tBwoB8W2nb3fNVP+0aI/CXk1PiW059yPY+kjXbbLeEinMoLZPkR8MeSOrrSbenU/cNM3NRY9p8sx5cFNg0nwW6A2UcLznlX3zF+BoUJxr6XSnuhf2LuxxUgqJDOALGYkNFgMeV/G33mFGGQvT80AEU+g4PuQp2tM4wO7Y8lAgjdx3xrdo8ZiH9U3Smzgv8W7yYTp9PlahsnWGpmJ+CM5S2WE1SPTCJ8qnQU68ZtJB6l2I9+X7c+IyBDv0NKmq4GUB5u9WmPAR1MLG+d1ByiB+dl/Cv7s4dc2Kd4kRY1YNjoKTKDQOeSSL1QRwTPjysLuBHA1Ze13ejIgr3LfL+5jxg/Yf3bXjjREdfx9lbPBYm2UAjxwWafNSkjoKoIzhoxituT/E2kkH2+SmsEEk4BEdHVDyFMUBqccBjUqWJ/2IqTwmJXWt9cXgJv8TdDT5atAK9ySiN03v1OXGfW+T2mlsXWGhCrdNfn30FUqaiXG9huduwS3i7yc7ZiT9ifP1c2kzNCSjIJbxY3Lt/FHVLiypfUZ8KiVyo9WhPfxMrvvj+KeU89STPYBWsr4yX/618SOC92NwUDkcAPfLUzHQtGTvwiKIzqX/iWGmD6z9igyvU33ETxTPY+T0qUDDelrQI5U8rytBsWAqPIzBd/76+/c+mDegR8sxM6qDTVzX9PS40EiE+eIYmtdnH3Tz1jvFUQQpXO/ovPa5RXhLhk43dUYCjjiKFwaK8n6dEH1QjtNn5NTsPXBuqrOFMPhK837ZUus+oHPhNXacWwRoFqxrovLR5aX327eFA4/gMv54IINIlwu56uTWveBPfbqUvPNN35Hvu/A80c4qo7zK/+VfPM3nsJxklSS60UcPf9WG2mhGHzdq6LcYnbvOsBKi0LKsA5/MU479mLPTrC72UsEzj69VMW/bzMKqqfUvWwdm4beZmG3KNyWh8pg1q5D8U6JUzj82/w2gZ2/XIUTs3bu0YMMwu25kQUbgBxh130Bk5nwfAb6Uw+eH77BwbdrPpP6kf8jr0pyZbJ8KzyN9lu12Asvv4HxaDHjI+loDPdCSeHr/nPyHmUyQ6Z4zJMZDImNK7GkwJxiVfix821MyfLUxKlvw4s33ZyUsH37UjsvgnAXDLTpQgl0cZdpgA22f2gPkUJNhzJS3sVPdxIyidckPttszX8ydABYolQJsZwYL3ns7+90u3q9YhSyWfpdYnmIS0kP61f8Hn8bLTJObbjzpyW8NV72YJGzKA9lQF5GpufZxtDHrx0fgVt5nH7m0bSTscX5RC5ghpMYUwrY7cbn4fHfN1Qk6i8YCb2ew29HCA2Ow7Ew1r6JijUsieytx6YYjAXou8pCX3oihw7qORyFawFUY1OByU+cwUS691hAdDp+svTSz8XGLeJx7pBiZvXOxkAmhsD0gaGQqEDk3tB3I6BcHRazGphp0V66dkoozNeV5Z3BXvby2xAuHd14jLaVNi60U22w4cluoXs6P2O2CKcCQ8ocT5H0mzh5ubdzQLEke+h6m4SaECsT3v5Fb40XIDX/k7xQBbLqZa4KiS/Whkf5G4xYjhPzsxXXFHkDzu3ONNUzAW2UCNmEzfIBq2/d8QVtJARE521cPHZeby4Ypm9kp/Bj9k/t7eNPn0huyez/Fc089llbQCfhQ6mQOT3C4DU9HR8T975NPAl6Fgx2ArCLKOaV2autXj/fkKWEl3KpKYFmrpdd/if91nhPGNrvfiwRXUcBGjN33y3Bml2OdZdkx77PDOawxvu2QkOR4WPWFdHieAq1Eo703WAw/H6BOB3LEriXa14Io+rI1InfVulVTKKazWHjXPbqavWQHFvFnLjXvt8SdlczVhwf85HHxdTjQscFwb+etUy2wQUY1Mv0M9ARiggBxBT9lRahqyvaQvYnchNpj4Y6TLt/p6bK1f+Rz1izOotKNN6lY5Gcr8lBNu2jM+QX7/Ap2m9hpi9gOtA2RdhY+wK7W7QxQnhmn59CKSFag9oV9Opp37Togi4QDBAgRG8e0jQFMaMsKcmcKs0YK9TG4njoP/b3LL2qGcKjpbbjTNHRctb4mUp7pBOjtqoHGdG5TrtZa410z+RrjBHTvdZSRapJmHS49R0Surzj7QeiQNfVV1ffGbv+KSp87UznB3cuDBfxsRqqarpDCIo28p1s8isQaMmPlK4FwH7Q7DakqmDI3XP82/DWMD+ENiHFJQrJXhYYllrAo/JqmC9RvmeMzrW9sFJlwQKNPoMw0JUlAEwy8ZgiG791ecHpWG7a8dBVN+GSLYmlVlJZPNe7aHeawTPzlDo4RTu2U7A8kLUHRJqrP7vCwtWX3YoAjg4lXJdzPXGAAZEbdSuyj56BI1/nGV3o18PoGARGqDEZcitNK+u+WoF7bKgQh0ULozz3XCtZRISLYnVgjzxZDzqX2aVXXfviqb5NhHWkzO8357os0pnNcQmWpe7TP+LqAC4Tlwz1H+us6gfCdAf8Yst5yYp9sG0meMe7KOGYlPTcr21g5txfU4GWAm4cY5w/uaWIvwYUvI9lbDmVTjEg6Vyk/pqVkhWHftdQ6Tp5j9J5HgO4kw9/Y5a5wnz592E6H6A3gwRGX+ApsM2yCMLyZHDqVQAq8dW37NDxQY+CwY2gwdzefcKAAAC6q8TJHrgwd8cLWsU9VAkC/jF//mieuVmWvndj/+AddAniBMAAAAAAAA">
   <span class="art gagart gem-flota"><svg data-logo="gag" width="100" height="100" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8" stroke="#3fa34d" stroke-width="2.4" stroke-linecap="round"/><path d="M12 13C12 8 8.5 5 3.5 5c0 5 3.5 8 8.5 8z" fill="#4cc25a"/><path d="M12 11c0-4.4 3.2-7.2 8-7.2 0 4.6-3.3 7.2-8 7.2z" fill="#7ee07f"/><ellipse cx="12" cy="21" rx="6.5" ry="1.8" fill="#7a4a24"/></svg></span>
-  <div class="lbl">Total a pagar</div>
+  <div class="lbl" id="totLbl">Total a pagar</div>
   <div class="big" id="total">$ —</div>
   <div class="sub" id="detalle">&nbsp;</div>
   <div id="ctlRbx">
@@ -668,6 +698,11 @@ button,[role="button"],[role="tab"],.nav,.carro{-webkit-user-select:none;user-se
     <div class="chips" id="chips"></div>
   </div>
   <div id="ctlGAG" hidden>
+    <div class="por" role="tablist" aria-label="Qué querés hacer">
+      <button type="button" role="tab" id="opComprar" class="on" aria-selected="true">Comprar tokens</button>
+      <button type="button" role="tab" id="opVender" aria-selected="false">Vender tokens</button>
+    </div>
+    <p class="venta-aviso" id="ventaAviso" hidden></p>
     <div class="qty">
       <button type="button" class="menos" id="tmenos" aria-label="Restar 100 tokens">−</button>
       <input id="tcant" type="number" inputmode="numeric" min="100" step="100" value="1000" aria-label="Cantidad de tokens">
@@ -711,8 +746,13 @@ button,[role="button"],[role="tab"],.nav,.carro{-webkit-user-select:none;user-se
     <input id="user" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="Jugador123">
   </div>
   <div class="uchk" id="uchk" aria-live="polite"></div>
+  <div id="cobroBox" hidden>
+    <label for="cobro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18M7 15h4" stroke-linecap="round"/></svg>Dónde te pagamos</label>
+    <p class="hint">Alias o CVU de Mercado Pago o de tu banco. Te transferimos ahí apenas recibimos los tokens.</p>
+    <div class="campo"><input id="cobro" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="mi.alias.mp" style="padding-left:16px"></div>
+  </div>
   <p class="err" id="err" aria-live="polite"></p>
-  <button class="cta" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-5 4v-4.2A2.5 2.5 0 0 1 4 13.5z"/><path d="M8.5 8.5h7M8.5 11.5h4.5" stroke-linecap="round"/></svg><span>Pedir por WhatsApp</span><span class="tot" id="ctaTot"></span></button>
+  <button class="cta" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-5 4v-4.2A2.5 2.5 0 0 1 4 13.5z"/><path d="M8.5 8.5h7M8.5 11.5h4.5" stroke-linecap="round"/></svg><span id="ctaTxt">Pedir por WhatsApp</span><span class="tot" id="ctaTot"></span></button>
 </form>
 </div>
 
@@ -783,7 +823,9 @@ const CONFIG = {
   // Si dejás vendedor: "" usa el precio general del mercado.
   // Si Eldorado no responde, usa el último precio que funcionó o "costoRespaldo".
   // "costoMin" / "costoMax": si Eldorado da algo fuera de ese rango, se ignora (protección).
-  gag: {auto: true, vendedor: "CNLTeam", margen: 0.25, costoRespaldo: 1.60, costoMin: 1.10, costoMax: 4, minimo: 100, paso: 100, rapidos: [100, 500, 1000, 5000, 10000, 50000]},
+  gag: {auto: true, vendedor: "CNLTeam", margen: 0.25, costoRespaldo: 1.60, costoMin: 1.10, costoMax: 4, minimo: 100, paso: 100, rapidos: [100, 500, 1000, 5000, 10000, 50000],
+        // Compra de tokens a clientes: precio de CNLTeam menos "descuento". activa:false = "por ahora no compramos"
+        compra: {activa: true, descuento: 0.10, minimo: 1000, maximo: 10000}},
   // Gift Cards de Roblox (Bitrefill): "costo" es lo que pagás en USDT
   gcMargen: 0.15, gcGananciaMinima: 1,
   gcMin: 10, gcMax: 500,   // montos permitidos en USD
@@ -1045,6 +1087,9 @@ $("contacto").href = $("soporte").href = "https://wa.me/" + WA;
 
 const escala = q => CONFIG.escalas.find(e => q >= e.desde && q <= e.hasta) || CONFIG.escalas[0];
 let gagCosto = CONFIG.gag.costoRespaldo, gagFuente = "respaldo";
+let grafHist = [], grafRango = 7, grafCargado = 0;
+function valorDesdeUSD(usd, usdt) { return usd * (1 + CONFIG.gag.margen) * (usdt || tasa); }
+function precioDesdeUSD(usd, usdt) { return Math.ceil(valorDesdeUSD(usd, usdt) / 100) * 100; }
 try {
   const g = JSON.parse(localStorage.getItem("maf_gag2") || "null");
   if (g && g.c >= CONFIG.gag.costoMin && g.c <= CONFIG.gag.costoMax && Date.now() - g.t < 3 * 864e5) { gagCosto = g.c; gagFuente = "guardado"; }
@@ -1063,6 +1108,8 @@ async function cargarGAG() {
   } catch (e) {}
 }
 const precioGAG = n => Math.ceil(n / 1000 * gagCosto * (1 + CONFIG.gag.margen) * tasa / R()) * R();
+const precioCompraGAG = n => Math.floor(n / 1000 * gagCosto * (1 - CONFIG.gag.compra.descuento) * tasa / R()) * R();
+let gagOp = "comprar";
 const usaRoblox = () => modo === "rbx" || modo === "gag" || modo === "apl" || modo === "rhu" || modo === "bf" || modo === "brk" || modo === "lhe";
 const precioRbx = q => Math.ceil(q / 1000 * escala(q).usd * tasa / R()) * R();
 // Precio de un ítem de regalo: nunca más barato que uno de menos Robux (evita el salto de escala en 1.000)
@@ -1367,6 +1414,10 @@ const HINT = {rbx: "Es el que empieza con @ en tu perfil, no el nombre que se ve
               lhe: "Es el que empieza con @ en tu perfil de Roblox. A esa cuenta te llega el gift.",
               ff: "Lo ves tocando tu avatar arriba a la izquierda en el juego. Son solo números."};
 function render(){
+  const vende = modo === "gag" && gagOp === "vender";
+  $("totLbl").textContent = vende ? "Te pagamos" : "Total a pagar";
+  $("ctaTxt").textContent = vende ? "Vender por WhatsApp" : "Pedir por WhatsApp";
+  $("cobroBox").hidden = !vende;
   for (const [m, t] of [["rbx", "sGP"], ["gc", "sGC"]]) { $(t).classList.toggle("on", modo === m); $(t).setAttribute("aria-selected", modo === m); }
   $("ctlRbx").hidden = $("secRbx").hidden = modo !== "rbx";
   $("ctlGC").hidden = $("secGC").hidden = modo !== "gc";
@@ -1382,10 +1433,17 @@ function render(){
   modo === "rbx" ? renderRbx() : modo === "gc" ? renderGC() : modo === "gag" ? renderGAG() : modo === "apl" ? renderAPL() : modo === "rhu" ? renderRHU() : modo === "bf" ? renderBF() : modo === "brk" ? renderBRK() : modo === "lhe" ? renderLHE() : renderFF();
 }
 function renderGAG(){
-  setTotal(precioGAG(gagCant));
-  $("detalle").textContent = num(gagCant) + " tokens · " + fmt(precioGAG(1000)) + " cada 1.000";
+  const cp = CONFIG.gag.compra, vende = gagOp === "vender";
+  for (const [id, op] of [["opComprar", "comprar"], ["opVender", "vender"]]) { $(id).classList.toggle("on", gagOp === op); $(id).setAttribute("aria-selected", gagOp === op); }
+  const av = $("ventaAviso"); av.hidden = !vende; av.classList.toggle("off", !cp.activa);
+  if (vende) av.textContent = cp.activa
+    ? "Te compramos tus tokens a " + fmt(precioCompraGAG(1000)) + " cada 1.000 (de " + num(cp.minimo) + " a " + num(cp.maximo) + "). Primero nos pasás los tokens y apenas los recibimos te transferimos."
+    : "Por ahora no estamos comprando tokens. ¡Volvé a fijarte en unos días!";
+  setTotal(vende ? (cp.activa ? precioCompraGAG(gagCant) : 0) : precioGAG(gagCant));
+  if (grafCargado || grafHist.length === 0) dibujarGraf();
+  $("detalle").textContent = num(gagCant) + " tokens · " + fmt(vende ? precioCompraGAG(1000) : precioGAG(1000)) + " cada 1.000";
   $("tcant").value = gagCant;
-  for (const b of $("tchips").children) b.classList.toggle("on", +b.dataset.q === gagCant);
+  for (const b of $("tchips").children) { b.classList.toggle("on", +b.dataset.q === gagCant); b.hidden = vende && (+b.dataset.q < cp.minimo || +b.dataset.q > cp.maximo); }
 }
 function setGAG(v){
   const g = CONFIG.gag; v = Math.round((+v || 0) / 100) * 100;
@@ -1547,6 +1605,8 @@ function mantener(btn, paso){
 let subRobux = "rbx";
 $("tchips").innerHTML = CONFIG.gag.rapidos.map(q => '<button type="button" data-q="' + q + '">' + (q >= 1000 ? num(q / 1000) + "k" : num(q)) + '</button>').join("");
 $("tchips").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) setGAG(b.dataset.q); });
+$("opComprar").addEventListener("click", () => { gagOp = "comprar"; render(); });
+$("opVender").addEventListener("click", () => { gagOp = "vender"; const cp = CONFIG.gag.compra; if (gagCant < cp.minimo) gagCant = cp.minimo; if (gagCant > cp.maximo) gagCant = cp.maximo; render(); });
 $("tcant").addEventListener("change", ev => setGAG(ev.target.value));
 $("sGP").addEventListener("click", () => { subRobux = "rbx"; setModo("rbx"); });
 $("sGC").addEventListener("click", () => { subRobux = "gc"; setModo("gc"); });
@@ -1654,6 +1714,12 @@ $("form").addEventListener("submit", async ev => {
     $("err").textContent = usaRoblox() ? "Escribí tu usuario de Roblox para hacer el pedido." : modo === "gc" ? "Escribí tu nombre para hacer el pedido." : "Escribí tu ID de Free Fire para hacer el pedido.";
     $("user").focus(); return;
   }
+  const vende = modo === "gag" && gagOp === "vender", cp = CONFIG.gag.compra;
+  if (vende) {
+    if (!cp.activa) { $("err").textContent = "Por ahora no estamos comprando tokens."; return; }
+    if (gagCant < cp.minimo || gagCant > cp.maximo) { $("err").textContent = "Compramos de " + num(cp.minimo) + " a " + num(cp.maximo) + " tokens por vez."; return; }
+    if ($("cobro").value.trim().length < 6) { $("err").textContent = "Escribí tu alias o CVU para que te podamos pagar."; $("cobro").focus(); return; }
+  }
   if (usaRoblox()) {
     $("err").textContent = "Verificando usuario…";
     const c = await verificar();
@@ -1669,6 +1735,7 @@ $("form").addEventListener("submit", async ev => {
   $("err").textContent = "";
   let msg, que, precio;
   if (modo === "rbx") { que = num(cant) + " Robux"; precio = fmt(precioRbx(cant)); msg = "¡Hola! Quiero comprar " + que + " por " + precio + ".\nMi usuario de Roblox: @" + (chk.real || u) + (chk.estado === "si" ? " (verificado)" : ""); }
+  else if (vende) { que = "Venta de " + num(gagCant) + " Tokens de Grow a Garden"; precio = fmt(precioCompraGAG(gagCant)); msg = "¡Hola! Quiero venderte " + num(gagCant) + " Tokens de Grow a Garden por " + precio + " (" + fmt(precioCompraGAG(1000)) + " cada 1.000).\nMi usuario de Roblox: @" + (chk.real || u) + (chk.estado === "si" ? " (verificado)" : "") + "\nCobro en (alias/CVU): " + $("cobro").value.trim() + "\nSé que primero paso los tokens y después me transfieren."; }
   else if (modo === "gag") { que = num(gagCant) + " Tokens de Grow a Garden"; precio = fmt(precioGAG(gagCant)); msg = "¡Hola! Quiero comprar " + que + " por " + precio + ".\nMi usuario de Roblox: @" + (chk.real || u) + (chk.estado === "si" ? " (verificado)" : ""); }
   else if (modo === "apl") {
     const it = aplItems();
@@ -1714,7 +1781,7 @@ $("form").addEventListener("submit", async ev => {
       "\nTotal: " + precio + "\nMi ID de Free Fire (LATAM): " + u.replace(/\D/g, "") + (ffChk.estado === "si" ? " (verificado: " + ffChk.nick + ")" : "");
   }
   const d = new Date(), id = "MC-" + String(Date.now()).slice(-6);
-  msg = "Pedido #" + id + "\n" + msg;
+  msg = (vende ? "Venta #" : "Pedido #") + id + "\n" + msg;
   guardarCompra({id, tipo: modo, que, precio, para: u, fecha: d.toLocaleDateString("es-AR") + " " + d.toLocaleTimeString("es-AR", {hour: "2-digit", minute: "2-digit"})});
   renderCompras();
   location.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
@@ -1762,7 +1829,76 @@ const refrescar = () => { if (Date.now() - ultima > 15000) cargarCotizacion(); }
 logoPropio("robux", ["robux.png", "Robux.png", "ROBUX.png"]); logoPropio("freefire", ["freefire.png", "Freefire.png", "FreeFire.png", "free_fire.png"]); logoPropio("gag", ["gag.png", "GaG.png", "Gag.png", "GAG.png"]); logoPropio("apl", ["apl-logo.png"]); logoPropio("rhu", ["rhu-logo.png"]); logoPropio("bf", ["bf-logo.png"]); logoPropio("brk", ["brk-logo.png"]); logoPropio("lhe", ["lhe-logo.png"]);
 setCot(); ir(location.hash.slice(1) || "inicio", false); renderCompras(); cargarCotizacion();
 setInterval(() => { if (!document.hidden) cargarCotizacion(); }, 60 * 1000);
-cargarGAG(); setInterval(() => { if (!document.hidden) cargarGAG(); }, 10 * 60 * 1000);
+
+/* ===== Gráfico del precio de los Tokens (historial guardado en Cloudflare) ===== */
+async function cargarHistGAG() {
+  if (!CONFIG.verificador) return;
+  try {
+    const r = await fetch(CONFIG.verificador.replace(/\/+$/, "") + "/?gag=hist", { cache: "no-store" });
+    const d = await r.json();
+    grafHist = (d.puntos || []).filter(p => p && p[1] >= CONFIG.gag.costoMin && p[1] <= CONFIG.gag.costoMax);
+    grafCargado = Date.now();
+  } catch (e) {}
+  dibujarGraf();
+}
+function dibujarGraf() {
+  const svg = $("grafSvg"); if (!svg) return;
+  const ahora = Date.now() / 1000, desde = ahora - grafRango * 86400;
+  const pts = grafHist.filter(p => p[0] >= desde).map(p => ({ t: p[0], v: valorDesdeUSD(p[1], p[2]), pr: precioDesdeUSD(p[1], p[2]) }));
+  pts.push({ t: ahora, v: valorDesdeUSD(gagCosto), pr: precioGAG(1000), vivo: true });
+  if (pts.length === 1) pts.unshift({ ...pts[0], t: ahora - grafRango * 86400, vivo: false, relleno: true });
+  $("grafPrecio").textContent = fmt(precioGAG(1000));
+  $("grafCompra").textContent = CONFIG.gag.compra.activa ? "Te compramos a " + fmt(precioCompraGAG(1000)) : "";
+  const cam = $("grafCambio");
+  if (pts.length >= 2 && !pts[0].relleno) {
+    const a = pts[0].v, b = pts[pts.length - 1].v, pc = (b - a) / a * 100;
+    cam.className = "graf-cambio " + (Math.abs(pc) < 0.05 ? "igual" : pc > 0 ? "sube" : "baja");
+    cam.textContent = (pc > 0 ? "▲ " : pc < 0 ? "▼ " : "") + Math.abs(pc).toFixed(1).replace(".", ",") + " % en " + (grafRango === 1 ? "24 h" : grafRango + " días");
+  } else { cam.className = "graf-cambio igual"; cam.textContent = ""; }
+  const W = 600, H = 220, pad = 10;
+  const vs = pts.map(p => p.v), min = Math.min(...vs), max = Math.max(...vs);
+  const prs = pts.map(p => p.pr);
+  const lo = min === max ? min - 100 : min - (max - min) * 0.15, hi = min === max ? max + 100 : max + (max - min) * 0.15;
+  const t0 = pts[0].t, t1 = ahora;
+  const X = t => pad + (t - t0) / Math.max(1, t1 - t0) * (W - pad * 2);
+  const Y = v => H - pad - (v - lo) / (hi - lo) * (H - pad * 2);
+  let d = "";
+  pts.forEach((p, i) => { d += (i ? " L" : "M") + X(p.t).toFixed(1) + " " + Y(p.v).toFixed(1); });
+  const color = cam.classList.contains("baja") ? "#22c55e" : "#ff3d3d";
+  const ult = pts[pts.length - 1];
+  svg.innerHTML = '<defs><linearGradient id="grafRelleno" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + color + '" stop-opacity=".35"/><stop offset="1" stop-color="' + color + '" stop-opacity="0"/></linearGradient></defs>' +
+    [0.25, 0.5, 0.75].map(f => '<line x1="0" x2="' + W + '" y1="' + (H * f) + '" y2="' + (H * f) + '" stroke="#ffffff10" stroke-width="1" vector-effect="non-scaling-stroke"/>').join("") +
+    (pts.length > 1 ? '<path d="' + d + ' V' + (H - pad) + ' H' + X(pts[0].t).toFixed(1) + ' Z" fill="url(#grafRelleno)"/>' : "") +
+    '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>' +
+    '<circle cx="' + X(ult.t) + '" cy="' + Y(ult.v) + '" r="4" fill="' + color + '"/>' +
+    '<line id="grafCursor" x1="0" x2="0" y1="0" y2="' + H + '" stroke="#ffffff55" stroke-width="1" vector-effect="non-scaling-stroke" visibility="hidden"/>';
+  $("grafMin").textContent = "Mín. " + fmt(Math.min(...prs));
+  $("grafMax").textContent = "Máx. " + fmt(Math.max(...prs));
+  $("grafNota").textContent = grafHist.length < 2 ? "El gráfico se va completando solo: guardamos el precio cada 30 minutos." : "Precio con el dólar de cada momento. Se actualiza cada 30 minutos.";
+  svg._pts = pts; svg._X = X; svg._Y = Y; svg._W = W;
+}
+(function () {
+  const svg = $("grafSvg"); if (!svg) return;
+  const mover = ev => {
+    const pts = svg._pts; if (!pts || !pts.length) return;
+    const r = svg.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width * svg._W;
+    let best = pts.find(p => !p.relleno) || pts[0]; for (const p of pts) if (!p.relleno) if (Math.abs(svg._X(p.t) - x) < Math.abs(svg._X(best.t) - x)) best = p;
+    const cx = svg._X(best.t), cur = $("grafCursor");
+    if (cur) { cur.setAttribute("x1", cx); cur.setAttribute("x2", cx); cur.setAttribute("visibility", "visible"); }
+    const tip = $("grafTip"), f = new Date(best.t * 1000);
+    tip.innerHTML = "<b>" + fmt(best.pr) + "</b>" + (best.vivo ? "Ahora" : f.toLocaleDateString("es-AR", { day: "2-digit", month: "2-digit" }) + " " + f.toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" }));
+    tip.hidden = false; tip.style.left = Math.min(Math.max(cx / svg._W * r.width, 50), r.width - 50) + "px";
+  };
+  const salir = () => { $("grafTip").hidden = true; const c = $("grafCursor"); if (c) c.setAttribute("visibility", "hidden"); };
+  svg.addEventListener("pointermove", mover); svg.addEventListener("pointerdown", mover); svg.addEventListener("pointerleave", salir);
+  document.querySelector(".graf-rangos").addEventListener("click", ev => {
+    const b = ev.target.closest("button[data-r]"); if (!b) return;
+    grafRango = +b.dataset.r;
+    for (const x of b.parentNode.children) x.classList.toggle("on", x === b);
+    dibujarGraf();
+  });
+})();
+cargarGAG(); cargarHistGAG(); setInterval(() => { if (!document.hidden) { cargarGAG(); cargarHistGAG(); } }, 10 * 60 * 1000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) refrescar(); });
 addEventListener("focus", refrescar);
 addEventListener("pageshow", () => { refrescar(); renderCompras(); });
