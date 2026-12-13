@@ -338,7 +338,7 @@ button,[role="button"],[role="tab"],.nav,.carro{-webkit-user-select:none;user-se
 .graf-top b{display:block;font-size:28px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1}
 .graf-cambio{display:inline-block;margin-top:4px;font-size:13px;font-weight:800;padding:2px 8px;border-radius:999px;font-variant-numeric:tabular-nums}
 .graf-cambio:empty{display:none}
-.graf-cambio.sube{color:#ff6b6b;background:#ff3d3d22}.graf-cambio.baja{color:#4ade80;background:#22c55e22}.graf-cambio.igual{color:var(--soft);background:#ffffff10}
+.graf-cambio.sube{color:#4ade80;background:#22c55e22}.graf-cambio.baja{color:#ff6b6b;background:#ff3d3d22}.graf-cambio.igual{color:var(--soft);background:#ffffff10}
 .graf-rangos{display:flex;gap:4px;background:#0d0b0c;border:1px solid var(--line);border-radius:12px;padding:3px}
 .graf-rangos button{border:0;background:transparent;color:var(--soft);font:700 13px/1 inherit;padding:8px 10px;border-radius:9px;cursor:pointer;touch-action:manipulation}
 .graf-rangos button.on{background:#2a2324;color:#fff}
@@ -824,6 +824,7 @@ const CONFIG = {
   // Si Eldorado no responde, usa el último precio que funcionó o "costoRespaldo".
   // "costoMin" / "costoMax": si Eldorado da algo fuera de ese rango, se ignora (protección).
   gag: {auto: true, vendedor: "CNLTeam", margen: 0.25, costoRespaldo: 1.60, costoMin: 1.10, costoMax: 4, minimo: 100, paso: 100, rapidos: [100, 500, 1000, 5000, 10000, 50000],
+        redondeo: 10,   // los tokens se redondean de a $10 (el resto de la tienda sigue de a $100)
         // Compra de tokens a clientes: precio de CNLTeam menos "descuento". activa:false = "por ahora no compramos"
         compra: {activa: true, descuento: 0.10, minimo: 1000, maximo: 10000}},
   // Gift Cards de Roblox (Bitrefill): "costo" es lo que pagás en USDT
@@ -1067,7 +1068,7 @@ function setTotal(v){
   const paso = ahora => {
     const k = Math.min(1, (ahora - t0) / dur), e = 1 - Math.pow(1 - k, 3);
     totMostrado = desde + (v - desde) * e;
-    t.textContent = fmt(k < 1 ? Math.round(totMostrado / 100) * 100 : v);
+    t.textContent = fmt(k < 1 ? Math.round(totMostrado / 10) * 10 : v);
     if (k < 1) totRaf = requestAnimationFrame(paso); else totMostrado = v;
   };
   totRaf = requestAnimationFrame(paso);
@@ -1089,7 +1090,7 @@ const escala = q => CONFIG.escalas.find(e => q >= e.desde && q <= e.hasta) || CO
 let gagCosto = CONFIG.gag.costoRespaldo, gagFuente = "respaldo";
 let grafHist = [], grafRango = 7, grafCargado = 0;
 function valorDesdeUSD(usd, usdt) { return usd * (1 + CONFIG.gag.margen) * (usdt || tasa); }
-function precioDesdeUSD(usd, usdt) { return Math.ceil(valorDesdeUSD(usd, usdt) / 100) * 100; }
+function precioDesdeUSD(usd, usdt) { const r = CONFIG.gag.redondeo || 100; return Math.ceil(valorDesdeUSD(usd, usdt) / r) * r; }
 try {
   const g = JSON.parse(localStorage.getItem("maf_gag2") || "null");
   if (g && g.c >= CONFIG.gag.costoMin && g.c <= CONFIG.gag.costoMax && Date.now() - g.t < 3 * 864e5) { gagCosto = g.c; gagFuente = "guardado"; }
@@ -1107,8 +1108,9 @@ async function cargarGAG() {
     }
   } catch (e) {}
 }
-const precioGAG = n => Math.ceil(n / 1000 * gagCosto * (1 + CONFIG.gag.margen) * tasa / R()) * R();
-const precioCompraGAG = n => Math.floor(n / 1000 * gagCosto * (1 - CONFIG.gag.compra.descuento) * tasa / R()) * R();
+const RG = () => Math.max(1, CONFIG.gag.redondeo || CONFIG.redondeo);
+const precioGAG = n => Math.ceil(n / 1000 * gagCosto * (1 + CONFIG.gag.margen) * tasa / RG()) * RG();
+const precioCompraGAG = n => Math.floor(n / 1000 * gagCosto * (1 - CONFIG.gag.compra.descuento) * tasa / RG()) * RG();
 let gagOp = "comprar";
 const usaRoblox = () => modo === "rbx" || modo === "gag" || modo === "apl" || modo === "rhu" || modo === "bf" || modo === "brk" || modo === "lhe";
 const precioRbx = q => Math.ceil(q / 1000 * escala(q).usd * tasa / R()) * R();
@@ -1864,7 +1866,7 @@ function dibujarGraf() {
   const Y = v => H - pad - (v - lo) / (hi - lo) * (H - pad * 2);
   let d = "";
   pts.forEach((p, i) => { d += (i ? " L" : "M") + X(p.t).toFixed(1) + " " + Y(p.v).toFixed(1); });
-  const color = cam.classList.contains("baja") ? "#22c55e" : "#ff3d3d";
+  const color = cam.classList.contains("baja") ? "#ff3d3d" : "#22c55e";
   const ult = pts[pts.length - 1];
   svg.innerHTML = '<defs><linearGradient id="grafRelleno" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + color + '" stop-opacity=".35"/><stop offset="1" stop-color="' + color + '" stop-opacity="0"/></linearGradient></defs>' +
     [0.25, 0.5, 0.75].map(f => '<line x1="0" x2="' + W + '" y1="' + (H * f) + '" y2="' + (H * f) + '" stroke="#ffffff10" stroke-width="1" vector-effect="non-scaling-stroke"/>').join("") +
