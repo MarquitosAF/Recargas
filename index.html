@@ -779,10 +779,11 @@ const CONFIG = {
   rapidos: [400, 800, 1000, 2000, 5000, 10000],
   // Grow a Garden: precio de venta en pesos por cada 1.000 tokens, a la cotización indicada.
   // Si el USDT sube o baja, el precio se ajusta en la misma proporción.
-  // Grow a Garden: el costo se toma solo de Eldorado (USD cada 1.000 tokens) y se le suma "margen".
+  // Grow a Garden: el costo se toma solo de Eldorado (USD cada 1.000 tokens), de la oferta de "vendedor", y se le suma "margen".
+  // Si dejás vendedor: "" usa el precio general del mercado.
   // Si Eldorado no responde, usa el último precio que funcionó o "costoRespaldo".
   // "costoMin" / "costoMax": si Eldorado da algo fuera de ese rango, se ignora (protección).
-  gag: {auto: true, margen: 0.25, costoRespaldo: 1.58, costoMin: 1.10, costoMax: 4, minimo: 100, paso: 100, rapidos: [100, 500, 1000, 5000, 10000, 50000]},
+  gag: {auto: true, vendedor: "CNLTeam", margen: 0.25, costoRespaldo: 1.60, costoMin: 1.10, costoMax: 4, minimo: 100, paso: 100, rapidos: [100, 500, 1000, 5000, 10000, 50000]},
   // Gift Cards de Roblox (Bitrefill): "costo" es lo que pagás en USDT
   gcMargen: 0.15, gcGananciaMinima: 1,
   gcMin: 10, gcMax: 500,   // montos permitidos en USD
@@ -1045,18 +1046,18 @@ $("contacto").href = $("soporte").href = "https://wa.me/" + WA;
 const escala = q => CONFIG.escalas.find(e => q >= e.desde && q <= e.hasta) || CONFIG.escalas[0];
 let gagCosto = CONFIG.gag.costoRespaldo, gagFuente = "respaldo";
 try {
-  const g = JSON.parse(localStorage.getItem("maf_gag") || "null");
+  const g = JSON.parse(localStorage.getItem("maf_gag2") || "null");
   if (g && g.c >= CONFIG.gag.costoMin && g.c <= CONFIG.gag.costoMax && Date.now() - g.t < 3 * 864e5) { gagCosto = g.c; gagFuente = "guardado"; }
 } catch (e) {}
 async function cargarGAG() {
   if (!CONFIG.gag.auto || !CONFIG.verificador) return;
   try {
-    const r = await fetch(CONFIG.verificador.replace(/\/+$/, "") + "/?gag=1", { cache: "no-store" });
+    const r = await fetch(CONFIG.verificador.replace(/\/+$/, "") + "/?gag=1" + (CONFIG.gag.vendedor ? "&vendedor=" + encodeURIComponent(CONFIG.gag.vendedor) : ""), { cache: "no-store" });
     const d = await r.json();
     const c = +d.usdPor1k;
     if (c >= CONFIG.gag.costoMin && c <= CONFIG.gag.costoMax) {
       gagCosto = c; gagFuente = "eldorado";
-      try { localStorage.setItem("maf_gag", JSON.stringify({ c, t: Date.now() })); } catch (e) {}
+      try { localStorage.setItem("maf_gag2", JSON.stringify({ c, t: Date.now() })); } catch (e) {}
       render();
     }
   } catch (e) {}
