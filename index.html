@@ -779,7 +779,10 @@ const CONFIG = {
   rapidos: [400, 800, 1000, 2000, 5000, 10000],
   // Grow a Garden: precio de venta en pesos por cada 1.000 tokens, a la cotización indicada.
   // Si el USDT sube o baja, el precio se ajusta en la misma proporción.
-  gag: {arsPor1k: 3000, aCotizacion: 1750, minimo: 100, paso: 100, rapidos: [100, 500, 1000, 5000, 10000, 50000]},
+  // Grow a Garden: el costo se toma solo de Eldorado (USD cada 1.000 tokens) y se le suma "margen".
+  // Si Eldorado no responde, usa el último precio que funcionó o "costoRespaldo".
+  // "costoMin" / "costoMax": si Eldorado da algo fuera de ese rango, se ignora (protección).
+  gag: {auto: true, margen: 0.25, costoRespaldo: 1.58, costoMin: 1.10, costoMax: 4, minimo: 100, paso: 100, rapidos: [100, 500, 1000, 5000, 10000, 50000]},
   // Gift Cards de Roblox (Bitrefill): "costo" es lo que pagás en USDT
   gcMargen: 0.15, gcGananciaMinima: 1,
   gcMin: 10, gcMax: 500,   // montos permitidos en USD
@@ -1040,7 +1043,25 @@ let ultima = 0, cargando = null;
 $("contacto").href = $("soporte").href = "https://wa.me/" + WA;
 
 const escala = q => CONFIG.escalas.find(e => q >= e.desde && q <= e.hasta) || CONFIG.escalas[0];
-const precioGAG = n => Math.ceil(n / 1000 * CONFIG.gag.arsPor1k * tasa / CONFIG.gag.aCotizacion / R()) * R();
+let gagCosto = CONFIG.gag.costoRespaldo, gagFuente = "respaldo";
+try {
+  const g = JSON.parse(localStorage.getItem("maf_gag") || "null");
+  if (g && g.c >= CONFIG.gag.costoMin && g.c <= CONFIG.gag.costoMax && Date.now() - g.t < 3 * 864e5) { gagCosto = g.c; gagFuente = "guardado"; }
+} catch (e) {}
+async function cargarGAG() {
+  if (!CONFIG.gag.auto || !CONFIG.verificador) return;
+  try {
+    const r = await fetch(CONFIG.verificador.replace(/\/+$/, "") + "/?gag=1", { cache: "no-store" });
+    const d = await r.json();
+    const c = +d.usdPor1k;
+    if (c >= CONFIG.gag.costoMin && c <= CONFIG.gag.costoMax) {
+      gagCosto = c; gagFuente = "eldorado";
+      try { localStorage.setItem("maf_gag", JSON.stringify({ c, t: Date.now() })); } catch (e) {}
+      render();
+    }
+  } catch (e) {}
+}
+const precioGAG = n => Math.ceil(n / 1000 * gagCosto * (1 + CONFIG.gag.margen) * tasa / R()) * R();
 const usaRoblox = () => modo === "rbx" || modo === "gag" || modo === "apl" || modo === "rhu" || modo === "bf" || modo === "brk" || modo === "lhe";
 const precioRbx = q => Math.ceil(q / 1000 * escala(q).usd * tasa / R()) * R();
 // Precio de un ítem de regalo: nunca más barato que uno de menos Robux (evita el salto de escala en 1.000)
@@ -1740,6 +1761,7 @@ const refrescar = () => { if (Date.now() - ultima > 15000) cargarCotizacion(); }
 logoPropio("robux", ["robux.png", "Robux.png", "ROBUX.png"]); logoPropio("freefire", ["freefire.png", "Freefire.png", "FreeFire.png", "free_fire.png"]); logoPropio("gag", ["gag.png", "GaG.png", "Gag.png", "GAG.png"]); logoPropio("apl", ["apl-logo.png"]); logoPropio("rhu", ["rhu-logo.png"]); logoPropio("bf", ["bf-logo.png"]); logoPropio("brk", ["brk-logo.png"]); logoPropio("lhe", ["lhe-logo.png"]);
 setCot(); ir(location.hash.slice(1) || "inicio", false); renderCompras(); cargarCotizacion();
 setInterval(() => { if (!document.hidden) cargarCotizacion(); }, 60 * 1000);
+cargarGAG(); setInterval(() => { if (!document.hidden) cargarGAG(); }, 10 * 60 * 1000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) refrescar(); });
 addEventListener("focus", refrescar);
 addEventListener("pageshow", () => { refrescar(); renderCompras(); });
