@@ -666,6 +666,16 @@ button,[role="button"],[role="tab"],.nav,.carro{-webkit-user-select:none;user-se
 .cta::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff2e 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
 @media (hover:hover) and (pointer:fine){.cta:hover::after{transition:transform 700ms var(--ease-out);transform:translateX(120%)}}
 .cta .tot{margin-left:auto;padding-left:6px;font-variant-numeric:tabular-nums;opacity:.95}
+.cta.mp{background:linear-gradient(135deg,#00b1ea,#0a74da);box-shadow:0 12px 28px #0a74da55}
+.cta.mp[disabled]{opacity:.7;cursor:progress}
+.cta.sec{background:#221c1d;border:1px solid var(--line);box-shadow:none;font-size:16px;min-height:52px}
+.mpnota{margin:8px 2px 0;color:var(--soft);font-size:13px;font-weight:600;line-height:1.45}
+.mpo{display:flex;align-items:center;gap:10px;margin:14px 0 2px;color:var(--soft);font-size:12.5px;font-weight:700}
+.mpo::before,.mpo::after{content:"";flex:1;height:1px;background:var(--line)}
+.estado.esp{background:#2b2414;color:#f2c867;border-color:#6a5326}
+.estado.rev{background:#3a1618;color:#ff9a9a;border-color:#7a2a2e}
+.estado.gris{background:#221c1d;color:var(--soft);border-color:var(--line)}
+.compra .ayuda{display:inline-block;margin-top:6px;color:#7ee2a0;font-size:13px;font-weight:800}
 </style>
 <section class="hero" id="hero" aria-live="polite">
   <svg class="art coinart" data-logo="robux" viewBox="0 0 120 120" aria-hidden="true">
@@ -764,7 +774,13 @@ button,[role="button"],[role="tab"],.nav,.carro{-webkit-user-select:none;user-se
     <div class="campo"><input id="cobro" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="mi.alias.mp" style="padding-left:16px"></div>
   </div>
   <p class="err" id="err" aria-live="polite"></p>
-  <button class="cta" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-5 4v-4.2A2.5 2.5 0 0 1 4 13.5z"/><path d="M8.5 8.5h7M8.5 11.5h4.5" stroke-linecap="round"/></svg><span id="ctaTxt">Pedir por WhatsApp</span><span class="tot" id="ctaTot"></span></button>
+  <div id="mpBox" hidden>
+    <button class="cta mp" type="button" id="ctaMP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z"/></svg><span id="mpTxt">Pagar con Mercado Pago</span><span class="tot" id="mpTot"></span></button>
+    <p class="mpnota">Se carga solo en tu cuenta apenas se aprueba el pago. Con dinero en cuenta, débito o transferencia.</p>
+    <p class="mpo"><span>o si preferís</span></p>
+  </div>
+  <p class="mpnota" id="mpSolo" hidden>El pago automático es para un paquete de diamantes por vez. Para varios productos, pedilo por WhatsApp.</p>
+  <button class="cta" type="submit" id="ctaWA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-5 4v-4.2A2.5 2.5 0 0 1 4 13.5z"/><path d="M8.5 8.5h7M8.5 11.5h4.5" stroke-linecap="round"/></svg><span id="ctaTxt">Pedir por WhatsApp</span><span class="tot" id="ctaTot"></span></button>
 </form>
 </div>
 
@@ -819,6 +835,7 @@ const CONFIG = {
   nombre: "Marquitos", acento: "AF",
   whatsapp: "5491125556157",   // con código de país, sin + ni espacios
   verificador: "https://roblox-check.gpamarcosgpa.workers.dev",
+  pagoAuto: true,              // botón "Pagar con Mercado Pago" en Free Fire (solo aparece si el Worker v2 está instalado y el pack se puede vender)
   verificarFF: false,          // Garena bloquea la consulta con captcha; dejalo en false             // link de tu Worker de Cloudflare, ej: "https://roblox-check.marquitosaf.workers.dev"
   cotizacionRespaldo: 1750,    // se usa solo si no se puede leer Binance
   redondeo: 100,               // redondea el precio final hacia arriba a este múltiplo
@@ -1446,6 +1463,7 @@ function render(){
   $("userHint").hidden = modo === "gc"; if (HINT[modo]) $("userHint").textContent = HINT[modo]; $("arroba").classList.toggle("con", usaRoblox());
   if (modo === "gc") $("uchk").innerHTML = "";
   modo === "rbx" ? renderRbx() : modo === "gc" ? renderGC() : modo === "gag" ? renderGAG() : modo === "apl" ? renderAPL() : modo === "rhu" ? renderRHU() : modo === "bf" ? renderBF() : modo === "brk" ? renderBRK() : modo === "lhe" ? renderLHE() : renderFF();
+  renderMP();
 }
 function renderGAG(){
   const cp = CONFIG.gag.compra, vende = gagOp === "vender";
@@ -1469,15 +1487,24 @@ function setGAG(v){
 const KEY = "maf_compras";
 function leerCompras(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
 function guardarCompra(c){ try { const l = leerCompras(); l.unshift(c); localStorage.setItem(KEY, JSON.stringify(l.slice(0, 30))); } catch (e) {} }
+function etiquetaCompra(c){
+  if (!c.auto) return '<span class="estado">Enviado por WhatsApp</span>';
+  const e = {entregado: ["", "Entregado"], pagado: ["esp", "Cargando…"], entregando: ["esp", "Cargando…"], esperando_pago: ["esp", "Esperando pago"],
+             revision: ["rev", "En revisión"], vencido: ["gris", "Venció"], rechazado: ["gris", "Pago rechazado"]}[c.estado] || ["gris", c.estado || ""];
+  return '<span class="estado ' + e[0] + '">' + esc(e[1]) + '</span>';
+}
 function renderCompras(){
   const q = ($("buscar").value || "").trim().toLowerCase();
   const todas = leerCompras(), l = q ? todas.filter(c => [c.id, c.que, c.para, c.precio, c.fecha].join(" ").toLowerCase().includes(q)) : todas;
   const ic = c => c.tipo === "ff" ? ICO.fire : c.tipo === "gc" ? ICO.gift : c.tipo === "gag" ? ICO.brote : ICO.coinBig;
   $("compras").innerHTML = l.length ? l.map((c, i) =>
     '<div class="compra" style="animation-delay:' + Math.min(i, 6) * 40 + 'ms"><span class="ci">' + ic(c) + '</span><span>' +
-    '<span class="l1"><b>' + esc(c.id ? "#" + c.id : "Pedido") + '</b><span class="estado">Enviado por WhatsApp</span></span>' +
+    '<span class="l1"><b>' + esc(c.id ? "#" + c.id : "Pedido") + '</b>' + etiquetaCompra(c) + '</span>' +
     '<span class="q">' + esc(c.que) + '</span>' +
-    '<span class="l3"><small>' + esc(c.fecha) + ' · ' + esc(c.para) + '</small><span class="p">' + esc(c.precio) + '</span></span></span></div>'
+    '<span class="l3"><small>' + esc(c.fecha) + (c.para ? ' · ' + esc(c.para) : '') + '</small><span class="p">' + esc(c.precio) + '</span></span>' +
+    (c.auto && c.texto ? '<small>' + esc(c.texto) + '</small>' : '') +
+    (c.auto && c.estado === "revision" ? '<a class="ayuda" href="https://wa.me/' + WA + '?text=' + encodeURIComponent("Hola! Mi pedido #" + c.id + " quedó en revisión.") + '">Escribinos por WhatsApp →</a>' : '') +
+    '</span></div>'
   ).join("") : '<div class="vacio"><img alt="" src="' + IMG_RECIBO + '" width="56" height="58" style="display:block;margin:0 auto 10px;opacity:.9">' + (todas.length ? "No hay pedidos que coincidan con la búsqueda." : "Todavía no hiciste pedidos desde este celular.") + '</div>';
 }
 $("buscar").addEventListener("input", renderCompras);
@@ -1563,6 +1590,7 @@ async function verificarFF(){
     mostrarChk('<span class="no">El ID de Free Fire tiene solo números (entre 6 y 13). Lo ves tocando tu avatar en el juego.</span>');
     return ffChk;
   }
+  if (autoFF.activa) return verificarFFAuto(id);
   if (!CONFIG.verificador || !CONFIG.verificarFF) { ffChk = {id, estado: "nose"}; mostrarChk('<span class="nose">Revisá bien tu ID: la recarga se hace a ese número y no se puede deshacer.</span>'); return ffChk; }
   const seq = ++ffSeq;
   mostrarChk('<span class="nose">Buscando el ID ' + esc(id) + '…</span>');
@@ -1583,6 +1611,121 @@ async function verificarFF(){
   }
   return ffChk;
 }
+
+/* ===== Free Fire automático: pagar con Mercado Pago (necesita el Worker v2) ===== */
+var autoFF = {activa: false, packs: {}};
+const apiFF = ruta => CONFIG.verificador.replace(/\/+$/, "") + ruta;
+const packFF = p => p && p.grupo === "Diamantes" ? p.nombre.replace(/\D/g, "") : "";
+async function llamarFF(ruta, body){
+  const c = new AbortController(); const to = setTimeout(() => c.abort(), 15000);
+  try {
+    const r = await fetch(apiFF(ruta), body ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body), signal: c.signal} : {signal: c.signal});
+    let d = null; try { d = await r.json(); } catch (e) {}
+    return {ok: r.ok, d: d || {}};
+  } finally { clearTimeout(to); }
+}
+async function cargarAutoFF(){
+  if (!CONFIG.pagoAuto || !CONFIG.verificador) return;
+  try {
+    const {ok, d} = await llamarFF("/ff/precios");
+    if (!ok || !Array.isArray(d.packs)) return; // Worker viejo: no hay pago automático
+    autoFF = {activa: !!d.activa && d.packs.some(x => x.disponible), packs: Object.fromEntries(d.packs.map(x => [x.pack, x]))};
+    render();
+  } catch (e) {}
+}
+// El pago automático es para un solo paquete de diamantes, cantidad 1
+function autoElegido(){
+  if (!autoFF.activa || modo !== "ff") return null;
+  const it = ffItems();
+  if (it.length !== 1 || it[0].q !== 1) return null;
+  const x = autoFF.packs[packFF(it[0].p)];
+  return x && x.disponible ? x : null;
+}
+function renderMP(){
+  const x = autoElegido(), hay = modo === "ff" && autoFF.activa && ffItems().length > 0;
+  $("mpBox").hidden = !x;
+  $("mpSolo").hidden = !hay || !!x || !ffItems().some(y => autoFF.packs[packFF(y.p)]);
+  $("ctaWA").classList.toggle("sec", !!x);
+  if (x) $("mpTot").textContent = fmt(x.precio);
+}
+async function verificarFFAuto(id){
+  const seq = ++ffSeq;
+  mostrarChk('<span class="nose">Buscando el ID ' + esc(id) + '…</span>');
+  try {
+    const x = autoElegido();
+    const {ok, d} = await llamarFF("/ff/validar", {player_id: id, pack: x ? x.pack : ""});
+    if (seq !== ffSeq) return ffChk;
+    if (ok && d.estado === "valido") {
+      ffChk = {id, estado: "si", nick: String(d.nombre || "")};
+      mostrarChk('<span class="si">✓ Cuenta encontrada' + (ffChk.nick ? ': ' + esc(ffChk.nick) : '') + '</span>');
+    } else if (ok && d.estado === "invalido") {
+      ffChk = {id, estado: "no"};
+      mostrarChk('<span class="no">No existe ninguna cuenta LATAM con el ID ' + esc(id) + '. Revisalo antes de pedir.</span>');
+    } else throw 0;
+  } catch (e) {
+    if (seq !== ffSeq) return ffChk;
+    ffChk = {id, estado: "nose"};
+    mostrarChk('<span class="nose">No pudimos verificar el ID ahora. Revisá que esté bien escrito: la recarga no se puede deshacer.</span>');
+  }
+  return ffChk;
+}
+$("ctaMP").addEventListener("click", async () => {
+  const x = autoElegido(); if (!x) return;
+  const id = $("user").value.replace(/\D/g, "");
+  if (!id) { $("err").textContent = "Escribí tu ID de Free Fire para pagar."; $("user").focus(); return; }
+  const b = $("ctaMP"); b.disabled = true; $("mpTxt").textContent = "Verificando ID…"; $("err").textContent = "";
+  try {
+    const c = await verificarFF();
+    if (c.estado === "no" || c.estado === "invalido") { $("err").textContent = "Corregí tu ID de Free Fire antes de pagar."; $("user").focus(); return; }
+    $("mpTxt").textContent = "Preparando el pago…";
+    const {ok, d} = await llamarFF("/ff/pedido", {pack: x.pack, player_id: id});
+    if (!ok || !d.link || !/^MC-[A-Z0-9]{8}$/.test(d.pedido || "") || !/^https:\/\/([a-z0-9-]+\.)*mercadopago\.com(\.ar)?\//.test(d.link)) {
+      $("err").textContent = (d && d.mensaje) || "No pudimos preparar el pago. Probá de nuevo o pedilo por WhatsApp.";
+      if (d && d.error === "no_disponible") cargarAutoFF();
+      return;
+    }
+    const f = new Date();
+    guardarCompra({id: d.pedido, tipo: "ff", auto: true, estado: "esperando_pago", texto: "Esperando el pago", que: x.nombre + " (Free Fire)", precio: fmt(d.monto), para: "ID " + id + (d.jugador ? " · " + d.jugador : ""), fecha: f.toLocaleDateString("es-AR") + " " + f.toLocaleTimeString("es-AR", {hour: "2-digit", minute: "2-digit"})});
+    $("mpTxt").textContent = "Abriendo Mercado Pago…";
+    location.href = d.link;
+  } catch (e) {
+    $("err").textContent = "No pudimos preparar el pago. Revisá tu conexión o pedilo por WhatsApp.";
+  } finally {
+    setTimeout(() => { b.disabled = false; $("mpTxt").textContent = "Pagar con Mercado Pago"; }, 1500);
+  }
+});
+
+/* Seguimiento de los pedidos automáticos en "Mis compras" */
+const FINALES = ["entregado", "vencido", "rechazado"];
+let seguirTimer = 0;
+function actualizarCompra(id, cambios){
+  try { const l = leerCompras(); const c = l.find(x => x.id === id); if (!c) return; Object.assign(c, cambios); localStorage.setItem(KEY, JSON.stringify(l)); } catch (e) {}
+}
+async function seguirPedidos(){
+  clearTimeout(seguirTimer);
+  if (!CONFIG.verificador) return;
+  const pend = leerCompras().filter(c => c.auto && !FINALES.includes(c.estado)).slice(0, 5);
+  for (const c of pend) {
+    try {
+      const {ok, d} = await llamarFF("/ff/estado?pedido=" + encodeURIComponent(c.id));
+      if (ok && d.estado) actualizarCompra(c.id, {estado: d.estado, texto: d.texto});
+    } catch (e) {}
+  }
+  if (vista === "compras") renderCompras();
+  // mientras haya pedidos en curso y estés mirando "Mis compras", se actualiza solo
+  const sigue = leerCompras().some(c => c.auto && !FINALES.includes(c.estado) && c.estado !== "revision");
+  if (sigue && vista === "compras" && !document.hidden) seguirTimer = setTimeout(seguirPedidos, 8000);
+}
+// Al volver de Mercado Pago: ?pedido=MC-XXXXXXXX
+(function volviendoDeMP(){
+  const q = new URLSearchParams(location.search), id = (q.get("pedido") || q.get("external_reference") || "").toUpperCase();
+  if (!/^MC-[A-Z0-9]{8}$/.test(id)) return;
+  if (!leerCompras().some(c => c.id === id)) {
+    const f = new Date();
+    guardarCompra({id, tipo: "ff", auto: true, estado: "esperando_pago", texto: "Revisando el pago…", que: "Free Fire", precio: "", para: "", fecha: f.toLocaleDateString("es-AR") + " " + f.toLocaleTimeString("es-AR", {hour: "2-digit", minute: "2-digit"})});
+  }
+  history.replaceState(null, "", location.pathname + "#compras");
+})();
 
 function setCant(v){
   v = Math.round((+v || 0) / 100) * 100;
@@ -1711,7 +1854,7 @@ function ir(v, push){
     const m = v === "freefire" ? "ff" : v === "gag" ? "gag" : v === "apl" ? "apl" : v === "rhu" ? "rhu" : v === "bf" ? "bf" : v === "brk" ? "brk" : v === "lhe" ? "lhe" : subRobux;
     if (m !== modo) setModo(m); else render();
   } else render();
-  if (v === "compras") renderCompras();
+  if (v === "compras") { renderCompras(); seguirPedidos(); }
   scrollTo({top: 0});
 }
 addEventListener("hashchange", () => ir(location.hash.slice(1), false));
@@ -1842,7 +1985,8 @@ async function leerCotizacion(){
 
 const refrescar = () => { if (Date.now() - ultima > 15000) cargarCotizacion(); };
 logoPropio("robux", ["robux.png", "Robux.png", "ROBUX.png"]); logoPropio("freefire", ["freefire.png", "Freefire.png", "FreeFire.png", "free_fire.png"]); logoPropio("gag", ["gag.png", "GaG.png", "Gag.png", "GAG.png"]); logoPropio("apl", ["apl-logo.png"]); logoPropio("rhu", ["rhu-logo.png"]); logoPropio("bf", ["bf-logo.png"]); logoPropio("brk", ["brk-logo.png"]); logoPropio("lhe", ["lhe-logo.png"]);
-setCot(); ir(location.hash.slice(1) || "inicio", false); renderCompras(); cargarCotizacion();
+setCot(); ir(location.hash.slice(1) || "inicio", false); renderCompras(); cargarCotizacion(); cargarAutoFF();
+document.addEventListener("visibilitychange", () => { if (!document.hidden && vista === "compras") seguirPedidos(); });
 setInterval(() => { if (!document.hidden) cargarCotizacion(); }, 60 * 1000);
 
 /* ===== Gráfico del precio de los Tokens (historial guardado en Cloudflare) ===== */
