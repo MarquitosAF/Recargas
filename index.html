@@ -667,7 +667,28 @@ button,[role="button"],[role="tab"],.nav,.carro{-webkit-user-select:none;user-se
 @media (hover:hover) and (pointer:fine){.cta:hover::after{transition:transform 700ms var(--ease-out);transform:translateX(120%)}}
 .cta .tot{margin-left:auto;padding-left:6px;font-variant-numeric:tabular-nums;opacity:.95}
 .cta.mp{background:linear-gradient(135deg,#00b1ea,#0a74da);box-shadow:0 12px 28px #0a74da55}
-.cta.mp[disabled]{opacity:.7;cursor:progress}
+.cta.mp[disabled],.cta.tr[disabled]{opacity:.7;cursor:progress}
+.cta.tr{background:linear-gradient(135deg,#16a34a,#0b7234);box-shadow:0 12px 28px #0b723455}
+.mpnota+.cta.mp{margin-top:16px}
+.tr-dlg{width:min(440px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:22px 20px;border:1px solid var(--line);border-radius:24px;background:var(--card);color:var(--ink);font-family:var(--font)}
+.tr-dlg::backdrop{background:#000b}
+.tr-dlg[open]{animation:aparece 240ms var(--ease-out)}
+.tr-dlg h2{margin:0 0 4px;font-size:22px;font-weight:900}
+.tr-dlg p{margin:0;color:var(--soft);font-size:14.5px;font-weight:600;line-height:1.45}
+.tr-dato{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:12px 12px 12px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card2)}
+.tr-dato[hidden],.tr-ojo[hidden]{display:none}
+.tr-dato small{display:block;color:var(--soft);font-size:13px;font-weight:700}
+.tr-dato b{display:block;font-size:19px;font-weight:900;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.tr-dato.monto b{font-size:clamp(21px,7.4vw,30px);line-height:1.15;white-space:nowrap}
+.compra>span:last-child{min-width:0}
+.compra .l1,.compra .l3{flex-wrap:wrap}
+.tr-dato.monto i{font-style:normal;color:var(--gold)}
+.tr-dato button{flex:none;min-width:88px;min-height:44px;border:1px solid var(--line);border-radius:12px;background:#2b2425;color:var(--ink);font:800 14px var(--font);cursor:pointer;transition:transform 140ms var(--ease-out)}
+.tr-dato button:active{transform:scale(.96)}
+.tr-dlg .tr-ojo{margin-top:12px;padding:12px 14px;border-radius:14px;background:#2b2414;color:#f2c867}
+.tr-dlg .tr-estado{margin-top:16px;color:var(--ink);font-weight:800}
+.tr-dlg .tr-cerrar{margin-top:14px;width:100%;min-height:48px;border:1px solid var(--line);border-radius:14px;background:transparent;color:var(--ink);font:800 15px var(--font);cursor:pointer}
+.compra .datos{margin-top:8px;min-height:44px;padding:0 14px;border:1px solid #2a6a3e;border-radius:12px;background:#16341f;color:#7ee2a0;font:800 14px var(--font);cursor:pointer}
 .cta.sec{background:#221c1d;border:1px solid var(--line);box-shadow:none;font-size:16px;min-height:52px}
 .mpnota{margin:8px 2px 0;color:var(--soft);font-size:13px;font-weight:600;line-height:1.45}
 .mpo{display:flex;align-items:center;gap:10px;margin:14px 0 2px;color:var(--soft);font-size:12.5px;font-weight:700}
@@ -775,8 +796,12 @@ button,[role="button"],[role="tab"],.nav,.carro{-webkit-user-select:none;user-se
   </div>
   <p class="err" id="err" aria-live="polite"></p>
   <div id="mpBox" hidden>
+    <div id="trBox" hidden>
+      <button class="cta tr" type="button" id="ctaTR"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg><span id="trTxt">Pagar por transferencia</span><span class="tot" id="trTot"></span></button>
+      <p class="mpnota">Sin comisión, desde cualquier banco o billetera. Se suman unos centavos para reconocer tu pago y se carga solo a los pocos minutos.</p>
+    </div>
     <button class="cta mp" type="button" id="ctaMP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z"/></svg><span id="mpTxt">Pagar con Mercado Pago</span><span class="tot" id="mpTot"></span></button>
-    <p class="mpnota">Se carga solo en tu cuenta apenas se aprueba el pago. Con dinero en cuenta, débito o transferencia.</p>
+    <p class="mpnota" id="mpNota">Se carga solo en tu cuenta apenas se aprueba el pago. Con dinero en cuenta, débito o transferencia.</p>
     <p class="mpo"><span>o si preferís</span></p>
   </div>
   <p class="mpnota" id="mpSolo" hidden>El pago automático es para un paquete de diamantes por vez. Para varios productos, pedilo por WhatsApp.</p>
@@ -806,6 +831,17 @@ body.con-carro{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
 .nav button::after{content:"";position:absolute;bottom:-3px;width:40px;height:3px;border-radius:3px;background:var(--red2);transform:scaleX(0);transition:transform 220ms var(--ease-out)}
 .nav button.on::after{transform:scaleX(1)}
 </style>
+<dialog class="tr-dlg" id="trDlg" aria-labelledby="trTit">
+  <h2 id="trTit">Transferí este importe exacto</h2>
+  <p id="trQue"></p>
+  <div class="tr-dato monto"><span><small>Importe exacto</small><b id="trMonto"></b></span><button type="button" id="trCopMonto">Copiar</button></div>
+  <div class="tr-dato"><span><small>Alias</small><b id="trAlias"></b></span><button type="button" id="trCopAlias">Copiar</button></div>
+  <div class="tr-dato"><span><small>Titular</small><b id="trTitular"></b></span></div>
+  <p class="tr-ojo">No redondees: los centavos son los que identifican tu pedido. Hacé una sola transferencia.</p>
+  <p class="tr-estado" id="trEstado" role="status"></p>
+  <p id="trReloj"></p>
+  <button type="button" class="tr-cerrar" id="trCerrar">Ver en Mis compras</button>
+</dialog>
 <button type="button" class="carro" id="carro" hidden><span><span class="n" id="carroN">0</span><span id="carroTxt">Pedir</span></span><b id="carroTot"></b></button>
 <nav class="nav" aria-label="Secciones">
   <button type="button" data-go="inicio"><img alt="" src="data:image/webp;base64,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">Inicio</button>
@@ -1503,7 +1539,8 @@ function renderCompras(){
     '<span class="q">' + esc(c.que) + '</span>' +
     '<span class="l3"><small>' + esc(c.fecha) + (c.para ? ' · ' + esc(c.para) : '') + '</small><span class="p">' + esc(c.precio) + '</span></span>' +
     (c.auto && c.texto ? '<small>' + esc(c.texto) + '</small>' : '') +
-    (c.auto && c.estado === "revision" ? '<a class="ayuda" href="https://wa.me/' + WA + '?text=' + encodeURIComponent("Hola! Mi pedido #" + c.id + " quedó en revisión.") + '">Escribinos por WhatsApp →</a>' : '') +
+    (c.tr && c.estado === "esperando_pago" && Date.parse(c.tr.vence) > Date.now() ? '<button type="button" class="datos" data-tr="' + esc(c.id) + '">Ver datos para transferir</button>' : '') +
+    (c.auto && (c.estado === "revision" || (c.tr && c.estado === "vencido")) ? '<a class="ayuda" href="https://wa.me/' + WA + '?text=' + encodeURIComponent("Hola! Mi pedido #" + c.id + " quedó " + (c.estado === "vencido" ? "vencido y ya transferí." : "en revisión.")) + '">Escribinos por WhatsApp →</a>' : '') +
     '</span></div>'
   ).join("") : '<div class="vacio"><img alt="" src="' + IMG_RECIBO + '" width="56" height="58" style="display:block;margin:0 auto 10px;opacity:.9">' + (todas.length ? "No hay pedidos que coincidan con la búsqueda." : "Todavía no hiciste pedidos desde este celular.") + '</div>';
 }
@@ -1629,7 +1666,7 @@ async function cargarAutoFF(){
   try {
     const {ok, d} = await llamarFF("/ff/precios");
     if (!ok || !Array.isArray(d.packs)) return; // Worker viejo: no hay pago automático
-    autoFF = {activa: !!d.activa && d.packs.some(x => x.disponible), packs: Object.fromEntries(d.packs.map(x => [x.pack, x]))};
+    autoFF = {activa: !!d.activa && d.packs.some(x => x.disponible), transferencia: !!d.transferencia, packs: Object.fromEntries(d.packs.map(x => [x.pack, x]))};
     render();
   } catch (e) {}
 }
@@ -1646,7 +1683,15 @@ function renderMP(){
   $("mpBox").hidden = !x;
   $("mpSolo").hidden = !hay || !!x || !ffItems().some(y => autoFF.packs[packFF(y.p)]);
   $("ctaWA").classList.toggle("sec", !!x);
-  if (x) $("mpTot").textContent = fmt(x.precio);
+  if (!x) return;
+  const dos = x.precio_mp > x.precio; // precio por transferencia y precio con Mercado Pago
+  $("mpTot").textContent = fmt(x.precio_mp || x.precio);
+  $("trBox").hidden = !autoFF.transferencia;
+  $("trTot").textContent = fmt(x.precio);
+  if (dos) {
+    $("mpNota").textContent = "El precio incluye la comisión de Mercado Pago. Con dinero en cuenta o débito, se carga apenas se aprueba el pago.";
+    $("detalle").textContent = x.nombre + " por transferencia · " + fmt(x.precio_mp) + " con Mercado Pago";
+  }
 }
 async function verificarFFAuto(id){
   const seq = ++ffSeq;
@@ -1678,10 +1723,10 @@ $("ctaMP").addEventListener("click", async () => {
     const c = await verificarFF();
     if (c.estado === "no" || c.estado === "invalido") { $("err").textContent = "Corregí tu ID de Free Fire antes de pagar."; $("user").focus(); return; }
     $("mpTxt").textContent = "Preparando el pago…";
-    const {ok, d} = await llamarFF("/ff/pedido", {pack: x.pack, player_id: id});
+    const {ok, d} = await llamarFF("/ff/pedido", {pack: x.pack, player_id: id, medio: "mp"});
     if (!ok || !d.link || !/^MC-[A-Z0-9]{8}$/.test(d.pedido || "") || !/^https:\/\/([a-z0-9-]+\.)*mercadopago\.com(\.ar)?\//.test(d.link)) {
       $("err").textContent = (d && d.mensaje) || "No pudimos preparar el pago. Probá de nuevo o pedilo por WhatsApp.";
-      if (d && d.error === "no_disponible") cargarAutoFF();
+      if (d && (d.error === "no_disponible" || d.error === "pagina_vieja")) cargarAutoFF();
       return;
     }
     const f = new Date();
@@ -1694,6 +1739,62 @@ $("ctaMP").addEventListener("click", async () => {
     setTimeout(() => { b.disabled = false; $("mpTxt").textContent = "Pagar con Mercado Pago"; }, 1500);
   }
 });
+
+/* Pagar por transferencia: importe único con centavos; el Worker detecta cuándo entra */
+const fmtExacto = n => "$ " + Number(n).toLocaleString("es-AR", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+let trId = "", trReloj = 0;
+$("ctaTR").addEventListener("click", async () => {
+  const x = autoElegido(); if (!x || !autoFF.transferencia) return;
+  const id = $("user").value.replace(/\D/g, "");
+  if (!id) { $("err").textContent = "Escribí tu ID de Free Fire para pagar."; $("user").focus(); return; }
+  const b = $("ctaTR"); b.disabled = true; $("trTxt").textContent = "Verificando ID…"; $("err").textContent = "";
+  try {
+    const c = await verificarFF();
+    if (c.estado === "no" || c.estado === "invalido") { $("err").textContent = "Corregí tu ID de Free Fire antes de pagar."; $("user").focus(); return; }
+    $("trTxt").textContent = "Preparando el pago…";
+    const {ok, d} = await llamarFF("/ff/pedido", {pack: x.pack, player_id: id, medio: "transferencia"});
+    if (!ok || !d.transferencia || !/^MC-[A-Z0-9]{8}$/.test(d.pedido || "")) {
+      $("err").textContent = (d && d.mensaje) || "No pudimos preparar el pago. Probá de nuevo o pedilo por WhatsApp.";
+      if (d && (d.error === "no_disponible" || d.error === "pagina_vieja")) cargarAutoFF();
+      return;
+    }
+    const f = new Date(), t = d.transferencia;
+    guardarCompra({id: d.pedido, tipo: "ff", auto: true, estado: "esperando_pago", texto: d.texto, que: x.nombre + " (Free Fire)", precio: fmtExacto(t.monto), para: "ID " + id + (d.jugador ? " · " + d.jugador : ""),
+      fecha: f.toLocaleDateString("es-AR") + " " + f.toLocaleTimeString("es-AR", {hour: "2-digit", minute: "2-digit"}), tr: {monto: t.monto, alias: t.alias, titular: t.titular, vence: d.vence}});
+    abrirTR(d.pedido);
+  } catch (e) {
+    $("err").textContent = "No pudimos preparar el pago. Revisá tu conexión o pedilo por WhatsApp.";
+  } finally { b.disabled = false; $("trTxt").textContent = "Pagar por transferencia"; }
+});
+function abrirTR(id){
+  const c = leerCompras().find(x => x.id === id); if (!c || !c.tr) return;
+  trId = id;
+  const [ent, cen] = fmtExacto(c.tr.monto).split(",");
+  $("trMonto").innerHTML = esc(ent) + "<i>," + esc(cen) + "</i>";
+  $("trAlias").textContent = c.tr.alias; $("trTitular").textContent = c.tr.titular;
+  $("trQue").textContent = c.que + " · " + c.para + " · #" + c.id;
+  if (!$("trDlg").open) $("trDlg").showModal();
+  pintarTR(); clearInterval(trReloj); trReloj = setInterval(pintarTR, 1000);
+  seguirPedidos();
+}
+function pintarTR(){
+  const c = leerCompras().find(x => x.id === trId); if (!c) return;
+  const falta = Math.max(0, Math.floor((Date.parse(c.tr.vence) - Date.now()) / 1000)), espera = c.estado === "esperando_pago";
+  const texto = espera && !falta ? "Se terminó el tiempo. Si ya transferiste, seguimos buscando tu pago; si no, hacé un pedido nuevo." : c.texto;
+  if ($("trEstado").textContent !== texto) $("trEstado").textContent = texto;
+  $("trReloj").textContent = espera && falta ? "Tenés " + Math.floor(falta / 60) + ":" + String(falta % 60).padStart(2, "0") + " para transferir. Podés cerrar esta ventana: el pedido sigue en Mis compras." : "";
+  $("trTit").textContent = espera ? "Transferí este importe exacto" : c.estado === "entregado" ? "¡Diamantes entregados!" : ["pagado", "entregando"].includes(c.estado) ? "¡Recibimos tu pago!" : "Tu pedido";
+  for (const e of $("trDlg").querySelectorAll(".tr-dato,.tr-ojo")) e.hidden = !espera || !falta;
+}
+async function copiarTR(b, texto){
+  try { await navigator.clipboard.writeText(texto); b.textContent = "Copiado"; } catch (e) { b.textContent = "Copialo a mano"; }
+  setTimeout(() => { b.textContent = "Copiar"; }, 1600);
+}
+$("trCopMonto").addEventListener("click", ev => { const c = leerCompras().find(x => x.id === trId); if (c) copiarTR(ev.currentTarget, c.tr.monto.toFixed(2).replace(".", ",")); });
+$("trCopAlias").addEventListener("click", ev => copiarTR(ev.currentTarget, $("trAlias").textContent));
+$("trCerrar").addEventListener("click", () => { $("trDlg").close(); if (vista !== "compras") ir("compras", true); });
+$("trDlg").addEventListener("close", () => clearInterval(trReloj));
+$("compras").addEventListener("click", ev => { const b = ev.target.closest("[data-tr]"); if (b) abrirTR(b.dataset.tr); });
 
 /* Seguimiento de los pedidos automáticos en "Mis compras" */
 const FINALES = ["entregado", "vencido", "rechazado"];
@@ -1714,7 +1815,8 @@ async function seguirPedidos(){
   if (vista === "compras") renderCompras();
   // mientras haya pedidos en curso y estés mirando "Mis compras", se actualiza solo
   const sigue = leerCompras().some(c => c.auto && !FINALES.includes(c.estado) && c.estado !== "revision");
-  if (sigue && vista === "compras" && !document.hidden) seguirTimer = setTimeout(seguirPedidos, 8000);
+  if ($("trDlg").open) pintarTR();
+  if (sigue && (vista === "compras" || $("trDlg").open) && !document.hidden) seguirTimer = setTimeout(seguirPedidos, 8000);
 }
 // Al volver de Mercado Pago: ?pedido=MC-XXXXXXXX
 (function volviendoDeMP(){
@@ -1986,7 +2088,7 @@ async function leerCotizacion(){
 const refrescar = () => { if (Date.now() - ultima > 15000) cargarCotizacion(); };
 logoPropio("robux", ["robux.png", "Robux.png", "ROBUX.png"]); logoPropio("freefire", ["freefire.png", "Freefire.png", "FreeFire.png", "free_fire.png"]); logoPropio("gag", ["gag.png", "GaG.png", "Gag.png", "GAG.png"]); logoPropio("apl", ["apl-logo.png"]); logoPropio("rhu", ["rhu-logo.png"]); logoPropio("bf", ["bf-logo.png"]); logoPropio("brk", ["brk-logo.png"]); logoPropio("lhe", ["lhe-logo.png"]);
 setCot(); ir(location.hash.slice(1) || "inicio", false); renderCompras(); cargarCotizacion(); cargarAutoFF();
-document.addEventListener("visibilitychange", () => { if (!document.hidden && vista === "compras") seguirPedidos(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && (vista === "compras" || $("trDlg").open)) seguirPedidos(); });
 setInterval(() => { if (!document.hidden) cargarCotizacion(); }, 60 * 1000);
 
 /* ===== Gráfico del precio de los Tokens (historial guardado en Cloudflare) ===== */
