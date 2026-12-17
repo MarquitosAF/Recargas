@@ -1189,7 +1189,8 @@ const precioLHE = p => precioItem(p.robux);
 const precioRHU = p => precioItem(p.robux);
 const ventaFF = c => Math.max(c * (1 + CONFIG.ffMargen), c + CONFIG.ffGananciaMinima);
 // Si el producto tiene "ars", ese precio se ajusta según el USDT (base: CONFIG.ffArsCotizacion)
-const precioFF = p => p.ars ? Math.ceil(p.ars * tasa / CONFIG.ffArsCotizacion / R()) * R() : Math.ceil(ventaFF(p.costo) * tasa / R()) * R();
+// Con el Worker, el precio viene de él: sigue el costo de Central One y el USDT. Estas cuentas quedan de respaldo
+const precioFF = p => (autoFF && autoFF.precios && autoFF.precios[p.nombre]) || (p.ars ? Math.ceil(p.ars * tasa / CONFIG.ffArsCotizacion / R()) * R() : Math.ceil(ventaFF(p.costo) * tasa / R()) * R());
 const ventaGC = c => Math.max(c * (1 + CONFIG.gcMargen), c + CONFIG.gcGananciaMinima);
 const precioGC = m => Math.ceil(ventaGC(m * CONFIG.gcCostoPorDolar) * tasa / R()) * R();
 
@@ -1661,12 +1662,13 @@ async function llamarFF(ruta, body){
     return {ok: r.ok, d: d || {}};
   } finally { clearTimeout(to); }
 }
-async function cargarAutoFF(){
+async function cargarAutoFF(fresco){
   if (!CONFIG.pagoAuto || !CONFIG.verificador) return;
   try {
-    const {ok, d} = await llamarFF("/ff/precios");
+    const {ok, d} = await llamarFF("/ff/precios" + (fresco ? "?t=" + Date.now() : ""));
     if (!ok || !Array.isArray(d.packs)) return; // Worker viejo: no hay pago automático
-    autoFF = {activa: !!d.activa && d.packs.some(x => x.disponible), transferencia: !!d.transferencia, packs: Object.fromEntries(d.packs.map(x => [x.pack, x]))};
+    autoFF = {activa: !!d.activa && d.packs.some(x => x.disponible), transferencia: !!d.transferencia, packs: Object.fromEntries(d.packs.map(x => [x.pack, x])),
+      precios: Object.fromEntries(d.packs.filter(x => x.conectado).concat(d.otros || []).filter(x => x.precio > 0).map(x => [x.nombre, x.precio]))};
     render();
   } catch (e) {}
 }
@@ -1723,10 +1725,10 @@ $("ctaMP").addEventListener("click", async () => {
     const c = await verificarFF();
     if (c.estado === "no" || c.estado === "invalido") { $("err").textContent = "Corregí tu ID de Free Fire antes de pagar."; $("user").focus(); return; }
     $("mpTxt").textContent = "Preparando el pago…";
-    const {ok, d} = await llamarFF("/ff/pedido", {pack: x.pack, player_id: id, medio: "mp"});
+    const {ok, d} = await llamarFF("/ff/pedido", {pack: x.pack, player_id: id, medio: "mp", visto: x.precio_mp || x.precio});
     if (!ok || !d.link || !/^MC-[A-Z0-9]{8}$/.test(d.pedido || "") || !/^https:\/\/([a-z0-9-]+\.)*mercadopago\.com(\.ar)?\//.test(d.link)) {
       $("err").textContent = (d && d.mensaje) || "No pudimos preparar el pago. Probá de nuevo o pedilo por WhatsApp.";
-      if (d && (d.error === "no_disponible" || d.error === "pagina_vieja")) cargarAutoFF();
+      if (d && ["no_disponible", "pagina_vieja", "cambio_precio"].includes(d.error)) cargarAutoFF(true);
       return;
     }
     const f = new Date();
@@ -1752,10 +1754,10 @@ $("ctaTR").addEventListener("click", async () => {
     const c = await verificarFF();
     if (c.estado === "no" || c.estado === "invalido") { $("err").textContent = "Corregí tu ID de Free Fire antes de pagar."; $("user").focus(); return; }
     $("trTxt").textContent = "Preparando el pago…";
-    const {ok, d} = await llamarFF("/ff/pedido", {pack: x.pack, player_id: id, medio: "transferencia"});
+    const {ok, d} = await llamarFF("/ff/pedido", {pack: x.pack, player_id: id, medio: "transferencia", visto: x.precio});
     if (!ok || !d.transferencia || !/^MC-[A-Z0-9]{8}$/.test(d.pedido || "")) {
       $("err").textContent = (d && d.mensaje) || "No pudimos preparar el pago. Probá de nuevo o pedilo por WhatsApp.";
-      if (d && (d.error === "no_disponible" || d.error === "pagina_vieja")) cargarAutoFF();
+      if (d && ["no_disponible", "pagina_vieja", "cambio_precio"].includes(d.error)) cargarAutoFF(true);
       return;
     }
     const f = new Date(), t = d.transferencia;
@@ -2161,7 +2163,8 @@ function dibujarGraf() {
   });
 })();
 cargarGAG(); cargarHistGAG(); setInterval(() => { if (!document.hidden) { cargarGAG(); cargarHistGAG(); } }, 10 * 60 * 1000);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) refrescar(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { refrescar(); cargarAutoFF(); } });
+setInterval(() => { if (!document.hidden) cargarAutoFF(); }, 5 * 60 * 1000);
 addEventListener("focus", refrescar);
 addEventListener("pageshow", () => { refrescar(); renderCompras(); });
 }
